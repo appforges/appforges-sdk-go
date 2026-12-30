@@ -18,6 +18,7 @@ type Client struct {
 	PinpageCategoryOrganizationJobs *PinpageCategoryOrganizationJobsService
 	PinpageCategoryPreference       *PinpageCategoryPreferenceService
 	PinpageJobs                     *PinpageJobsService
+	PinpageLibrary                  *PinpageLibraryService
 	PinpageMaterials                *PinpageMaterialsService
 	PinpagePages                    *PinpagePagesService
 	PinpagePrompt                   *PinpagePromptService
@@ -56,6 +57,7 @@ func NewClient(options ...runtime.Option) (*Client, error) {
 	client.PinpageCategoryOrganizationJobs = &PinpageCategoryOrganizationJobsService{transport}
 	client.PinpageCategoryPreference = &PinpageCategoryPreferenceService{transport}
 	client.PinpageJobs = &PinpageJobsService{transport}
+	client.PinpageLibrary = &PinpageLibraryService{transport}
 	client.PinpageMaterials = &PinpageMaterialsService{transport}
 	client.PinpagePages = &PinpagePagesService{transport}
 	client.PinpagePrompt = &PinpagePromptService{transport}

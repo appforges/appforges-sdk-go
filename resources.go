@@ -258,6 +258,13 @@ type PinpageCategoriesListCategoriesParams struct {
 	PageToken runtime.Optional[string]
 	// ParentCategoryId Optional. Omit to list roots; otherwise list direct children of this node.
 	ParentCategoryId runtime.Optional[string]
+	// TreeEtag Optional. Tree snapshot validator obtained from a previous response. When
+	//  present, the listing is served from that snapshot; when the snapshot is no
+	//  longer readable the request fails with PINPAGE_TREE_SNAPSHOT_STALE so
+	//  directory and page listings are never stitched from different tree
+	//  versions. Page tokens embed their snapshot and fail the same way once
+	//  stale; clients restart from the first page with a fresh snapshot.
+	TreeEtag runtime.Optional[string]
 }
 
 // ListCategories ListCategories
@@ -269,8 +276,16 @@ type PinpageCategoriesListCategoriesParams struct {
 // orderBy: Optional. name asc (default) or updated_at desc.
 //
 // parentCategoryId: Optional. Omit to list roots; otherwise list direct children of this node.
+//
+// treeEtag: Optional. Tree snapshot validator obtained from a previous response. When
+//
+//	present, the listing is served from that snapshot; when the snapshot is no
+//	longer readable the request fails with PINPAGE_TREE_SNAPSHOT_STALE so
+//	directory and page listings are never stitched from different tree
+//	versions. Page tokens embed their snapshot and fail the same way once
+//	stale; clients restart from the first page with a fresh snapshot.
 func (s *PinpageCategoriesService) ListCategories(ctx context.Context, params PinpageCategoriesListCategoriesParams, options ...runtime.RequestOption) (*ListCategoriesResponse, error) {
-	return runtime.Execute[*ListCategoriesResponse](ctx, s.client, runtime.Request{Method: "GET", Path: "/v1/users/{user_id}/pinpage-categories", Idempotent: true, NullableResponse: false, PathParams: map[string]string{"user_id": fmt.Sprint(params.UserId)}, Query: url.Values(runtime.Query(map[string]any{"orderBy": params.OrderBy, "page_size": params.PageSize, "page_token": params.PageToken, "parentCategoryId": params.ParentCategoryId})), Fields: []runtime.Field{{Name: "user_id", Value: params.UserId, Required: true, Nullable: false, Enum: []string{}}, {Name: "orderBy", Value: params.OrderBy, Required: false, Nullable: false, Enum: []string{}}, {Name: "page_size", Value: params.PageSize, Required: false, Nullable: false, Enum: []string{}}, {Name: "page_token", Value: params.PageToken, Required: false, Nullable: false, Enum: []string{}}, {Name: "parentCategoryId", Value: params.ParentCategoryId, Required: false, Nullable: false, Enum: []string{}}}}, options...)
+	return runtime.Execute[*ListCategoriesResponse](ctx, s.client, runtime.Request{Method: "GET", Path: "/v1/users/{user_id}/pinpage-categories", Idempotent: true, NullableResponse: false, PathParams: map[string]string{"user_id": fmt.Sprint(params.UserId)}, Query: url.Values(runtime.Query(map[string]any{"orderBy": params.OrderBy, "page_size": params.PageSize, "page_token": params.PageToken, "parentCategoryId": params.ParentCategoryId, "treeEtag": params.TreeEtag})), Fields: []runtime.Field{{Name: "user_id", Value: params.UserId, Required: true, Nullable: false, Enum: []string{}}, {Name: "orderBy", Value: params.OrderBy, Required: false, Nullable: false, Enum: []string{}}, {Name: "page_size", Value: params.PageSize, Required: false, Nullable: false, Enum: []string{}}, {Name: "page_token", Value: params.PageToken, Required: false, Nullable: false, Enum: []string{}}, {Name: "parentCategoryId", Value: params.ParentCategoryId, Required: false, Nullable: false, Enum: []string{}}, {Name: "treeEtag", Value: params.TreeEtag, Required: false, Nullable: false, Enum: []string{}}}}, options...)
 }
 func (s *PinpageCategoriesService) ListCategoriesAll(ctx context.Context, params PinpageCategoriesListCategoriesParams, options ...runtime.RequestOption) iter.Seq2[*Category, error] {
 	return runtime.Paginate(ctx, func(ctx context.Context, token string) (runtime.Page[*Category], error) {
@@ -480,6 +495,21 @@ func (s *PinpageJobsService) Submit(ctx context.Context, params PinpageJobsSubmi
 	return runtime.Execute[*SubmitGenerationResponse](ctx, s.client, runtime.Request{Method: "POST", Path: "/v1/users/{user_id}/pinpage-jobs:submit", Idempotent: true, NullableResponse: false, PathParams: map[string]string{"user_id": fmt.Sprint(params.UserId)}, Headers: http.Header(runtime.Query(map[string]any{"X-Idempotency-Key": params.XIdempotencyKey})), Body: params.Body, Fields: []runtime.Field{{Name: "user_id", Value: params.UserId, Required: true, Nullable: false, Enum: []string{}}, {Name: "X-Idempotency-Key", Value: params.XIdempotencyKey, Required: true, Nullable: false, Enum: []string{}}, {Name: "body", Value: params.Body, Required: true, Nullable: false}}}, options...)
 }
 
+type PinpageLibraryService struct{ client *runtime.Client }
+type PinpageLibrarySnapshotParams struct {
+	UserId string
+	Body   *PinpageLibrarySnapshotBody
+}
+
+// Snapshot GetLibrarySnapshot
+//
+// Return a bounded page of a frozen library; only the final page signs the
+//
+//	reset receipt. Requires trusted Nova App/User/Device and a valid descriptor.
+func (s *PinpageLibraryService) Snapshot(ctx context.Context, params PinpageLibrarySnapshotParams, options ...runtime.RequestOption) (*GetLibrarySnapshotResponse, error) {
+	return runtime.Execute[*GetLibrarySnapshotResponse](ctx, s.client, runtime.Request{Method: "POST", Path: "/v1/users/{user_id}/pinpage-library:snapshot", Idempotent: true, NullableResponse: false, PathParams: map[string]string{"user_id": fmt.Sprint(params.UserId)}, Body: params.Body, Fields: []runtime.Field{{Name: "user_id", Value: params.UserId, Required: true, Nullable: false, Enum: []string{}}, {Name: "body", Value: params.Body, Required: true, Nullable: false}}}, options...)
+}
+
 type PinpageMaterialsService struct{ client *runtime.Client }
 type PinpageMaterialsDeleteMaterialParams struct {
 	// MaterialId Required. Unbound material whose access is revoked.
@@ -581,12 +611,25 @@ func (s *PinpagePagesService) GetPage(ctx context.Context, params PinpagePagesGe
 type PinpagePagesListPagesParams struct {
 	// UserId Required. Owner path; accepts me or the authenticated user's identifier.
 	UserId string
-	// CategoryId Optional. Restrict results to one direct category.
+	// CategoryId Optional. Restrict results to one direct category. Omitting both this
+	//  field and root_only keeps the legacy "all recent pages" listing and never
+	//  means root-only.
 	CategoryId runtime.Optional[string]
 	// OrderBy Optional. created_at desc (default) or created_at asc.
 	OrderBy   runtime.Optional[string]
 	PageSize  runtime.Optional[int64]
 	PageToken runtime.Optional[string]
+	// RootOnly Optional. Explicitly restrict results to pages placed directly at the
+	//  root, regardless of their classification status. Mutually exclusive with
+	//  category_id; sending both is rejected with PINPAGE_CATEGORY_FILTER_CONFLICT.
+	RootOnly runtime.Optional[bool]
+	// TreeEtag Optional. Tree snapshot validator obtained from a previous ListCategories
+	//  or ListPages response. When present, the listing is served from that
+	//  snapshot; when the snapshot is no longer readable the request fails with
+	//  PINPAGE_TREE_SNAPSHOT_STALE instead of stitching a mixed snapshot. Page
+	//  tokens embed their snapshot and fail with the same error once stale;
+	//  clients must restart from the first page with a fresh snapshot.
+	TreeEtag runtime.Optional[string]
 }
 
 // ListPages ListPages
@@ -595,11 +638,27 @@ type PinpagePagesListPagesParams struct {
 //
 // user_id: Required. Owner path; accepts me or the authenticated user's identifier.
 //
-// categoryId: Optional. Restrict results to one direct category.
+// categoryId: Optional. Restrict results to one direct category. Omitting both this
+//
+//	field and root_only keeps the legacy "all recent pages" listing and never
+//	means root-only.
 //
 // orderBy: Optional. created_at desc (default) or created_at asc.
+//
+// rootOnly: Optional. Explicitly restrict results to pages placed directly at the
+//
+//	root, regardless of their classification status. Mutually exclusive with
+//	category_id; sending both is rejected with PINPAGE_CATEGORY_FILTER_CONFLICT.
+//
+// treeEtag: Optional. Tree snapshot validator obtained from a previous ListCategories
+//
+//	or ListPages response. When present, the listing is served from that
+//	snapshot; when the snapshot is no longer readable the request fails with
+//	PINPAGE_TREE_SNAPSHOT_STALE instead of stitching a mixed snapshot. Page
+//	tokens embed their snapshot and fail with the same error once stale;
+//	clients must restart from the first page with a fresh snapshot.
 func (s *PinpagePagesService) ListPages(ctx context.Context, params PinpagePagesListPagesParams, options ...runtime.RequestOption) (*ListPagesResponse, error) {
-	return runtime.Execute[*ListPagesResponse](ctx, s.client, runtime.Request{Method: "GET", Path: "/v1/users/{user_id}/pinpage-pages", Idempotent: true, NullableResponse: false, PathParams: map[string]string{"user_id": fmt.Sprint(params.UserId)}, Query: url.Values(runtime.Query(map[string]any{"categoryId": params.CategoryId, "orderBy": params.OrderBy, "page_size": params.PageSize, "page_token": params.PageToken})), Fields: []runtime.Field{{Name: "user_id", Value: params.UserId, Required: true, Nullable: false, Enum: []string{}}, {Name: "categoryId", Value: params.CategoryId, Required: false, Nullable: false, Enum: []string{}}, {Name: "orderBy", Value: params.OrderBy, Required: false, Nullable: false, Enum: []string{}}, {Name: "page_size", Value: params.PageSize, Required: false, Nullable: false, Enum: []string{}}, {Name: "page_token", Value: params.PageToken, Required: false, Nullable: false, Enum: []string{}}}}, options...)
+	return runtime.Execute[*ListPagesResponse](ctx, s.client, runtime.Request{Method: "GET", Path: "/v1/users/{user_id}/pinpage-pages", Idempotent: true, NullableResponse: false, PathParams: map[string]string{"user_id": fmt.Sprint(params.UserId)}, Query: url.Values(runtime.Query(map[string]any{"categoryId": params.CategoryId, "orderBy": params.OrderBy, "page_size": params.PageSize, "page_token": params.PageToken, "rootOnly": params.RootOnly, "treeEtag": params.TreeEtag})), Fields: []runtime.Field{{Name: "user_id", Value: params.UserId, Required: true, Nullable: false, Enum: []string{}}, {Name: "categoryId", Value: params.CategoryId, Required: false, Nullable: false, Enum: []string{}}, {Name: "orderBy", Value: params.OrderBy, Required: false, Nullable: false, Enum: []string{}}, {Name: "page_size", Value: params.PageSize, Required: false, Nullable: false, Enum: []string{}}, {Name: "page_token", Value: params.PageToken, Required: false, Nullable: false, Enum: []string{}}, {Name: "rootOnly", Value: params.RootOnly, Required: false, Nullable: false, Enum: []string{}}, {Name: "treeEtag", Value: params.TreeEtag, Required: false, Nullable: false, Enum: []string{}}}}, options...)
 }
 func (s *PinpagePagesService) ListPagesAll(ctx context.Context, params PinpagePagesListPagesParams, options ...runtime.RequestOption) iter.Seq2[*PageSummary, error] {
 	return runtime.Paginate(ctx, func(ctx context.Context, token string) (runtime.Page[*PageSummary], error) {
@@ -671,6 +730,33 @@ type PinpagePagesRenamePageParams struct {
 // user_id: Required. Authenticated owner or me.
 func (s *PinpagePagesService) RenamePage(ctx context.Context, params PinpagePagesRenamePageParams, options ...runtime.RequestOption) (*RenamePageResponse, error) {
 	return runtime.Execute[*RenamePageResponse](ctx, s.client, runtime.Request{Method: "POST", Path: "/v1/users/{user_id}/pinpage-pages/{page_id}:rename", Idempotent: true, NullableResponse: false, PathParams: map[string]string{"page_id": fmt.Sprint(params.PageId), "user_id": fmt.Sprint(params.UserId)}, Body: params.Body, Fields: []runtime.Field{{Name: "page_id", Value: params.PageId, Required: true, Nullable: false, Enum: []string{}}, {Name: "user_id", Value: params.UserId, Required: true, Nullable: false, Enum: []string{}}, {Name: "body", Value: params.Body, Required: true, Nullable: false}}}, options...)
+}
+
+type PinpagePagesRetryPageClassificationParams struct {
+	// PageId Required. Owned page whose current classification evaluation failed.
+	PageId string
+	// UserId Required. Owner path; accepts me or the authenticated user's identifier.
+	UserId string
+	// XIdempotencyKey Required opaque idempotency key for this operation.
+	XIdempotencyKey string
+	Body            *PinpagePagesRetryPageClassificationBody
+}
+
+// RetryPageClassification RetryPageClassification
+//
+// Accept an idempotent explicit recovery of the current failed and
+//
+//	recoverable classification evaluation. This is the classification
+//	recovery entry; it never reuses generation retry and never changes the
+//	attribution by itself.
+//
+// page_id: Required. Owned page whose current classification evaluation failed.
+//
+// user_id: Required. Owner path; accepts me or the authenticated user's identifier.
+//
+// X-Idempotency-Key: Required opaque idempotency key for this operation.
+func (s *PinpagePagesService) RetryPageClassification(ctx context.Context, params PinpagePagesRetryPageClassificationParams, options ...runtime.RequestOption) (*RetryPageClassificationResponse, error) {
+	return runtime.Execute[*RetryPageClassificationResponse](ctx, s.client, runtime.Request{Method: "POST", Path: "/v1/users/{user_id}/pinpage-pages/{page_id}:retry-classification", Idempotent: true, NullableResponse: false, PathParams: map[string]string{"page_id": fmt.Sprint(params.PageId), "user_id": fmt.Sprint(params.UserId)}, Headers: http.Header(runtime.Query(map[string]any{"X-Idempotency-Key": params.XIdempotencyKey})), Body: params.Body, Fields: []runtime.Field{{Name: "page_id", Value: params.PageId, Required: true, Nullable: false, Enum: []string{}}, {Name: "user_id", Value: params.UserId, Required: true, Nullable: false, Enum: []string{}}, {Name: "X-Idempotency-Key", Value: params.XIdempotencyKey, Required: true, Nullable: false, Enum: []string{}}, {Name: "body", Value: params.Body, Required: true, Nullable: false}}}, options...)
 }
 
 type PinpagePromptService struct{ client *runtime.Client }

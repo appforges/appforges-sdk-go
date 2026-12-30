@@ -89,8 +89,8 @@ type APIKey struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -184,8 +184,8 @@ type APIKey struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -419,6 +419,3296 @@ func (v *AddMemberResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "member", Value: &v.Member, Required: false, Nullable: false, Enum: []string{}})
 }
 
+type AddSuperAdminRequest struct {
+	UserId runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AddSuperAdminRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *AddSuperAdminRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type AddSuperAdminResponse = any
+type AdminActivity struct {
+	ActiveDays30d runtime.Optional[int64]  `json:"active_days_30d"`
+	EventCount    runtime.Optional[string] `json:"event_count"`
+	// FirstUsedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	FirstUsedAt runtime.Optional[Timestamp] `json:"first_used_at"`
+	// LastUsedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	LastUsedAt runtime.Optional[Timestamp] `json:"last_used_at"`
+	ProductId  runtime.Optional[string]    `json:"product_id"`
+}
+
+func (v AdminActivity) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "active_days_30d", Value: v.ActiveDays30d, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event_count", Value: v.EventCount, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "first_used_at", Value: v.FirstUsedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "last_used_at", Value: v.LastUsedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "product_id", Value: v.ProductId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminActivity) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "active_days_30d", Value: &v.ActiveDays30d, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event_count", Value: &v.EventCount, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "first_used_at", Value: &v.FirstUsedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "last_used_at", Value: &v.LastUsedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "product_id", Value: &v.ProductId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminApplicationCounts struct {
+	AppId            runtime.Optional[string] `json:"app_id"`
+	OauthClientCount runtime.Optional[string] `json:"oauth_client_count"`
+	WebhookCount     runtime.Optional[string] `json:"webhook_count"`
+}
+
+func (v AdminApplicationCounts) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "oauth_client_count", Value: v.OauthClientCount, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "webhook_count", Value: v.WebhookCount, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminApplicationCounts) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "oauth_client_count", Value: &v.OauthClientCount, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "webhook_count", Value: &v.WebhookCount, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminApplicationRef struct {
+	AppId      runtime.Optional[string] `json:"app_id"`
+	OauthAppId runtime.Optional[string] `json:"oauth_app_id"`
+}
+
+func (v AdminApplicationRef) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "oauth_app_id", Value: v.OauthAppId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminApplicationRef) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "oauth_app_id", Value: &v.OauthAppId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminAuthorization struct {
+	AppId           runtime.Optional[string] `json:"app_id"`
+	AppName         runtime.Optional[string] `json:"app_name"`
+	AuthorizationId runtime.Optional[string] `json:"authorization_id"`
+	// AuthorizedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	AuthorizedAt runtime.Optional[Timestamp] `json:"authorized_at"`
+	Scopes       runtime.Optional[[]string]  `json:"scopes"`
+}
+
+func (v AdminAuthorization) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_name", Value: v.AppName, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authorization_id", Value: v.AuthorizationId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authorized_at", Value: v.AuthorizedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "scopes", Value: v.Scopes, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminAuthorization) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_name", Value: &v.AppName, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authorization_id", Value: &v.AuthorizationId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authorized_at", Value: &v.AuthorizedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "scopes", Value: &v.Scopes, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminBatchApplicationCountsRequest struct {
+	Applications runtime.Optional[[]*AdminApplicationRef] `json:"applications"`
+	UserId       runtime.Optional[string]                 `json:"user_id"`
+}
+
+func (v AdminBatchApplicationCountsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "applications", Value: v.Applications, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminBatchApplicationCountsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "applications", Value: &v.Applications, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminBatchApplicationCountsResponse struct {
+	Counts runtime.Optional[[]*AdminApplicationCounts] `json:"counts"`
+}
+
+func (v AdminBatchApplicationCountsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "counts", Value: v.Counts, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *AdminBatchApplicationCountsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "counts", Value: &v.Counts, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type AdminBatchLookupUsersRequest struct {
+	UserIds runtime.Optional[[]string] `json:"user_ids"`
+}
+
+func (v AdminBatchLookupUsersRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "user_ids", Value: v.UserIds, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *AdminBatchLookupUsersRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "user_ids", Value: &v.UserIds, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type AdminBatchLookupUsersResponse struct {
+	Users runtime.Optional[[]*LookupUserResponse] `json:"users"`
+}
+
+func (v AdminBatchLookupUsersResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "users", Value: v.Users, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *AdminBatchLookupUsersResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "users", Value: &v.Users, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type AdminCorrectRegistrationRequest struct {
+	// ConversionEventId Recompute from validated linked events. Never accept a caller-supplied actor.
+	ConversionEventId runtime.Optional[string]   `json:"conversion_event_id"`
+	EvidenceEventIds  runtime.Optional[[]string] `json:"evidence_event_ids"`
+	ExpectedRevision  runtime.Optional[string]   `json:"expected_revision"`
+	FirstTouchEventId runtime.Optional[string]   `json:"first_touch_event_id"`
+	ReasonCode        runtime.Optional[string]   `json:"reason_code"`
+	UserId            runtime.Optional[string]   `json:"user_id"`
+}
+
+func (v AdminCorrectRegistrationRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "conversion_event_id", Value: v.ConversionEventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "evidence_event_ids", Value: v.EvidenceEventIds, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_revision", Value: v.ExpectedRevision, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "first_touch_event_id", Value: v.FirstTouchEventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason_code", Value: v.ReasonCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminCorrectRegistrationRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "conversion_event_id", Value: &v.ConversionEventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "evidence_event_ids", Value: &v.EvidenceEventIds, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_revision", Value: &v.ExpectedRevision, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "first_touch_event_id", Value: &v.FirstTouchEventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason_code", Value: &v.ReasonCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminCorrectRegistrationResponse struct {
+	Revision runtime.Optional[*RegistrationRevision] `json:"revision"`
+}
+
+func (v AdminCorrectRegistrationResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "revision", Value: v.Revision, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *AdminCorrectRegistrationResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "revision", Value: &v.Revision, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type AdminGetRegistrationFunnelRequest struct {
+	// Filter AND before pagination. UTC [start,end). Default dimensions use conversion.
+	//  An unset app_id matches all, explicitly empty matches the unknown bucket.
+	Filter runtime.Optional[*RegistrationFilter] `json:"filter"`
+	// GroupBy Allowlisted dimensions only, including UTC day, first touch and assisted app.
+	GroupBy   runtime.Optional[[]string] `json:"group_by"`
+	PageSize  runtime.Optional[int64]    `json:"page_size"`
+	PageToken runtime.Optional[string]   `json:"page_token"`
+	// Steps Ordered v1 event names
+	Steps runtime.Optional[[]string] `json:"steps"`
+}
+
+func (v AdminGetRegistrationFunnelRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "filter", Value: v.Filter, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "group_by", Value: v.GroupBy, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "steps", Value: v.Steps, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminGetRegistrationFunnelRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "filter", Value: &v.Filter, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "group_by", Value: &v.GroupBy, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "steps", Value: &v.Steps, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminGetRegistrationFunnelResponse struct {
+	// AsOf A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	AsOf          runtime.Optional[Timestamp]                  `json:"as_of"`
+	Groups        runtime.Optional[[]*RegistrationFunnelGroup] `json:"groups"`
+	NextPageToken runtime.Optional[string]                     `json:"next_page_token"`
+}
+
+func (v AdminGetRegistrationFunnelResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "as_of", Value: v.AsOf, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "groups", Value: v.Groups, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminGetRegistrationFunnelResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "as_of", Value: &v.AsOf, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "groups", Value: &v.Groups, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminGetUserNoteRequest struct {
+	UserId runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminGetUserNoteRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *AdminGetUserNoteRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type AdminGetUserNoteResponse struct {
+	AdminNote runtime.Optional[string] `json:"admin_note"`
+	Version   runtime.Optional[string] `json:"version"`
+}
+
+func (v AdminGetUserNoteResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "admin_note", Value: v.AdminNote, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "version", Value: v.Version, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminGetUserNoteResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "admin_note", Value: &v.AdminNote, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "version", Value: &v.Version, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminGetUserOverviewRequest struct {
+	UserId runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminGetUserOverviewRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *AdminGetUserOverviewRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type AdminGetUserOverviewResponse struct {
+	Bio  runtime.Optional[string] `json:"bio"`
+	City runtime.Optional[string] `json:"city"`
+	// CreatedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	CreatedAt         runtime.Optional[Timestamp] `json:"created_at"`
+	DefaultApiVersion runtime.Optional[string]    `json:"default_api_version"`
+	// DeletedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	DeletedAt     runtime.Optional[Timestamp] `json:"deleted_at"`
+	EmailVerified runtime.Optional[bool]      `json:"email_verified"`
+	PhoneVerified runtime.Optional[bool]      `json:"phone_verified"`
+	// Registration Only with audited registration detail access.
+	Registration  runtime.Optional[*RegistrationSnapshot] `json:"registration"`
+	StatusVersion runtime.Optional[string]                `json:"status_version"`
+	// UpdatedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	UpdatedAt runtime.Optional[Timestamp]           `json:"updated_at"`
+	User      runtime.Optional[*LookupUserResponse] `json:"user"`
+	Website   runtime.Optional[string]              `json:"website"`
+}
+
+func (v AdminGetUserOverviewResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "bio", Value: v.Bio, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "city", Value: v.City, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "created_at", Value: v.CreatedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "default_api_version", Value: v.DefaultApiVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "deleted_at", Value: v.DeletedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "email_verified", Value: v.EmailVerified, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "phone_verified", Value: v.PhoneVerified, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration", Value: v.Registration, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "status_version", Value: v.StatusVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "updated_at", Value: v.UpdatedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user", Value: v.User, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "website", Value: v.Website, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminGetUserOverviewResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "bio", Value: &v.Bio, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "city", Value: &v.City, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "created_at", Value: &v.CreatedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "default_api_version", Value: &v.DefaultApiVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "deleted_at", Value: &v.DeletedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "email_verified", Value: &v.EmailVerified, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "phone_verified", Value: &v.PhoneVerified, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration", Value: &v.Registration, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "status_version", Value: &v.StatusVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "updated_at", Value: &v.UpdatedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user", Value: &v.User, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "website", Value: &v.Website, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminGetUserSecuritySummaryRequest struct {
+	UserId runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminGetUserSecuritySummaryRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *AdminGetUserSecuritySummaryRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type AdminGetUserSecuritySummaryResponse struct {
+	ActiveSessions             runtime.Optional[string] `json:"active_sessions"`
+	AuthorizedApplicationCount runtime.Optional[string] `json:"authorized_application_count"`
+	Failures7d                 runtime.Optional[string] `json:"failures_7d"`
+	// LastFailureAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	LastFailureAt        runtime.Optional[Timestamp]              `json:"last_failure_at"`
+	LastLoginEnvironment runtime.Optional[*MaskedAuthEnvironment] `json:"last_login_environment"`
+	// LastSuccessAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	LastSuccessAt runtime.Optional[Timestamp] `json:"last_success_at"`
+	// PasswordChangedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	PasswordChangedAt       runtime.Optional[Timestamp]              `json:"password_changed_at"`
+	PasswordSet             runtime.Optional[bool]                   `json:"password_set"`
+	RecentLogins            runtime.Optional[[]*AdminLogin]          `json:"recent_logins"`
+	RegistrationEnvironment runtime.Optional[*MaskedAuthEnvironment] `json:"registration_environment"`
+	TwoFactorEnabled        runtime.Optional[bool]                   `json:"two_factor_enabled"`
+}
+
+func (v AdminGetUserSecuritySummaryResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "active_sessions", Value: v.ActiveSessions, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authorized_application_count", Value: v.AuthorizedApplicationCount, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "failures_7d", Value: v.Failures7d, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "last_failure_at", Value: v.LastFailureAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "last_login_environment", Value: v.LastLoginEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "last_success_at", Value: v.LastSuccessAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "password_changed_at", Value: v.PasswordChangedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "password_set", Value: v.PasswordSet, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "recent_logins", Value: v.RecentLogins, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_environment", Value: v.RegistrationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "two_factor_enabled", Value: v.TwoFactorEnabled, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminGetUserSecuritySummaryResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "active_sessions", Value: &v.ActiveSessions, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authorized_application_count", Value: &v.AuthorizedApplicationCount, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "failures_7d", Value: &v.Failures7d, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "last_failure_at", Value: &v.LastFailureAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "last_login_environment", Value: &v.LastLoginEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "last_success_at", Value: &v.LastSuccessAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "password_changed_at", Value: &v.PasswordChangedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "password_set", Value: &v.PasswordSet, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "recent_logins", Value: &v.RecentLogins, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_environment", Value: &v.RegistrationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "two_factor_enabled", Value: &v.TwoFactorEnabled, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListAuthorizedApplicationsRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	UserId    runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminListAuthorizedApplicationsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListAuthorizedApplicationsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListAuthorizedApplicationsResponse struct {
+	Applications  runtime.Optional[[]*AdminAuthorization] `json:"applications"`
+	NextPageToken runtime.Optional[string]                `json:"next_page_token"`
+}
+
+func (v AdminListAuthorizedApplicationsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "applications", Value: v.Applications, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListAuthorizedApplicationsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "applications", Value: &v.Applications, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListLoginHistoryRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	// Since A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	Since   runtime.Optional[Timestamp] `json:"since"`
+	Success runtime.Optional[bool]      `json:"success"`
+	// Until A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	Until  runtime.Optional[Timestamp] `json:"until"`
+	UserId runtime.Optional[string]    `json:"user_id"`
+}
+
+func (v AdminListLoginHistoryRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "since", Value: v.Since, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "success", Value: v.Success, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "until", Value: v.Until, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListLoginHistoryRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "since", Value: &v.Since, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "success", Value: &v.Success, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "until", Value: &v.Until, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListLoginHistoryResponse struct {
+	Logins        runtime.Optional[[]*AdminLogin] `json:"logins"`
+	NextPageToken runtime.Optional[string]        `json:"next_page_token"`
+}
+
+func (v AdminListLoginHistoryResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "logins", Value: v.Logins, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListLoginHistoryResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "logins", Value: &v.Logins, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListProductActivityRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	UserId    runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminListProductActivityRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListProductActivityRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListProductActivityResponse struct {
+	Available runtime.Optional[bool] `json:"available"`
+	// CoverageStart A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	CoverageStart runtime.Optional[Timestamp]        `json:"coverage_start"`
+	NextPageToken runtime.Optional[string]           `json:"next_page_token"`
+	Products      runtime.Optional[[]*AdminActivity] `json:"products"`
+}
+
+func (v AdminListProductActivityResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "available", Value: v.Available, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "coverage_start", Value: v.CoverageStart, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "products", Value: v.Products, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListProductActivityResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "available", Value: &v.Available, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "coverage_start", Value: &v.CoverageStart, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "products", Value: &v.Products, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListRegistrationEventsRequest struct {
+	// Filter AND before pagination. UTC [start,end). Default dimensions use conversion.
+	//  An unset app_id matches all, explicitly empty matches the unknown bucket.
+	Filter    runtime.Optional[*RegistrationFilter] `json:"filter"`
+	JourneyId runtime.Optional[string]              `json:"journey_id"`
+	PageSize  runtime.Optional[int64]               `json:"page_size"`
+	PageToken runtime.Optional[string]              `json:"page_token"`
+	UserId    runtime.Optional[string]              `json:"user_id"`
+}
+
+func (v AdminListRegistrationEventsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "filter", Value: v.Filter, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "journey_id", Value: v.JourneyId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListRegistrationEventsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "filter", Value: &v.Filter, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "journey_id", Value: &v.JourneyId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListRegistrationEventsResponse struct {
+	Events        runtime.Optional[[]*AdminRegistrationEvent] `json:"events"`
+	NextPageToken runtime.Optional[string]                    `json:"next_page_token"`
+}
+
+func (v AdminListRegistrationEventsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "events", Value: v.Events, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListRegistrationEventsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "events", Value: &v.Events, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListRegistrationRevisionsRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	UserId    runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminListRegistrationRevisionsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListRegistrationRevisionsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListRegistrationRevisionsResponse struct {
+	NextPageToken runtime.Optional[string]                  `json:"next_page_token"`
+	Revisions     runtime.Optional[[]*RegistrationRevision] `json:"revisions"`
+}
+
+func (v AdminListRegistrationRevisionsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revisions", Value: v.Revisions, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListRegistrationRevisionsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revisions", Value: &v.Revisions, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListUserOperationsRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	UserId    runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminListUserOperationsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListUserOperationsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListUserOperationsResponse struct {
+	// CoverageStart A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	CoverageStart  runtime.Optional[Timestamp]         `json:"coverage_start"`
+	CoveredSources runtime.Optional[[]string]          `json:"covered_sources"`
+	NextPageToken  runtime.Optional[string]            `json:"next_page_token"`
+	Operations     runtime.Optional[[]*AdminOperation] `json:"operations"`
+}
+
+func (v AdminListUserOperationsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "coverage_start", Value: v.CoverageStart, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "covered_sources", Value: v.CoveredSources, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operations", Value: v.Operations, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListUserOperationsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "coverage_start", Value: &v.CoverageStart, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "covered_sources", Value: &v.CoveredSources, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operations", Value: &v.Operations, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListUserOrganizationsRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	UserId    runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminListUserOrganizationsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListUserOrganizationsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListUserOrganizationsResponse struct {
+	NextPageToken runtime.Optional[string]               `json:"next_page_token"`
+	Organizations runtime.Optional[[]*AdminOrganization] `json:"organizations"`
+}
+
+func (v AdminListUserOrganizationsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "organizations", Value: v.Organizations, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListUserOrganizationsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "organizations", Value: &v.Organizations, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListUserSessionsRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	UserId    runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminListUserSessionsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListUserSessionsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListUserSessionsResponse struct {
+	NextPageToken runtime.Optional[string]          `json:"next_page_token"`
+	Sessions      runtime.Optional[[]*AdminSession] `json:"sessions"`
+}
+
+func (v AdminListUserSessionsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "sessions", Value: v.Sessions, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListUserSessionsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "sessions", Value: &v.Sessions, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListUsersRequest struct {
+	// Category Filter before pagination. Reject unknown values with INVALID_ARGUMENT.
+	//  Smithy explicitly requests REAL for its default view.
+	Category runtime.Optional[UserCategory] `json:"category"`
+	PageSize runtime.Optional[int64]        `json:"page_size"`
+	// PageToken Bound to the effective category. Reject tokens from a different category.
+	PageToken runtime.Optional[string] `json:"page_token"`
+	// RegistrationFilter AND before pagination. UTC [start,end). Default dimensions use conversion.
+	//  An unset app_id matches all, explicitly empty matches the unknown bucket.
+	RegistrationFilter runtime.Optional[*RegistrationFilter] `json:"registration_filter"`
+}
+
+func (v AdminListUsersRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "category", Value: v.Category, Required: false, Nullable: false, Enum: []string{"USER_CATEGORY_UNSPECIFIED", "USER_CATEGORY_REAL", "USER_CATEGORY_TEST", "USER_CATEGORY_ALL"}},
+		runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_filter", Value: v.RegistrationFilter, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListUsersRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "category", Value: &v.Category, Required: false, Nullable: false, Enum: []string{"USER_CATEGORY_UNSPECIFIED", "USER_CATEGORY_REAL", "USER_CATEGORY_TEST", "USER_CATEGORY_ALL"}},
+		runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_filter", Value: &v.RegistrationFilter, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListUsersResponse struct {
+	// ConversionSources Authorized users only. Keyed by user_id, restricted to the current page.
+	ConversionSources runtime.Optional[map[string]*VerifiedRegistrationSource] `json:"conversion_sources"`
+	NextPageToken     runtime.Optional[string]                                 `json:"next_page_token"`
+	Users             runtime.Optional[[]*LookupUserResponse]                  `json:"users"`
+}
+
+func (v AdminListUsersResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "conversion_sources", Value: v.ConversionSources, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "users", Value: v.Users, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListUsersResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "conversion_sources", Value: &v.ConversionSources, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "users", Value: &v.Users, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminListUsersResponseConversionSourcesEntry struct {
+	Key runtime.Optional[string] `json:"key"`
+	// Value Only server facts or validated OAuth mappings establish a conversion.
+	//  Empty IDs mean unknown. Never promote claims or infer identity from IP/UA.
+	Value runtime.Optional[*VerifiedRegistrationSource] `json:"value"`
+}
+
+func (v AdminListUsersResponseConversionSourcesEntry) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "key", Value: v.Key, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: v.Value, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminListUsersResponseConversionSourcesEntry) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "key", Value: &v.Key, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: &v.Value, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminLogin struct {
+	Device          runtime.Optional[string]                 `json:"device"`
+	Environment     runtime.Optional[*MaskedAuthEnvironment] `json:"environment"`
+	FailureCategory runtime.Optional[string]                 `json:"failure_category"`
+	LoginId         runtime.Optional[string]                 `json:"login_id"`
+	// LoginType LoginType describes how a login was performed.
+	LoginType runtime.Optional[LoginType] `json:"login_type"`
+	// OccurredAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	OccurredAt runtime.Optional[Timestamp] `json:"occurred_at"`
+	Region     runtime.Optional[string]    `json:"region"`
+	Success    runtime.Optional[bool]      `json:"success"`
+}
+
+func (v AdminLogin) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "device", Value: v.Device, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "environment", Value: v.Environment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "failure_category", Value: v.FailureCategory, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "login_id", Value: v.LoginId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "login_type", Value: v.LoginType, Required: false, Nullable: false, Enum: []string{"LOGIN_TYPE_UNSPECIFIED", "LOGIN_TYPE_PASSWORD", "LOGIN_TYPE_VERIFICATION_CODE", "LOGIN_TYPE_OAUTH", "LOGIN_TYPE_OPAQUE"}},
+		runtime.Field{Name: "occurred_at", Value: v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "region", Value: v.Region, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "success", Value: v.Success, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminLogin) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "device", Value: &v.Device, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "environment", Value: &v.Environment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "failure_category", Value: &v.FailureCategory, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "login_id", Value: &v.LoginId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "login_type", Value: &v.LoginType, Required: false, Nullable: false, Enum: []string{"LOGIN_TYPE_UNSPECIFIED", "LOGIN_TYPE_PASSWORD", "LOGIN_TYPE_VERIFICATION_CODE", "LOGIN_TYPE_OAUTH", "LOGIN_TYPE_OPAQUE"}},
+		runtime.Field{Name: "occurred_at", Value: &v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "region", Value: &v.Region, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "success", Value: &v.Success, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminOperation struct {
+	Action  runtime.Optional[string] `json:"action"`
+	AuditId runtime.Optional[string] `json:"audit_id"`
+	// OccurredAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	OccurredAt    runtime.Optional[Timestamp] `json:"occurred_at"`
+	OperatorId    runtime.Optional[string]    `json:"operator_id"`
+	Outcome       runtime.Optional[string]    `json:"outcome"`
+	ReasonSummary runtime.Optional[string]    `json:"reason_summary"`
+	Source        runtime.Optional[string]    `json:"source"`
+	TargetId      runtime.Optional[string]    `json:"target_id"`
+	TargetType    runtime.Optional[string]    `json:"target_type"`
+	TraceId       runtime.Optional[string]    `json:"trace_id"`
+}
+
+func (v AdminOperation) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "action", Value: v.Action, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "audit_id", Value: v.AuditId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "occurred_at", Value: v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operator_id", Value: v.OperatorId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "outcome", Value: v.Outcome, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason_summary", Value: v.ReasonSummary, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source", Value: v.Source, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_id", Value: v.TargetId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_type", Value: v.TargetType, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "trace_id", Value: v.TraceId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminOperation) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "action", Value: &v.Action, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "audit_id", Value: &v.AuditId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "occurred_at", Value: &v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operator_id", Value: &v.OperatorId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "outcome", Value: &v.Outcome, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason_summary", Value: &v.ReasonSummary, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source", Value: &v.Source, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_id", Value: &v.TargetId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_type", Value: &v.TargetType, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "trace_id", Value: &v.TraceId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminOrganization struct {
+	Name           runtime.Optional[string] `json:"name"`
+	OrganizationId runtime.Optional[string] `json:"organization_id"`
+	Role           runtime.Optional[string] `json:"role"`
+}
+
+func (v AdminOrganization) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "name", Value: v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "organization_id", Value: v.OrganizationId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role", Value: v.Role, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminOrganization) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "name", Value: &v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "organization_id", Value: &v.OrganizationId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role", Value: &v.Role, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+// AdminRegistrationEvent Sanitized projection, never echo a context handle or raw request.
+//
+//	Order by occurred_at, received_at, event_id.
+type AdminRegistrationEvent struct {
+	AttemptId runtime.Optional[string] `json:"attempt_id"`
+	Consent   runtime.Optional[string] `json:"consent"`
+	ErrorCode runtime.Optional[string] `json:"error_code"`
+	Event     runtime.Optional[string] `json:"event"`
+	JourneyId runtime.Optional[string] `json:"journey_id"`
+	// ReceivedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	ReceivedAt    runtime.Optional[Timestamp]          `json:"received_at"`
+	Result        runtime.Optional[string]             `json:"result"`
+	SchemaVersion runtime.Optional[int64]              `json:"schema_version"`
+	Touch         runtime.Optional[*RegistrationTouch] `json:"touch"`
+	TraceId       runtime.Optional[string]             `json:"trace_id"`
+	Writer        runtime.Optional[string]             `json:"writer"`
+}
+
+func (v AdminRegistrationEvent) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "attempt_id", Value: v.AttemptId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "consent", Value: v.Consent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "error_code", Value: v.ErrorCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event", Value: v.Event, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "journey_id", Value: v.JourneyId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "received_at", Value: v.ReceivedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "result", Value: v.Result, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "schema_version", Value: v.SchemaVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "touch", Value: v.Touch, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "trace_id", Value: v.TraceId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "writer", Value: v.Writer, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminRegistrationEvent) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "attempt_id", Value: &v.AttemptId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "consent", Value: &v.Consent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "error_code", Value: &v.ErrorCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event", Value: &v.Event, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "journey_id", Value: &v.JourneyId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "received_at", Value: &v.ReceivedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "result", Value: &v.Result, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "schema_version", Value: &v.SchemaVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "touch", Value: &v.Touch, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "trace_id", Value: &v.TraceId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "writer", Value: &v.Writer, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+// AdminRevealUserFieldRequest Scope: contact (phone/email), registration, last_login or history
+//
+//	(ip/port/user_agent). event_id is required except for contact.
+//	Invalid combinations: INVALID_ARGUMENT. Stale or foreign event: NOT_FOUND.
+//	Missing grant: PERMISSION_DENIED. Failed audit: UNAVAILABLE.
+type AdminRevealUserFieldRequest struct {
+	EventId runtime.Optional[string] `json:"event_id"`
+	Field   runtime.Optional[string] `json:"field"`
+	Scope   runtime.Optional[string] `json:"scope"`
+	// SessionRef Required only for scope=session, field=ip. Opaque reference from AdminSession.
+	SessionRef runtime.Optional[string] `json:"session_ref"`
+	UserId     runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminRevealUserFieldRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "event_id", Value: v.EventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "field", Value: v.Field, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "scope", Value: v.Scope, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_ref", Value: v.SessionRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminRevealUserFieldRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "event_id", Value: &v.EventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "field", Value: &v.Field, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "scope", Value: &v.Scope, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_ref", Value: &v.SessionRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminRevealUserFieldResponse struct {
+	AuditId runtime.Optional[string] `json:"audit_id"`
+	Value   runtime.Optional[string] `json:"value"`
+}
+
+func (v AdminRevealUserFieldResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "audit_id", Value: v.AuditId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: v.Value, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminRevealUserFieldResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "audit_id", Value: &v.AuditId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: &v.Value, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminRevokeAuthorizationRequest struct {
+	AppId           runtime.Optional[string] `json:"app_id"`
+	AuthorizationId runtime.Optional[string] `json:"authorization_id"`
+	ClientRequestId runtime.Optional[string] `json:"client_request_id"`
+	Reason          runtime.Optional[string] `json:"reason"`
+	UserId          runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminRevokeAuthorizationRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authorization_id", Value: v.AuthorizationId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_request_id", Value: v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminRevokeAuthorizationRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authorization_id", Value: &v.AuthorizationId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_request_id", Value: &v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: &v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminRevokeAuthorizationResponse struct {
+	// EffectiveAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	EffectiveAt runtime.Optional[Timestamp] `json:"effective_at"`
+}
+
+func (v AdminRevokeAuthorizationResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "effective_at", Value: v.EffectiveAt, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *AdminRevokeAuthorizationResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "effective_at", Value: &v.EffectiveAt, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type AdminSession struct {
+	Device runtime.Optional[string] `json:"device"`
+	// ExpiresAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	ExpiresAt runtime.Optional[Timestamp] `json:"expires_at"`
+	// LastActiveAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	LastActiveAt runtime.Optional[Timestamp] `json:"last_active_at"`
+	// LoginAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	LoginAt    runtime.Optional[Timestamp] `json:"login_at"`
+	MaskedIp   runtime.Optional[string]    `json:"masked_ip"`
+	Region     runtime.Optional[string]    `json:"region"`
+	SessionRef runtime.Optional[string]    `json:"session_ref"`
+	// SourcePort Trusted client source port, omitted when unavailable.
+	SourcePort runtime.Optional[int64] `json:"source_port"`
+}
+
+func (v AdminSession) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "device", Value: v.Device, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expires_at", Value: v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "last_active_at", Value: v.LastActiveAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "login_at", Value: v.LoginAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "masked_ip", Value: v.MaskedIp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "region", Value: v.Region, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_ref", Value: v.SessionRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_port", Value: v.SourcePort, Required: false, Nullable: true, Enum: []string{}},
+	)
+}
+func (v *AdminSession) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "device", Value: &v.Device, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expires_at", Value: &v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "last_active_at", Value: &v.LastActiveAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "login_at", Value: &v.LoginAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "masked_ip", Value: &v.MaskedIp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "region", Value: &v.Region, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_ref", Value: &v.SessionRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_port", Value: &v.SourcePort, Required: false, Nullable: true, Enum: []string{}},
+	)
+}
+
+type AdminSetUserStatusRequest struct {
+	ClientRequestId runtime.Optional[string] `json:"client_request_id"`
+	ExpectedVersion runtime.Optional[string] `json:"expected_version"`
+	Reason          runtime.Optional[string] `json:"reason"`
+	// Status UserStatus represents the account status.
+	Status runtime.Optional[UserStatus] `json:"status"`
+	UserId runtime.Optional[string]     `json:"user_id"`
+}
+
+func (v AdminSetUserStatusRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "client_request_id", Value: v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_version", Value: v.ExpectedVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "status", Value: v.Status, Required: false, Nullable: false, Enum: []string{"USER_STATUS_UNSPECIFIED", "USER_STATUS_ACTIVE", "USER_STATUS_SUSPENDED", "USER_STATUS_DELETED"}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminSetUserStatusRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "client_request_id", Value: &v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_version", Value: &v.ExpectedVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: &v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "status", Value: &v.Status, Required: false, Nullable: false, Enum: []string{"USER_STATUS_UNSPECIFIED", "USER_STATUS_ACTIVE", "USER_STATUS_SUSPENDED", "USER_STATUS_DELETED"}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminSetUserStatusResponse struct {
+	// EffectiveAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	EffectiveAt runtime.Optional[Timestamp] `json:"effective_at"`
+	// Status UserStatus represents the account status.
+	Status        runtime.Optional[UserStatus] `json:"status"`
+	StatusVersion runtime.Optional[string]     `json:"status_version"`
+}
+
+func (v AdminSetUserStatusResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "effective_at", Value: v.EffectiveAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "status", Value: v.Status, Required: false, Nullable: false, Enum: []string{"USER_STATUS_UNSPECIFIED", "USER_STATUS_ACTIVE", "USER_STATUS_SUSPENDED", "USER_STATUS_DELETED"}},
+		runtime.Field{Name: "status_version", Value: v.StatusVersion, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminSetUserStatusResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "effective_at", Value: &v.EffectiveAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "status", Value: &v.Status, Required: false, Nullable: false, Enum: []string{"USER_STATUS_UNSPECIFIED", "USER_STATUS_ACTIVE", "USER_STATUS_SUSPENDED", "USER_STATUS_DELETED"}},
+		runtime.Field{Name: "status_version", Value: &v.StatusVersion, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminTerminateAllSessionsRequest struct {
+	ClientRequestId runtime.Optional[string] `json:"client_request_id"`
+	Reason          runtime.Optional[string] `json:"reason"`
+	UserId          runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminTerminateAllSessionsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "client_request_id", Value: v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminTerminateAllSessionsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "client_request_id", Value: &v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: &v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminTerminateAllSessionsResponse struct {
+	// EffectiveAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	EffectiveAt  runtime.Optional[Timestamp] `json:"effective_at"`
+	RevokedCount runtime.Optional[string]    `json:"revoked_count"`
+}
+
+func (v AdminTerminateAllSessionsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "effective_at", Value: v.EffectiveAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revoked_count", Value: v.RevokedCount, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminTerminateAllSessionsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "effective_at", Value: &v.EffectiveAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revoked_count", Value: &v.RevokedCount, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminTerminateSessionRequest struct {
+	ClientRequestId runtime.Optional[string] `json:"client_request_id"`
+	Reason          runtime.Optional[string] `json:"reason"`
+	SessionRef      runtime.Optional[string] `json:"session_ref"`
+	UserId          runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminTerminateSessionRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "client_request_id", Value: v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_ref", Value: v.SessionRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminTerminateSessionRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "client_request_id", Value: &v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: &v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_ref", Value: &v.SessionRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminTerminateSessionResponse struct {
+	// EffectiveAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	EffectiveAt  runtime.Optional[Timestamp] `json:"effective_at"`
+	RevokedCount runtime.Optional[string]    `json:"revoked_count"`
+}
+
+func (v AdminTerminateSessionResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "effective_at", Value: v.EffectiveAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revoked_count", Value: v.RevokedCount, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminTerminateSessionResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "effective_at", Value: &v.EffectiveAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revoked_count", Value: &v.RevokedCount, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminUpdateUserNoteRequest struct {
+	AdminNote       runtime.Optional[string] `json:"admin_note"`
+	ExpectedVersion runtime.Optional[string] `json:"expected_version"`
+	UserId          runtime.Optional[string] `json:"user_id"`
+}
+
+func (v AdminUpdateUserNoteRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "admin_note", Value: v.AdminNote, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "expected_version", Value: v.ExpectedVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AdminUpdateUserNoteRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "admin_note", Value: &v.AdminNote, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "expected_version", Value: &v.ExpectedVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type AdminUpdateUserNoteResponse struct {
+	Version runtime.Optional[string] `json:"version"`
+}
+
+func (v AdminUpdateUserNoteResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "version", Value: v.Version, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *AdminUpdateUserNoteResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "version", Value: &v.Version, Required: false, Nullable: false, Enum: []string{}})
+}
+
 // Any Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
 type Any struct {
 	// Type A URL/resource name that uniquely identifies the type of the serialized message.
@@ -430,6 +3720,88 @@ func (v Any) MarshalJSON() ([]byte, error) {
 }
 func (v *Any) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "@type", Value: &v.Type, Required: false, Nullable: false, Enum: []string{}})
+}
+
+// AppSessionBinding Opaque application session identifiers, scoped to issuer, environment and authenticated
+//
+//	client. Both required when present. They are comparisons, not credentials.
+type AppSessionBinding struct {
+	AppSessionId runtime.Optional[string] `json:"app_session_id"`
+	AppVersion   runtime.Optional[string] `json:"app_version"`
+}
+
+func (v AppSessionBinding) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_session_id", Value: v.AppSessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_version", Value: v.AppVersion, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AppSessionBinding) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_session_id", Value: &v.AppSessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_version", Value: &v.AppVersion, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+// AppforgesAuthorizationV1AcceptedOperationReference Non-secret locators for the existing operation and current caller authority.
+//
+//	Every field is checked against committed records, never trusted by itself.
+//	Tracing IDs, credentials, requested user IDs and target URLs are not locators.
+type AppforgesAuthorizationV1AcceptedOperationReference struct {
+	// Action Query cannot authorize execution or acquire a new provider request identity.
+	Action             runtime.Optional[AppforgesAuthorizationV1OperationAuthorizationAction] `json:"action"`
+	CallRef            runtime.Optional[string]                                               `json:"call_ref"`
+	DispatchGeneration runtime.Optional[string]                                               `json:"dispatch_generation"`
+	FencingToken       runtime.Optional[string]                                               `json:"fencing_token"`
+	LeaseOwner         runtime.Optional[string]                                               `json:"lease_owner"`
+	LogicalAttemptId   runtime.Optional[string]                                               `json:"logical_attempt_id"`
+	OperationRef       runtime.Optional[string]                                               `json:"operation_ref"`
+	OperationRevision  runtime.Optional[string]                                               `json:"operation_revision"`
+	ProviderRequestId  runtime.Optional[string]                                               `json:"provider_request_id"`
+}
+
+func (v AppforgesAuthorizationV1AcceptedOperationReference) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "action", Value: v.Action, Required: false, Nullable: false, Enum: []string{"OPERATION_AUTHORIZATION_ACTION_UNSPECIFIED", "OPERATION_AUTHORIZATION_ACTION_EXECUTE", "OPERATION_AUTHORIZATION_ACTION_QUERY"}},
+		runtime.Field{Name: "call_ref", Value: v.CallRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "dispatch_generation", Value: v.DispatchGeneration, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "fencing_token", Value: v.FencingToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "lease_owner", Value: v.LeaseOwner, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "logical_attempt_id", Value: v.LogicalAttemptId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operation_ref", Value: v.OperationRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operation_revision", Value: v.OperationRevision, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "provider_request_id", Value: v.ProviderRequestId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AppforgesAuthorizationV1AcceptedOperationReference) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "action", Value: &v.Action, Required: false, Nullable: false, Enum: []string{"OPERATION_AUTHORIZATION_ACTION_UNSPECIFIED", "OPERATION_AUTHORIZATION_ACTION_EXECUTE", "OPERATION_AUTHORIZATION_ACTION_QUERY"}},
+		runtime.Field{Name: "call_ref", Value: &v.CallRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "dispatch_generation", Value: &v.DispatchGeneration, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "fencing_token", Value: &v.FencingToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "lease_owner", Value: &v.LeaseOwner, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "logical_attempt_id", Value: &v.LogicalAttemptId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operation_ref", Value: &v.OperationRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operation_revision", Value: &v.OperationRevision, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "provider_request_id", Value: &v.ProviderRequestId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+// AppforgesAuthorizationV1OperationAuthorizationAction Query cannot authorize execution or acquire a new provider request identity.
+type AppforgesAuthorizationV1OperationAuthorizationAction string
+
+const (
+	AppforgesAuthorizationV1OperationAuthorizationActionOPERATIONAUTHORIZATIONACTIONUNSPECIFIED AppforgesAuthorizationV1OperationAuthorizationAction = "OPERATION_AUTHORIZATION_ACTION_UNSPECIFIED"
+	AppforgesAuthorizationV1OperationAuthorizationActionOPERATIONAUTHORIZATIONACTIONEXECUTE     AppforgesAuthorizationV1OperationAuthorizationAction = "OPERATION_AUTHORIZATION_ACTION_EXECUTE"
+	AppforgesAuthorizationV1OperationAuthorizationActionOPERATIONAUTHORIZATIONACTIONQUERY       AppforgesAuthorizationV1OperationAuthorizationAction = "OPERATION_AUTHORIZATION_ACTION_QUERY"
+)
+
+func (v *AppforgesAuthorizationV1OperationAuthorizationAction) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"OPERATION_AUTHORIZATION_ACTION_UNSPECIFIED", "OPERATION_AUTHORIZATION_ACTION_EXECUTE", "OPERATION_AUTHORIZATION_ACTION_QUERY"}}); err != nil {
+		return err
+	}
+	*v = AppforgesAuthorizationV1OperationAuthorizationAction(value)
+	return nil
+}
+func (v AppforgesAuthorizationV1OperationAuthorizationAction) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalEnum(string(v), []string{"OPERATION_AUTHORIZATION_ACTION_UNSPECIFIED", "OPERATION_AUTHORIZATION_ACTION_EXECUTE", "OPERATION_AUTHORIZATION_ACTION_QUERY"})
 }
 
 // AppforgesCommonV1PaginationRequest Pagination request parameters.
@@ -463,6 +3835,37 @@ func (v AppforgesCommonV1PaginationResponse) MarshalJSON() ([]byte, error) {
 func (v *AppforgesCommonV1PaginationResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "total_count", Value: &v.TotalCount, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+// AppforgesSyncV1SnapshotDescriptor RESET 恢复用的快照描述符。由 Sync 根据注册表生成并签名；客户端不能替换
+//
+//	method 或 owner_service。
+type AppforgesSyncV1SnapshotDescriptor struct {
+	EstimatedBytes runtime.Optional[string] `json:"estimated_bytes"`
+	EstimatedItems runtime.Optional[string] `json:"estimated_items"`
+	Method         runtime.Optional[string] `json:"method"`
+	OwnerService   runtime.Optional[string] `json:"owner_service"`
+	ResumeToken    runtime.Optional[string] `json:"resume_token"`
+	SyncBarrier    runtime.Optional[string] `json:"sync_barrier"`
+}
+
+func (v AppforgesSyncV1SnapshotDescriptor) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "estimated_bytes", Value: v.EstimatedBytes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "estimated_items", Value: v.EstimatedItems, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "method", Value: v.Method, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "owner_service", Value: v.OwnerService, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "resume_token", Value: v.ResumeToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "sync_barrier", Value: v.SyncBarrier, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AppforgesSyncV1SnapshotDescriptor) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "estimated_bytes", Value: &v.EstimatedBytes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "estimated_items", Value: &v.EstimatedItems, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "method", Value: &v.Method, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "owner_service", Value: &v.OwnerService, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "resume_token", Value: &v.ResumeToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "sync_barrier", Value: &v.SyncBarrier, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 
@@ -658,8 +4061,8 @@ type Article struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -758,8 +4161,8 @@ type Article struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -885,8 +4288,8 @@ type Asset struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -993,6 +4396,43 @@ func (v AssetType) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalEnum(string(v), []string{"ASSET_TYPE_UNSPECIFIED", "ASSET_TYPE_IMAGE", "ASSET_TYPE_VIDEO", "ASSET_TYPE_AUDIO", "ASSET_TYPE_DOCUMENT"})
 }
 
+// AuthenticationEnvironment Transport observations require trusted server provenance. UA and language
+//
+//	are client claims. Omit unknown values, especially the source port.
+type AuthenticationEnvironment struct {
+	AppVersion        runtime.Optional[string] `json:"app_version"`
+	ClientIp          runtime.Optional[string] `json:"client_ip"`
+	Language          runtime.Optional[string] `json:"language"`
+	SourceApp         runtime.Optional[string] `json:"source_app"`
+	SourcePort        runtime.Optional[int64]  `json:"source_port"`
+	TransportProtocol runtime.Optional[string] `json:"transport_protocol"`
+	UserAgent         runtime.Optional[string] `json:"user_agent"`
+}
+
+func (v AuthenticationEnvironment) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_version", Value: v.AppVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "client_ip", Value: v.ClientIp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "language", Value: v.Language, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_app", Value: v.SourceApp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_port", Value: v.SourcePort, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "transport_protocol", Value: v.TransportProtocol, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "user_agent", Value: v.UserAgent, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *AuthenticationEnvironment) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_version", Value: &v.AppVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "client_ip", Value: &v.ClientIp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "language", Value: &v.Language, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_app", Value: &v.SourceApp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_port", Value: &v.SourcePort, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "transport_protocol", Value: &v.TransportProtocol, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "user_agent", Value: &v.UserAgent, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+// AuthorizeRequest Authorize and SubmitConsent bind the authenticated session and its IAM
+//
+//	generation to the code. Never accept a caller-selected source or subject.
 type AuthorizeRequest struct {
 	ClientId runtime.Optional[string] `json:"client_id"`
 	// CodeChallenge PKCE: base64url(SHA256(code_verifier))
@@ -1006,6 +4446,10 @@ type AuthorizeRequest struct {
 	//  码上已存有 nonce 则优先用存储值。仅当 scope 包含 "openid" 时有意义。
 	Nonce       runtime.Optional[string] `json:"nonce"`
 	RedirectUri runtime.Optional[string] `json:"redirect_uri"`
+	// RegistrationContext Optional, untrusted attribution only. Ignore absent, invalid or unsupported
+	//  extensions without changing authentication. Never embed in OAuth state.
+	//  Bind server-side to authorization or verification txid. IDs alone prove nothing.
+	RegistrationContext runtime.Optional[*RegistrationContext] `json:"registration_context"`
 	// ResponseType "code"
 	ResponseType runtime.Optional[string] `json:"response_type"`
 	// Scope Space-delimited scopes
@@ -1020,6 +4464,7 @@ func (v AuthorizeRequest) MarshalJSON() ([]byte, error) {
 		runtime.Field{Name: "code_challenge_method", Value: v.CodeChallengeMethod, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "nonce", Value: v.Nonce, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "redirect_uri", Value: v.RedirectUri, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "response_type", Value: v.ResponseType, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "scope", Value: v.Scope, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "state", Value: v.State, Required: false, Nullable: false, Enum: []string{}},
@@ -1031,6 +4476,7 @@ func (v *AuthorizeRequest) UnmarshalJSON(data []byte) error {
 		runtime.Field{Name: "code_challenge_method", Value: &v.CodeChallengeMethod, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "nonce", Value: &v.Nonce, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "redirect_uri", Value: &v.RedirectUri, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: &v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "response_type", Value: &v.ResponseType, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "scope", Value: &v.Scope, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "state", Value: &v.State, Required: false, Nullable: false, Enum: []string{}},
@@ -1133,8 +4579,8 @@ type AuthorizedApplication struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -1224,8 +4670,8 @@ type AuthorizedApplication struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -1343,8 +4789,8 @@ type AvatarRetirement struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -1400,6 +4846,53 @@ func (v *AvatarRetirementState) UnmarshalJSON(data []byte) error {
 }
 func (v AvatarRetirementState) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalEnum(string(v), []string{"AVATAR_RETIREMENT_STATE_UNSPECIFIED", "AVATAR_RETIREMENT_STATE_BINDABLE", "AVATAR_RETIREMENT_STATE_RETIRING", "AVATAR_RETIREMENT_STATE_RETIRED"})
+}
+
+type BatchCheckFollowStatusRequest struct {
+	UserIds runtime.Optional[[]string] `json:"user_ids"`
+}
+
+func (v BatchCheckFollowStatusRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "user_ids", Value: v.UserIds, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *BatchCheckFollowStatusRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "user_ids", Value: &v.UserIds, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type BatchCheckFollowStatusResponse struct {
+	UserIds runtime.Optional[[]string] `json:"user_ids"`
+}
+
+func (v BatchCheckFollowStatusResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "user_ids", Value: v.UserIds, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *BatchCheckFollowStatusResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "user_ids", Value: &v.UserIds, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type BatchGetProfileSummariesRequest struct {
+	// Profiles 1..200 unique users; at most 16 distinct relationship contexts per batch.
+	Profiles runtime.Optional[[]ProfileSummaryLookup] `json:"profiles"`
+}
+
+func (v BatchGetProfileSummariesRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "profiles", Value: v.Profiles, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *BatchGetProfileSummariesRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "profiles", Value: &v.Profiles, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type BatchGetProfileSummariesResponse struct {
+	// Profiles Exactly one result per input, in input order. Permissions are checked even
+	//  for NOT_MODIFIED; dependency failures fail the batch, never grant access.
+	Profiles runtime.Optional[[]*ProfileSummaryResult] `json:"profiles"`
+}
+
+func (v BatchGetProfileSummariesResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "profiles", Value: v.Profiles, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *BatchGetProfileSummariesResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "profiles", Value: &v.Profiles, Required: false, Nullable: false, Enum: []string{}})
 }
 
 // BatchPublishArticleRequest BatchPublishArticleRequest 将一篇文章同时发布到多个平台。
@@ -2228,6 +5721,10 @@ type CheckRequest struct {
 	//    "org:org01xyz..."         (Organization)
 	//    "workspace:wsp..."        (Workspace)
 	//    "credential:key..."       (API Key)
+	//  Smithy uses exactly "smithy:console". In that domain user_id must be
+	//  the verified operator. action is the full registered operation code
+	//  (for example "apps.app.create"). Deny inactive accounts and unknown
+	//  operations even for super admins. Never authorize by effective_role.
 	Resource runtime.Optional[string] `json:"resource"`
 	// UserId Required. The principal whose permissions are being tested. Opaque
 	//  entity-id with `usr` prefix; legacy formats also accepted.
@@ -2424,6 +5921,42 @@ func (v *CompleteAvatarRetirementResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "retirement", Value: &v.Retirement, Required: false, Nullable: false, Enum: []string{}})
 }
 
+// CompleteGraphVerificationRequest The caller cannot select or override the transaction's target or purpose.
+type CompleteGraphVerificationRequest struct {
+	// AuthenticationEnvironment Transport observations require trusted server provenance. UA and language
+	//  are client claims. Omit unknown values, especially the source port.
+	AuthenticationEnvironment runtime.Optional[*AuthenticationEnvironment] `json:"authentication_environment"`
+	Code                      runtime.Optional[string]                     `json:"code"`
+	CodeVerifier              runtime.Optional[string]                     `json:"code_verifier"`
+	// DeviceInfo DeviceInfo describes the client device.
+	DeviceInfo runtime.Optional[*DeviceInfo] `json:"device_info"`
+	// RegistrationContext Optional, untrusted attribution only. Ignore absent, invalid or unsupported
+	//  extensions without changing authentication. Never embed in OAuth state.
+	//  Bind server-side to authorization or verification txid. IDs alone prove nothing.
+	RegistrationContext runtime.Optional[*RegistrationContext] `json:"registration_context"`
+	Txid                runtime.Optional[string]               `json:"txid"`
+}
+
+func (v CompleteGraphVerificationRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "authentication_environment", Value: v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code_verifier", Value: v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_info", Value: v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "txid", Value: v.Txid, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *CompleteGraphVerificationRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "authentication_environment", Value: &v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code_verifier", Value: &v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_info", Value: &v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: &v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "txid", Value: &v.Txid, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type CompleteGraphVerificationResponse = any
 type CompleteUploadRequest struct {
 	// UploadId Required. OPEN or idempotently completed upload identifier.
 	UploadId string `json:"upload_id"`
@@ -2485,6 +6018,161 @@ func (v ConfirmUploadResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *ConfirmUploadResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "asset", Value: &v.Asset, Required: false, Nullable: false, Enum: []string{}})
+}
+
+// ConsumeManagementTargetRequest Authenticate the Account BFF independently. Atomically verify audience,
+//
+//	environment, issuer, purpose, live grant and source generations, deadline
+//	and pending status before marking the reference consumed.
+type ConsumeManagementTargetRequest struct {
+	Purpose runtime.Optional[string] `json:"purpose"`
+	Ref     runtime.Optional[string] `json:"ref"`
+}
+
+func (v ConsumeManagementTargetRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "purpose", Value: v.Purpose, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "ref", Value: v.Ref, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ConsumeManagementTargetRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "purpose", Value: &v.Purpose, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "ref", Value: &v.Ref, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+// ConsumeManagementTargetResponse Server-only snapshot. Independently prove browser membership for user_id.
+//
+//	Reauthentication must recheck the source and preserve the original deadline.
+type ConsumeManagementTargetResponse struct {
+	AppSessionId runtime.Optional[string] `json:"app_session_id"`
+	AppVersion   runtime.Optional[string] `json:"app_version"`
+	ClientId     runtime.Optional[string] `json:"client_id"`
+	Environment  runtime.Optional[string] `json:"environment"`
+	// ExpiresAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	ExpiresAt       runtime.Optional[Timestamp] `json:"expires_at"`
+	Issuer          runtime.Optional[string]    `json:"issuer"`
+	ReturnUri       runtime.Optional[string]    `json:"return_uri"`
+	SourceSessionId runtime.Optional[string]    `json:"source_session_id"`
+	SourceVersion   runtime.Optional[string]    `json:"source_version"`
+	Sub             runtime.Optional[string]    `json:"sub"`
+	UserId          runtime.Optional[string]    `json:"user_id"`
+}
+
+func (v ConsumeManagementTargetResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_session_id", Value: v.AppSessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_version", Value: v.AppVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_id", Value: v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "environment", Value: v.Environment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expires_at", Value: v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "issuer", Value: v.Issuer, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "return_uri", Value: v.ReturnUri, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "source_session_id", Value: v.SourceSessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_version", Value: v.SourceVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "sub", Value: v.Sub, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ConsumeManagementTargetResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_session_id", Value: &v.AppSessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_version", Value: &v.AppVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_id", Value: &v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "environment", Value: &v.Environment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expires_at", Value: &v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "issuer", Value: &v.Issuer, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "return_uri", Value: &v.ReturnUri, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "source_session_id", Value: &v.SourceSessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_version", Value: &v.SourceVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "sub", Value: &v.Sub, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
 }
 
 // ContentBudgetSummary ContentBudgetSummary explains the current single-page readability budget.
@@ -3069,8 +6757,8 @@ type CreateAPIKeyRequest struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -3308,6 +6996,60 @@ func (v *CreateGenerationResponse) UnmarshalJSON(data []byte) error {
 	)
 }
 
+// CreateManagementTargetRequest Authenticated application BFF only. Derive the subject and source from
+//
+//	the active user grant, never from caller claims. Match client, application
+//	generation, configured environment and issuer. Reject unbound legacy grants.
+//	All fields required except return_uri. Never log proof or reference.
+type CreateManagementTargetRequest struct {
+	AccessToken  runtime.Optional[string] `json:"access_token"`
+	AppSessionId runtime.Optional[string] `json:"app_session_id"`
+	AppVersion   runtime.Optional[string] `json:"app_version"`
+	// Audience Configured Account BFF only.
+	Audience runtime.Optional[string] `json:"audience"`
+	// Purpose Only "manage_account".
+	Purpose runtime.Optional[string] `json:"purpose"`
+	// ReturnUri Exact registered URI for this client.
+	ReturnUri runtime.Optional[string] `json:"return_uri"`
+}
+
+func (v CreateManagementTargetRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "access_token", Value: v.AccessToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_session_id", Value: v.AppSessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_version", Value: v.AppVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "audience", Value: v.Audience, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "purpose", Value: v.Purpose, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "return_uri", Value: v.ReturnUri, Required: false, Nullable: true, Enum: []string{}},
+	)
+}
+func (v *CreateManagementTargetRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "access_token", Value: &v.AccessToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_session_id", Value: &v.AppSessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_version", Value: &v.AppVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "audience", Value: &v.Audience, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "purpose", Value: &v.Purpose, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "return_uri", Value: &v.ReturnUri, Required: false, Nullable: true, Enum: []string{}},
+	)
+}
+
+type CreateManagementTargetResponse struct {
+	// ExpiresAt 60 seconds from issuance.
+	ExpiresAt runtime.Optional[Timestamp] `json:"expires_at"`
+	// Ref Random, single-use, POST body only. Not a login credential.
+	Ref runtime.Optional[string] `json:"ref"`
+}
+
+func (v CreateManagementTargetResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "expires_at", Value: v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "ref", Value: v.Ref, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *CreateManagementTargetResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "expires_at", Value: &v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "ref", Value: &v.Ref, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
 type CreateOAuthClientRequest struct {
 	AllowedGrantTypes runtime.Optional[[]GrantType]    `json:"allowed_grant_types"`
 	AllowedIdentities runtime.Optional[[]IdentityType] `json:"allowed_identities"`
@@ -3498,6 +7240,39 @@ func (v *CreateProjectResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "project", Value: &v.Project, Required: false, Nullable: false, Enum: []string{}})
 }
 
+type CreateRoleRequest struct {
+	Code            runtime.Optional[string]   `json:"code"`
+	Description     runtime.Optional[string]   `json:"description"`
+	Name            runtime.Optional[string]   `json:"name"`
+	PermissionCodes runtime.Optional[[]string] `json:"permission_codes"`
+}
+
+func (v CreateRoleRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "description", Value: v.Description, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "name", Value: v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "permission_codes", Value: v.PermissionCodes, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *CreateRoleRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "description", Value: &v.Description, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "name", Value: &v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "permission_codes", Value: &v.PermissionCodes, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type CreateRoleResponse struct {
+	Role runtime.Optional[*SmithyRole] `json:"role"`
+}
+
+func (v CreateRoleResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "role", Value: v.Role, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *CreateRoleResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "role", Value: &v.Role, Required: false, Nullable: false, Enum: []string{}})
+}
+
 type CreateScopeRequest struct {
 	Category    runtime.Optional[string] `json:"category"`
 	Description runtime.Optional[string] `json:"description"`
@@ -3557,20 +7332,115 @@ func (v *CreateSessionRequest) UnmarshalJSON(data []byte) error {
 
 type CreateSessionResponse struct {
 	CsrfToken runtime.Optional[string] `json:"csrf_token"`
-	SessionId runtime.Optional[string] `json:"session_id"`
+	// ExpiresAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	ExpiresAt      runtime.Optional[Timestamp] `json:"expires_at"`
+	SessionId      runtime.Optional[string]    `json:"session_id"`
+	SessionVersion runtime.Optional[string]    `json:"session_version"`
 	// Tokens TokenPair contains access and refresh tokens returned after authentication.
 	Tokens runtime.Optional[*TokenPair] `json:"tokens"`
 }
 
 func (v CreateSessionResponse) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "csrf_token", Value: v.CsrfToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expires_at", Value: v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "session_id", Value: v.SessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_version", Value: v.SessionVersion, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "tokens", Value: v.Tokens, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *CreateSessionResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "csrf_token", Value: &v.CsrfToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expires_at", Value: &v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "session_id", Value: &v.SessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_version", Value: &v.SessionVersion, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "tokens", Value: &v.Tokens, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
@@ -3758,6 +7628,30 @@ func (v *CreateWebhookResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "signing_secret", Value: &v.SigningSecret, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "webhook", Value: &v.Webhook, Required: false, Nullable: false, Enum: []string{}},
 	)
+}
+
+// CredentialKind Authoritative credential provenance, resolved by IAM from stored credentials.
+//
+//	Bearer syntax, a token prefix or a caller-supplied claim cannot establish it.
+type CredentialKind string
+
+const (
+	CredentialKindCREDENTIALKINDUNSPECIFIED      CredentialKind = "CREDENTIAL_KIND_UNSPECIFIED"
+	CredentialKindCREDENTIALKINDOAUTHACCESSTOKEN CredentialKind = "CREDENTIAL_KIND_OAUTH_ACCESS_TOKEN"
+	CredentialKindCREDENTIALKINDAPIKEY           CredentialKind = "CREDENTIAL_KIND_API_KEY"
+	CredentialKindCREDENTIALKINDOTHER            CredentialKind = "CREDENTIAL_KIND_OTHER"
+)
+
+func (v *CredentialKind) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"CREDENTIAL_KIND_UNSPECIFIED", "CREDENTIAL_KIND_OAUTH_ACCESS_TOKEN", "CREDENTIAL_KIND_API_KEY", "CREDENTIAL_KIND_OTHER"}}); err != nil {
+		return err
+	}
+	*v = CredentialKind(value)
+	return nil
+}
+func (v CredentialKind) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalEnum(string(v), []string{"CREDENTIAL_KIND_UNSPECIFIED", "CREDENTIAL_KIND_OAUTH_ACCESS_TOKEN", "CREDENTIAL_KIND_API_KEY", "CREDENTIAL_KIND_OTHER"})
 }
 
 // CurrentVersionSummary CurrentVersionSummary is the lightweight projection of a page's current,
@@ -4023,6 +7917,18 @@ func (v *DeleteProjectRequest) UnmarshalJSON(data []byte) error {
 }
 
 type DeleteProjectResponse = any
+type DeleteRoleRequest struct {
+	RoleId runtime.Optional[string] `json:"role_id"`
+}
+
+func (v DeleteRoleRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "role_id", Value: v.RoleId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *DeleteRoleRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "role_id", Value: &v.RoleId, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type DeleteRoleResponse = any
 type DeleteVertexAPIKeyRequest struct {
 	ApiKeyId        runtime.Optional[string] `json:"api_key_id"`
 	ExpectedVersion runtime.Optional[string] `json:"expected_version"`
@@ -4089,6 +7995,38 @@ func (v DeliveryStatus) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalEnum(string(v), []string{"DELIVERY_STATUS_UNSPECIFIED", "DELIVERY_STATUS_SUCCESS", "DELIVERY_STATUS_FAILED", "DELIVERY_STATUS_PENDING"})
 }
 
+// DeviceAttributes Display only. Apply TokenRequest validation, never collect private names,
+//
+//	hardware identifiers or fingerprints. Trusted platform wins over a conflicting
+//	os_name, discarding the reported model, type and OS version together.
+type DeviceAttributes struct {
+	ClientBuild     runtime.Optional[string] `json:"client_build"`
+	ClientVersion   runtime.Optional[string] `json:"client_version"`
+	DeviceType      runtime.Optional[string] `json:"device_type"`
+	ModelIdentifier runtime.Optional[string] `json:"model_identifier"`
+	OsName          runtime.Optional[string] `json:"os_name"`
+	OsVersion       runtime.Optional[string] `json:"os_version"`
+}
+
+func (v DeviceAttributes) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "client_build", Value: v.ClientBuild, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "client_version", Value: v.ClientVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "device_type", Value: v.DeviceType, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "model_identifier", Value: v.ModelIdentifier, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "os_name", Value: v.OsName, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "os_version", Value: v.OsVersion, Required: false, Nullable: true, Enum: []string{}},
+	)
+}
+func (v *DeviceAttributes) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "client_build", Value: &v.ClientBuild, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "client_version", Value: &v.ClientVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "device_type", Value: &v.DeviceType, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "model_identifier", Value: &v.ModelIdentifier, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "os_name", Value: &v.OsName, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "os_version", Value: &v.OsVersion, Required: false, Nullable: true, Enum: []string{}},
+	)
+}
+
 // DeviceInfo DeviceInfo describes the client device.
 type DeviceInfo struct {
 	DeviceId   runtime.Optional[string] `json:"device_id"`
@@ -4106,6 +8044,284 @@ func (v *DeviceInfo) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "device_id", Value: &v.DeviceId, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "device_name", Value: &v.DeviceName, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "user_agent", Value: &v.UserAgent, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type DeviceObservationSource string
+
+const (
+	DeviceObservationSourceDEVICEOBSERVATIONSOURCEUNSPECIFIED       DeviceObservationSource = "DEVICE_OBSERVATION_SOURCE_UNSPECIFIED"
+	DeviceObservationSourceDEVICEOBSERVATIONSOURCEAUTHORIZATIONCODE DeviceObservationSource = "DEVICE_OBSERVATION_SOURCE_AUTHORIZATION_CODE"
+	DeviceObservationSourceDEVICEOBSERVATIONSOURCEREFRESH           DeviceObservationSource = "DEVICE_OBSERVATION_SOURCE_REFRESH"
+	DeviceObservationSourceDEVICEOBSERVATIONSOURCEHTTP              DeviceObservationSource = "DEVICE_OBSERVATION_SOURCE_HTTP"
+	DeviceObservationSourceDEVICEOBSERVATIONSOURCENOVAHANDSHAKE     DeviceObservationSource = "DEVICE_OBSERVATION_SOURCE_NOVA_HANDSHAKE"
+)
+
+func (v *DeviceObservationSource) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"DEVICE_OBSERVATION_SOURCE_UNSPECIFIED", "DEVICE_OBSERVATION_SOURCE_AUTHORIZATION_CODE", "DEVICE_OBSERVATION_SOURCE_REFRESH", "DEVICE_OBSERVATION_SOURCE_HTTP", "DEVICE_OBSERVATION_SOURCE_NOVA_HANDSHAKE"}}); err != nil {
+		return err
+	}
+	*v = DeviceObservationSource(value)
+	return nil
+}
+func (v DeviceObservationSource) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalEnum(string(v), []string{"DEVICE_OBSERVATION_SOURCE_UNSPECIFIED", "DEVICE_OBSERVATION_SOURCE_AUTHORIZATION_CODE", "DEVICE_OBSERVATION_SOURCE_REFRESH", "DEVICE_OBSERVATION_SOURCE_HTTP", "DEVICE_OBSERVATION_SOURCE_NOVA_HANDSHAKE"})
+}
+
+type DeviceProfile struct {
+	// Attributes Absent for legacy registrations without observations.
+	Attributes runtime.Optional[*DeviceAttributes] `json:"attributes"`
+	// CreatedAt Profile creation, absent until created.
+	CreatedAt runtime.Optional[Timestamp] `json:"created_at"`
+	// DeviceIdSuffix Last six characters only.
+	DeviceIdSuffix runtime.Optional[string] `json:"device_id_suffix"`
+	DisplayName    runtime.Optional[string] `json:"display_name"`
+	// LastSeenAt Last persisted observation, not online status.
+	LastSeenAt runtime.Optional[Timestamp] `json:"last_seen_at"`
+	// Manufacturer Controlled mapping only.
+	Manufacturer runtime.Optional[string] `json:"manufacturer"`
+	// PlatformVerified Only IAM client mapping can establish true.
+	PlatformVerified runtime.Optional[bool] `json:"platform_verified"`
+	// RegisteredAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	RegisteredAt runtime.Optional[Timestamp] `json:"registered_at"`
+	// RevokedAt Absent while active.
+	RevokedAt runtime.Optional[Timestamp] `json:"revoked_at"`
+	// Source Source of last_seen_at, unspecified if absent.
+	Source runtime.Optional[DeviceObservationSource] `json:"source"`
+	// Target All three fields required. Reauthorize on each call. device_ref is an
+	//  opaque management handle, never a device ID, token or registration proof.
+	Target runtime.Optional[*DeviceProfileTarget] `json:"target"`
+	// UpdatedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	UpdatedAt runtime.Optional[Timestamp] `json:"updated_at"`
+}
+
+func (v DeviceProfile) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "attributes", Value: v.Attributes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "created_at", Value: v.CreatedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_id_suffix", Value: v.DeviceIdSuffix, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "display_name", Value: v.DisplayName, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "last_seen_at", Value: v.LastSeenAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "manufacturer", Value: v.Manufacturer, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "platform_verified", Value: v.PlatformVerified, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "registered_at", Value: v.RegisteredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revoked_at", Value: v.RevokedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source", Value: v.Source, Required: false, Nullable: false, Enum: []string{"DEVICE_OBSERVATION_SOURCE_UNSPECIFIED", "DEVICE_OBSERVATION_SOURCE_AUTHORIZATION_CODE", "DEVICE_OBSERVATION_SOURCE_REFRESH", "DEVICE_OBSERVATION_SOURCE_HTTP", "DEVICE_OBSERVATION_SOURCE_NOVA_HANDSHAKE"}},
+		runtime.Field{Name: "target", Value: v.Target, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "updated_at", Value: v.UpdatedAt, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *DeviceProfile) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "attributes", Value: &v.Attributes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "created_at", Value: &v.CreatedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_id_suffix", Value: &v.DeviceIdSuffix, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "display_name", Value: &v.DisplayName, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "last_seen_at", Value: &v.LastSeenAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "manufacturer", Value: &v.Manufacturer, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "platform_verified", Value: &v.PlatformVerified, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "registered_at", Value: &v.RegisteredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revoked_at", Value: &v.RevokedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source", Value: &v.Source, Required: false, Nullable: false, Enum: []string{"DEVICE_OBSERVATION_SOURCE_UNSPECIFIED", "DEVICE_OBSERVATION_SOURCE_AUTHORIZATION_CODE", "DEVICE_OBSERVATION_SOURCE_REFRESH", "DEVICE_OBSERVATION_SOURCE_HTTP", "DEVICE_OBSERVATION_SOURCE_NOVA_HANDSHAKE"}},
+		runtime.Field{Name: "target", Value: &v.Target, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "updated_at", Value: &v.UpdatedAt, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+// DeviceProfileTarget All three fields required. Reauthorize on each call. device_ref is an
+//
+//	opaque management handle, never a device ID, token or registration proof.
+type DeviceProfileTarget struct {
+	AppId     runtime.Optional[string] `json:"app_id"`
+	DeviceRef runtime.Optional[string] `json:"device_ref"`
+	UserId    runtime.Optional[string] `json:"user_id"`
+}
+
+func (v DeviceProfileTarget) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_ref", Value: v.DeviceRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *DeviceProfileTarget) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_ref", Value: &v.DeviceRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 
@@ -4356,34 +8572,132 @@ func (v *EstimateUploadResponse) UnmarshalJSON(data []byte) error {
 }
 
 type ExchangeSessionRequest struct {
-	CsrfToken runtime.Optional[string] `json:"csrf_token"`
-	SessionId runtime.Optional[string] `json:"session_id"`
+	CsrfToken       runtime.Optional[string] `json:"csrf_token"`
+	ExpectedVersion runtime.Optional[string] `json:"expected_version"`
+	SessionId       runtime.Optional[string] `json:"session_id"`
 }
 
 func (v ExchangeSessionRequest) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "csrf_token", Value: v.CsrfToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_version", Value: v.ExpectedVersion, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "session_id", Value: v.SessionId, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *ExchangeSessionRequest) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "csrf_token", Value: &v.CsrfToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_version", Value: &v.ExpectedVersion, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "session_id", Value: &v.SessionId, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 
 type ExchangeSessionResponse struct {
+	// ExpiresAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	ExpiresAt      runtime.Optional[Timestamp] `json:"expires_at"`
+	SessionVersion runtime.Optional[string]    `json:"session_version"`
 	// Tokens TokenPair contains access and refresh tokens returned after authentication.
 	Tokens runtime.Optional[*TokenPair] `json:"tokens"`
 	UserId runtime.Optional[string]     `json:"user_id"`
 }
 
 func (v ExchangeSessionResponse) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalModel(runtime.Field{Name: "tokens", Value: v.Tokens, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.MarshalModel(runtime.Field{Name: "expires_at", Value: v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_version", Value: v.SessionVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "tokens", Value: v.Tokens, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *ExchangeSessionResponse) UnmarshalJSON(data []byte) error {
-	return runtime.UnmarshalModel(data, runtime.Field{Name: "tokens", Value: &v.Tokens, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "expires_at", Value: &v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_version", Value: &v.SessionVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "tokens", Value: &v.Tokens, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
@@ -4595,22 +8909,24 @@ func (v ExternalInformationMode) MarshalJSON() ([]byte, error) {
 //	An implementation may provide options to override this default behavior for
 //	repeated and message fields.
 //
-//	Note that libraries which implement FieldMask resolution have various
-//	different behaviors in the face of empty masks or the special "*" mask.
-//	When implementing a service you should confirm these cases have the
-//	appropriate behavior in the underlying FieldMask library that you desire,
-//	and you may need to special case those cases in your application code if
-//	the underlying field mask library behavior differs from your intended
-//	service semantics.
+//	In order to reset a field's value to the default, the field must
+//	be in the mask and set to the default value in the provided resource.
+//	Hence, in order to reset all fields of a resource, provide a default
+//	instance of the resource and set all fields in the mask, or do
+//	not provide a mask as described below.
 //
-//	Update methods implementing https://google.aip.dev/134
-//	- MUST support the special value * meaning "full replace"
-//	- MUST treat an omitted field mask as "replace fields which are present".
+//	If a field mask is not present on update, the operation applies to
+//	all fields (as if a field mask of all fields has been specified).
+//	Note that in the presence of schema evolution, this may mean that
+//	fields the client does not know and has therefore not filled into
+//	the request will be reset to their default. If this is unwanted
+//	behavior, a specific service may require a client to always specify
+//	a field mask, producing an error if not.
 //
-//	Other methods implementing https://google.aip.dev/157
-//	- SHOULD support the special value "*" to mean "get all".
-//	- MUST treat an omitted field mask to mean "get all", unless otherwise
-//	documented.
+//	As with get operations, the location of the resource which
+//	describes the updated values in the request message depends on the
+//	operation kind. In any case, the effect of the field mask is
+//	required to be honored by the API.
 //
 //	## Considerations for HTTP REST
 //
@@ -4681,6 +8997,18 @@ func (v ExternalInformationMode) MarshalJSON() ([]byte, error) {
 //	request should verify the included field paths, and return an
 //	`INVALID_ARGUMENT` error if any path is unmappable.
 type FieldMask = string
+type FollowUserRequest struct {
+	UserId runtime.Optional[string] `json:"user_id"`
+}
+
+func (v FollowUserRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *FollowUserRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type FollowUserResponse = any
 
 // GenerateScriptRequest GenerateScriptRequest 基于主题或已有文章，调用 LLM 生成视频脚本。
 type GenerateScriptRequest struct {
@@ -4945,7 +9273,7 @@ func (v GenerationPlanStatus) MarshalJSON() ([]byte, error) {
 
 // GenerationPlanStepKind GenerationPlanStepKind is the closed set of structured plan step kinds.
 //
-//	WEB_RESEARCH is future-reserved and is rejected in the current release.
+//	WEB_RESEARCH is enabled only by the frozen server research.v1 policy.
 type GenerationPlanStepKind string
 
 const (
@@ -5003,7 +9331,7 @@ func (v GenerationPlanStepStatus) MarshalJSON() ([]byte, error) {
 //	plan step. It excludes prompts, private reasoning, search queries, raw tool
 //	parameters and results, provider errors, and content-bearing checkpoints.
 type GenerationPlanStepSummary struct {
-	// Kind Required. Closed step kind; WEB_RESEARCH is future-reserved and disabled.
+	// Kind Required. Closed step kind; WEB_RESEARCH requires server research policy.
 	Kind GenerationPlanStepKind `json:"kind"`
 	// SequenceNumber Required. Stable one-based order within the current plan revision.
 	SequenceNumber int64 `json:"sequence_number"`
@@ -5032,7 +9360,7 @@ func (v *GenerationPlanStepSummary) UnmarshalJSON(data []byte) error {
 //
 //	plan revision, not an editable resource or a chain-of-thought transcript.
 type GenerationPlanSummary struct {
-	// ExternalSourceCount Required. Future-reserved projection; zero in the current release.
+	// ExternalSourceCount Required. Number of adopted external sources; legacy zero.
 	ExternalSourceCount int64 `json:"external_source_count"`
 	// PlanId Required. Opaque plan identifier used only for observation within this job.
 	PlanId string `json:"plan_id"`
@@ -5046,7 +9374,7 @@ type GenerationPlanSummary struct {
 	Steps []*GenerationPlanStepSummary `json:"steps"`
 	// UpdatedAt Required. Time the current plan checkpoint last changed.
 	UpdatedAt Timestamp `json:"updated_at"`
-	// WebSearchUsed Required. Future-reserved projection; false in the current release.
+	// WebSearchUsed Required. True only when this plan actually used web search; legacy false.
 	WebSearchUsed bool `json:"web_search_used"`
 }
 
@@ -5431,6 +9759,44 @@ func (v *GetConsentInfoResponse) UnmarshalJSON(data []byte) error {
 	)
 }
 
+type GetDeviceProfileRequest struct {
+	// Target All three fields required. Reauthorize on each call. device_ref is an
+	//  opaque management handle, never a device ID, token or registration proof.
+	Target runtime.Optional[*DeviceProfileTarget] `json:"target"`
+}
+
+func (v GetDeviceProfileRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "target", Value: v.Target, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *GetDeviceProfileRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "target", Value: &v.Target, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type GetDeviceProfileResponse struct {
+	DeviceId runtime.Optional[string] `json:"device_id"`
+	// LoginEventId Last linked successful login.
+	LoginEventId runtime.Optional[string]         `json:"login_event_id"`
+	Profile      runtime.Optional[*DeviceProfile] `json:"profile"`
+	// SessionRef Only explicit links for this registration within the same user and app.
+	//  Absence means unavailable. Never infer links from model, address or time. Most recent linked active session.
+	SessionRef runtime.Optional[string] `json:"session_ref"`
+}
+
+func (v GetDeviceProfileResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "device_id", Value: v.DeviceId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "login_event_id", Value: v.LoginEventId, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "profile", Value: v.Profile, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_ref", Value: v.SessionRef, Required: false, Nullable: true, Enum: []string{}},
+	)
+}
+func (v *GetDeviceProfileResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "device_id", Value: &v.DeviceId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "login_event_id", Value: &v.LoginEventId, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "profile", Value: &v.Profile, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_ref", Value: &v.SessionRef, Required: false, Nullable: true, Enum: []string{}},
+	)
+}
+
 // GetGenerationProgressRequest History is append-only and paged under a fixed upper sequence. Current
 //
 //	state remains live on later pages; merge it by current_revision.
@@ -5613,6 +9979,89 @@ func (v *GetJobResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "job", Value: &v.Job, Required: true, Nullable: false, Enum: []string{}})
 }
 
+// GetLibrarySnapshotRequest GetLibrarySnapshotRequest forwards the original signed Sync descriptor.
+//
+//	App/user/device identity comes from trusted Nova context, not request claims.
+type GetLibrarySnapshotRequest struct {
+	// ByteBudget (OPTIONAL) Optional. Serialized response byte budget; 0 selects the bounded server
+	//  default. A budget too small for the next item must not produce a false end.
+	ByteBudget runtime.Optional[int64] `json:"byte_budget"`
+	// ItemBudget (OPTIONAL) Optional. Combined category/page item budget; 0 selects the bounded
+	//  server default. Values above the server limit are explicitly rejected.
+	ItemBudget runtime.Optional[int64] `json:"item_budget"`
+	// PageToken (OPTIONAL) Optional. Opaque continuation bound to this frozen snapshot and principal.
+	//  Empty on the first page; no live-list pagination token is accepted.
+	PageToken runtime.Optional[string] `json:"page_token"`
+	// SnapshotDescriptor Required. Owner, method, resume_token, barrier and principal binding must
+	//  match the Sync-signed descriptor; method is GetLibrarySnapshot.
+	SnapshotDescriptor *AppforgesSyncV1SnapshotDescriptor `json:"snapshot_descriptor"`
+	// UserId Required. Canonical owner or me; resolved against the trusted Nova user.
+	UserId string `json:"user_id"`
+}
+
+func (v GetLibrarySnapshotRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "byte_budget", Value: v.ByteBudget, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "item_budget", Value: v.ItemBudget, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "snapshot_descriptor", Value: v.SnapshotDescriptor, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: true, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *GetLibrarySnapshotRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "byte_budget", Value: &v.ByteBudget, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "item_budget", Value: &v.ItemBudget, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "snapshot_descriptor", Value: &v.SnapshotDescriptor, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: true, Nullable: false, Enum: []string{}},
+	)
+}
+
+// GetLibrarySnapshotResponse GetLibrarySnapshotResponse is one page of a stable, owner-authorized library
+//
+//	snapshot. Only completing all pages permits replacement of the local library.
+//	HTML and historical versions remain lazy owner reads, outside this snapshot.
+type GetLibrarySnapshotResponse struct {
+	// Categories Required, possibly empty. Category nodes from this page of the frozen set.
+	Categories []*Category `json:"categories"`
+	// NextPageToken (OPTIONAL) Conditional. Required on every non-final page; absent only at completion.
+	NextPageToken runtime.Optional[string] `json:"next_page_token"`
+	// OwnerSnapshotVersion Required. Positive identity version of the frozen owner snapshot, not a
+	//  Sync sequence and not a substitute for per-Page event revisions.
+	OwnerSnapshotVersion string `json:"owner_snapshot_version"`
+	// Pages Required, possibly empty. Page summaries including independent
+	//  classification status. No first-page truncation may silently lose pages.
+	Pages []*PageSummary `json:"pages"`
+	// SnapshotId Required. Immutable snapshot identity, identical on every page.
+	SnapshotId string `json:"snapshot_id"`
+	// SnapshotReceipt (OPTIONAL) Conditional. Required only on the final page. Opaque Owner-signed receipt
+	//  binding reset_id, namespace, principal, policy, barrier, snapshot and expiry;
+	//  forward unchanged in Sync CompleteResetRequest SnapshotProof.
+	SnapshotReceipt runtime.Optional[string] `json:"snapshot_receipt"`
+	// TreeEtag Required. Frozen tree snapshot identity shared by every response page.
+	TreeEtag string `json:"tree_etag"`
+}
+
+func (v GetLibrarySnapshotResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "categories", Value: v.Categories, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "owner_snapshot_version", Value: v.OwnerSnapshotVersion, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "pages", Value: v.Pages, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "snapshot_id", Value: v.SnapshotId, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "snapshot_receipt", Value: v.SnapshotReceipt, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "tree_etag", Value: v.TreeEtag, Required: true, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *GetLibrarySnapshotResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "categories", Value: &v.Categories, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "owner_snapshot_version", Value: &v.OwnerSnapshotVersion, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "pages", Value: &v.Pages, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "snapshot_id", Value: &v.SnapshotId, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "snapshot_receipt", Value: &v.SnapshotReceipt, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "tree_etag", Value: &v.TreeEtag, Required: true, Nullable: false, Enum: []string{}},
+	)
+}
+
 type GetLoginHistoryRequest struct {
 	EndDate   runtime.Optional[Timestamp] `json:"end_date"`
 	Page      runtime.Optional[int64]     `json:"page"`
@@ -5685,6 +10134,57 @@ func (v GetMaterialResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *GetMaterialResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "material", Value: &v.Material, Required: true, Nullable: false, Enum: []string{}})
+}
+
+type GetMemberRequest struct {
+	// SummaryOnly Skip assignments and grants. Nonmembers return is_member=false.
+	SummaryOnly runtime.Optional[bool]   `json:"summary_only"`
+	UserId      runtime.Optional[string] `json:"user_id"`
+}
+
+func (v GetMemberRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "summary_only", Value: v.SummaryOnly, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *GetMemberRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "summary_only", Value: &v.SummaryOnly, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type GetMemberResponse struct {
+	Grants        runtime.Optional[[]*SmithyGrant] `json:"grants"`
+	IsMember      runtime.Optional[bool]           `json:"is_member"`
+	Member        runtime.Optional[*SmithyMember]  `json:"member"`
+	MemberVersion runtime.Optional[string]         `json:"member_version"`
+}
+
+func (v GetMemberResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "grants", Value: v.Grants, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "is_member", Value: v.IsMember, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "member", Value: v.Member, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "member_version", Value: v.MemberVersion, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *GetMemberResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "grants", Value: &v.Grants, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "is_member", Value: &v.IsMember, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "member", Value: &v.Member, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "member_version", Value: &v.MemberVersion, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type GetMyPermissionsRequest = any
+type GetMyPermissionsResponse struct {
+	PermissionCodes runtime.Optional[[]string] `json:"permission_codes"`
+}
+
+func (v GetMyPermissionsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "permission_codes", Value: v.PermissionCodes, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *GetMyPermissionsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "permission_codes", Value: &v.PermissionCodes, Required: false, Nullable: false, Enum: []string{}})
 }
 
 type GetOAuthClientRequest struct {
@@ -5977,6 +10477,59 @@ func (v *GetPageVersionResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "version", Value: &v.Version, Required: true, Nullable: false, Enum: []string{}})
 }
 
+type GetPermissionRequest struct {
+	Code            runtime.Optional[string] `json:"code"`
+	MemberPageToken runtime.Optional[string] `json:"member_page_token"`
+	PageSize        runtime.Optional[int64]  `json:"page_size"`
+	RolePageToken   runtime.Optional[string] `json:"role_page_token"`
+}
+
+func (v GetPermissionRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "member_page_token", Value: v.MemberPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_page_token", Value: v.RolePageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *GetPermissionRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "member_page_token", Value: &v.MemberPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_page_token", Value: &v.RolePageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type GetPermissionResponse struct {
+	Members             runtime.Optional[[]*SmithyMember]   `json:"members"`
+	MembersRedacted     runtime.Optional[bool]              `json:"members_redacted"`
+	NextMemberPageToken runtime.Optional[string]            `json:"next_member_page_token"`
+	NextRolePageToken   runtime.Optional[string]            `json:"next_role_page_token"`
+	Permission          runtime.Optional[*SmithyPermission] `json:"permission"`
+	Roles               runtime.Optional[[]*SmithyRole]     `json:"roles"`
+	RolesRedacted       runtime.Optional[bool]              `json:"roles_redacted"`
+}
+
+func (v GetPermissionResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "members", Value: v.Members, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "members_redacted", Value: v.MembersRedacted, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_member_page_token", Value: v.NextMemberPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_role_page_token", Value: v.NextRolePageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "permission", Value: v.Permission, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "roles", Value: v.Roles, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "roles_redacted", Value: v.RolesRedacted, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *GetPermissionResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "members", Value: &v.Members, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "members_redacted", Value: &v.MembersRedacted, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_member_page_token", Value: &v.NextMemberPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_role_page_token", Value: &v.NextRolePageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "permission", Value: &v.Permission, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "roles", Value: &v.Roles, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "roles_redacted", Value: &v.RolesRedacted, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
 type GetProfileRequest = any
 type GetProfileResponse struct {
 	Avatar runtime.Optional[string] `json:"avatar"`
@@ -6053,8 +10606,8 @@ type GetProfileResponse struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -6161,8 +10714,8 @@ type GetProfileResponse struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -6356,6 +10909,28 @@ func (v *GetPublishStatusResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "record", Value: &v.Record, Required: false, Nullable: false, Enum: []string{}})
 }
 
+type GetRoleRequest struct {
+	RoleId runtime.Optional[string] `json:"role_id"`
+}
+
+func (v GetRoleRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "role_id", Value: v.RoleId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *GetRoleRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "role_id", Value: &v.RoleId, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type GetRoleResponse struct {
+	Role runtime.Optional[*SmithyRole] `json:"role"`
+}
+
+func (v GetRoleResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "role", Value: v.Role, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *GetRoleResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "role", Value: &v.Role, Required: false, Nullable: false, Enum: []string{}})
+}
+
 type GetScopeRequest struct {
 	// Name Scope name, e.g. "creative:read"
 	Name runtime.Optional[string] `json:"name"`
@@ -6456,8 +11031,8 @@ type GetSecuritySettingsResponse struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -6496,14 +11071,19 @@ func (v *GetSecuritySettingsResponse) UnmarshalJSON(data []byte) error {
 }
 
 type GetSessionRequest struct {
-	SessionId runtime.Optional[string] `json:"session_id"`
+	ExpectedVersion runtime.Optional[string] `json:"expected_version"`
+	SessionId       runtime.Optional[string] `json:"session_id"`
 }
 
 func (v GetSessionRequest) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalModel(runtime.Field{Name: "session_id", Value: v.SessionId, Required: false, Nullable: false, Enum: []string{}})
+	return runtime.MarshalModel(runtime.Field{Name: "expected_version", Value: v.ExpectedVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "session_id", Value: v.SessionId, Required: false, Nullable: false, Enum: []string{}},
+	)
 }
 func (v *GetSessionRequest) UnmarshalJSON(data []byte) error {
-	return runtime.UnmarshalModel(data, runtime.Field{Name: "session_id", Value: &v.SessionId, Required: false, Nullable: false, Enum: []string{}})
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "expected_version", Value: &v.ExpectedVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "session_id", Value: &v.SessionId, Required: false, Nullable: false, Enum: []string{}},
+	)
 }
 
 type GetSessionResponse struct {
@@ -6608,6 +11188,37 @@ func (v *GetVersionHintResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "default_api_version", Value: &v.DefaultApiVersion, Required: false, Nullable: false, Enum: []string{}})
 }
 
+type GetVertexAPIKeyCountsRequest struct {
+	OwnerUserId runtime.Optional[string] `json:"owner_user_id"`
+}
+
+func (v GetVertexAPIKeyCountsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "owner_user_id", Value: v.OwnerUserId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *GetVertexAPIKeyCountsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "owner_user_id", Value: &v.OwnerUserId, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type GetVertexAPIKeyCountsResponse struct {
+	// Active Expired keys are excluded from active and disabled counts.
+	Active   runtime.Optional[string] `json:"active"`
+	Disabled runtime.Optional[string] `json:"disabled"`
+	Expired  runtime.Optional[string] `json:"expired"`
+}
+
+func (v GetVertexAPIKeyCountsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "active", Value: v.Active, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "disabled", Value: v.Disabled, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expired", Value: v.Expired, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *GetVertexAPIKeyCountsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "active", Value: &v.Active, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "disabled", Value: &v.Disabled, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expired", Value: &v.Expired, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
 type GetVertexAPIKeyRequest struct {
 	ApiKeyId runtime.Optional[string] `json:"api_key_id"`
 }
@@ -6698,6 +11309,115 @@ func (v *GrantType) UnmarshalJSON(data []byte) error {
 }
 func (v GrantType) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalEnum(string(v), []string{"GRANT_TYPE_UNSPECIFIED", "GRANT_TYPE_AUTHORIZATION_CODE", "GRANT_TYPE_REFRESH_TOKEN", "GRANT_TYPE_CLIENT_CREDENTIALS"})
+}
+
+// GraphPasswordSetup Single-use, short-lived grant. Never valid for session exchange.
+type GraphPasswordSetup struct {
+	CsrfToken runtime.Optional[string] `json:"csrf_token"`
+	// ExpiresAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	ExpiresAt runtime.Optional[Timestamp] `json:"expires_at"`
+	SessionId runtime.Optional[string]    `json:"session_id"`
+}
+
+func (v GraphPasswordSetup) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "csrf_token", Value: v.CsrfToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expires_at", Value: v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_id", Value: v.SessionId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *GraphPasswordSetup) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "csrf_token", Value: &v.CsrfToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expires_at", Value: &v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_id", Value: &v.SessionId, Required: false, Nullable: false, Enum: []string{}},
+	)
 }
 
 // IdentityType IdentityType identifies which kind of principal a token may carry.
@@ -6797,9 +11517,33 @@ func (v *IntrospectTokenRequest) UnmarshalJSON(data []byte) error {
 	)
 }
 
+// IntrospectTokenResponse A revoked or stale source makes a bound grant inactive, including refresh.
+//
+//	The authenticated client that owns the grant must match the returned application generation.
 type IntrospectTokenResponse struct {
-	Active   runtime.Optional[bool]   `json:"active"`
-	ClientId runtime.Optional[string] `json:"client_id"`
+	Active runtime.Optional[bool] `json:"active"`
+	// AppSession Only for the authenticated client that owns the grant and an active bound user grant.
+	//  Absence (including old servers) cannot authorize targeted management.
+	AppSession runtime.Optional[*AppSessionBinding] `json:"app_session"`
+	// Audiences Resource audiences persisted through authorization-code exchange and
+	//  refresh; never inferred from ID-token aud=client_id or request headers.
+	//  LLM requires exact membership of urn:appforges:llm. Missing/empty rejects.
+	//  Refresh cannot add an audience absent from the original authorization.
+	Audiences runtime.Optional[[]string] `json:"audiences"`
+	ClientId  runtime.Optional[string]   `json:"client_id"`
+	// CredentialKind IAM authority only. OAuth client_credentials may also have this kind but
+	//  has no user_id, so kind alone never grants access to the user LLM API.
+	//  New LLM consumers require active, this exact kind, a real user, unexpired
+	//  token, exact granted scopes and an admitted client_id. Unknown enum values
+	//  fail closed; old consumers may continue to ignore this additive field.
+	CredentialKind runtime.Optional[CredentialKind] `json:"credential_kind"`
+	// DeviceId Optional authoritative device binding. Set only for an active OAuth user
+	//  access token whose persisted registration is active and matches the token
+	//  owner and authoritative client application. A missing/revoked/mismatched
+	//  registration makes a bound token inactive; never fall back to unbound.
+	//  Gateways compare client claims with this field, then inject trusted
+	//  device identity. Request headers cannot populate this value.
+	DeviceId runtime.Optional[string] `json:"device_id"`
 	// ExpiresAt A Timestamp represents a point in time independent of any time zone or local
 	//  calendar, encoded as a count of seconds and fractions of seconds at
 	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
@@ -6872,8 +11616,8 @@ type IntrospectTokenResponse struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -6962,8 +11706,8 @@ type IntrospectTokenResponse struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -6995,7 +11739,11 @@ type IntrospectTokenResponse struct {
 
 func (v IntrospectTokenResponse) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "active", Value: v.Active, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_session", Value: v.AppSession, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "audiences", Value: v.Audiences, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "client_id", Value: v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "credential_kind", Value: v.CredentialKind, Required: false, Nullable: false, Enum: []string{"CREDENTIAL_KIND_UNSPECIFIED", "CREDENTIAL_KIND_OAUTH_ACCESS_TOKEN", "CREDENTIAL_KIND_API_KEY", "CREDENTIAL_KIND_OTHER"}},
+		runtime.Field{Name: "device_id", Value: v.DeviceId, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "expires_at", Value: v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "issued_at", Value: v.IssuedAt, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "profile", Value: v.Profile, Required: false, Nullable: true, Enum: []string{}},
@@ -7006,12 +11754,64 @@ func (v IntrospectTokenResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *IntrospectTokenResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "active", Value: &v.Active, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "app_session", Value: &v.AppSession, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "audiences", Value: &v.Audiences, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "client_id", Value: &v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "credential_kind", Value: &v.CredentialKind, Required: false, Nullable: false, Enum: []string{"CREDENTIAL_KIND_UNSPECIFIED", "CREDENTIAL_KIND_OAUTH_ACCESS_TOKEN", "CREDENTIAL_KIND_API_KEY", "CREDENTIAL_KIND_OTHER"}},
+		runtime.Field{Name: "device_id", Value: &v.DeviceId, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "expires_at", Value: &v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "issued_at", Value: &v.IssuedAt, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "profile", Value: &v.Profile, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "scope", Value: &v.Scope, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "token_type", Value: &v.TokenType, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+// IssueAcceptedOperationDelegationRequest Contains locators only: no user ID, target URL, arbitrary grants, model,
+//
+//	namespace, requested expiry, signing bindings or original credential.
+type IssueAcceptedOperationDelegationRequest struct {
+	// Reference Non-secret locators for the existing operation and current caller authority.
+	//  Every field is checked against committed records, never trusted by itself.
+	//  Tracing IDs, credentials, requested user IDs and target URLs are not locators.
+	Reference runtime.Optional[*AppforgesAuthorizationV1AcceptedOperationReference] `json:"reference"`
+}
+
+func (v IssueAcceptedOperationDelegationRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "reference", Value: v.Reference, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *IssueAcceptedOperationDelegationRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "reference", Value: &v.Reference, Required: false, Nullable: false, Enum: []string{}})
+}
+
+// IssueAcceptedOperationDelegationResponse Secret-bearing response: never log, trace or persist the proof in business
+//
+//	checkpoints, messages or diagnostic artifacts. User-only; no app principal.
+type IssueAcceptedOperationDelegationResponse struct {
+	// Delegation Existing user-delegation wire type, credential_kind=accepted_operation.
+	//  Exact grants and signed policy bindings must restrict the actual request.
+	//  Operation/revision, dispatch/attempt, lease/fence, call/provider identity,
+	//  action, model and environment come from inspected facts and fixed policy.
+	//  uint64 values are represented as canonical decimal strings in bindings.
+	//  Receivers must enforce these restrictions, not merely verify a signature.
+	Delegation runtime.Optional[string] `json:"delegation"`
+	// ExpiresAt min(issuance + 300 seconds, authoritative original deadline), strictly
+	//  future. Renewal cannot reset the operation window or authorize a replay.
+	ExpiresAt runtime.Optional[Timestamp] `json:"expires_at"`
+	// UserId Authoritative user, matching the signed proof; never a requested subject.
+	UserId runtime.Optional[string] `json:"user_id"`
+}
+
+func (v IssueAcceptedOperationDelegationResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "delegation", Value: v.Delegation, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expires_at", Value: v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *IssueAcceptedOperationDelegationResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "delegation", Value: &v.Delegation, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expires_at", Value: &v.ExpiresAt, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
@@ -7100,8 +11900,8 @@ type IssueInternalDelegationResponse struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -7249,7 +12049,7 @@ func (v JobFailureUserAction) MarshalJSON() ([]byte, error) {
 
 // JobStage JobStage is the current user-visible generation stage.
 //
-//	RESEARCHING is future-reserved and is never returned in the current release.
+//	RESEARCHING may be returned for server-authorized research.v1 jobs.
 type JobStage string
 
 const (
@@ -7578,6 +12378,13 @@ type ListCategoriesRequest struct {
 	Pagination runtime.Optional[*AppforgesCommonV1PaginationRequest] `json:"pagination"`
 	// ParentCategoryId (OPTIONAL) Optional. Omit to list roots; otherwise list direct children of this node.
 	ParentCategoryId runtime.Optional[string] `json:"parent_category_id"`
+	// TreeEtag (OPTIONAL) Optional. Tree snapshot validator obtained from a previous response. When
+	//  present, the listing is served from that snapshot; when the snapshot is no
+	//  longer readable the request fails with PINPAGE_TREE_SNAPSHOT_STALE so
+	//  directory and page listings are never stitched from different tree
+	//  versions. Page tokens embed their snapshot and fail the same way once
+	//  stale; clients restart from the first page with a fresh snapshot.
+	TreeEtag runtime.Optional[string] `json:"tree_etag"`
 	// UserId Required. Owner path; accepts me or the authenticated user's identifier.
 	UserId string `json:"user_id"`
 }
@@ -7586,6 +12393,7 @@ func (v ListCategoriesRequest) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "order_by", Value: v.OrderBy, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "pagination", Value: v.Pagination, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "parent_category_id", Value: v.ParentCategoryId, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "tree_etag", Value: v.TreeEtag, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "user_id", Value: v.UserId, Required: true, Nullable: false, Enum: []string{}},
 	)
 }
@@ -7593,6 +12401,7 @@ func (v *ListCategoriesRequest) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "order_by", Value: &v.OrderBy, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "pagination", Value: &v.Pagination, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "parent_category_id", Value: &v.ParentCategoryId, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "tree_etag", Value: &v.TreeEtag, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "user_id", Value: &v.UserId, Required: true, Nullable: false, Enum: []string{}},
 	)
 }
@@ -7602,16 +12411,174 @@ type ListCategoriesResponse struct {
 	Categories []*Category `json:"categories"`
 	// Pagination Required. Shared pagination result.
 	Pagination *AppforgesCommonV1PaginationResponse `json:"pagination"`
+	// TreeEtag Required. Category-tree snapshot this response and its continuation page
+	//  tokens are bound to; changes on any category create, rename, move, or
+	//  delete, and on any page move.
+	TreeEtag string `json:"tree_etag"`
 }
 
 func (v ListCategoriesResponse) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "categories", Value: v.Categories, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "pagination", Value: v.Pagination, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "tree_etag", Value: v.TreeEtag, Required: true, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *ListCategoriesResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "categories", Value: &v.Categories, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "pagination", Value: &v.Pagination, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "tree_etag", Value: &v.TreeEtag, Required: true, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListDeviceProfilesRequest struct {
+	// AppId Required, authoritative application.
+	AppId runtime.Optional[string] `json:"app_id"`
+	// PageSize Zero defaults to 20, otherwise 1..100.
+	PageSize runtime.Optional[int64] `json:"page_size"`
+	// PageToken Opaque, bound to user and app. Invalid or expired rejects.
+	PageToken runtime.Optional[string] `json:"page_token"`
+	// UserId Required.
+	UserId runtime.Optional[string] `json:"user_id"`
+}
+
+func (v ListDeviceProfilesRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListDeviceProfilesRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListDeviceProfilesResponse struct {
+	// NextPageToken Empty at end.
+	NextPageToken runtime.Optional[string] `json:"next_page_token"`
+	// Profiles Descending registration time, then device_ref.
+	Profiles runtime.Optional[[]*DeviceProfile] `json:"profiles"`
+}
+
+func (v ListDeviceProfilesResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "profiles", Value: v.Profiles, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListDeviceProfilesResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "profiles", Value: &v.Profiles, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListEffectiveUserPermissionsRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	UserId    runtime.Optional[string] `json:"user_id"`
+}
+
+func (v ListEffectiveUserPermissionsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListEffectiveUserPermissionsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListEffectiveUserPermissionsResponse struct {
+	Grants        runtime.Optional[[]*SmithyGrant] `json:"grants"`
+	NextPageToken runtime.Optional[string]         `json:"next_page_token"`
+}
+
+func (v ListEffectiveUserPermissionsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "grants", Value: v.Grants, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListEffectiveUserPermissionsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "grants", Value: &v.Grants, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListFollowedUsersRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+}
+
+func (v ListFollowedUsersRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListFollowedUsersRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListFollowedUsersResponse struct {
+	NextPageToken runtime.Optional[string]                `json:"next_page_token"`
+	Users         runtime.Optional[[]*LookupUserResponse] `json:"users"`
+}
+
+func (v ListFollowedUsersResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "users", Value: v.Users, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListFollowedUsersResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "users", Value: &v.Users, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListMemberAssignmentsRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	UserId    runtime.Optional[string] `json:"user_id"`
+}
+
+func (v ListMemberAssignmentsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListMemberAssignmentsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListMemberAssignmentsResponse struct {
+	Assignments   runtime.Optional[[]*SmithyAssignment] `json:"assignments"`
+	IsMember      runtime.Optional[bool]                `json:"is_member"`
+	MemberVersion runtime.Optional[string]              `json:"member_version"`
+	NextPageToken runtime.Optional[string]              `json:"next_page_token"`
+}
+
+func (v ListMemberAssignmentsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "assignments", Value: v.Assignments, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "is_member", Value: v.IsMember, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "member_version", Value: v.MemberVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListMemberAssignmentsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "assignments", Value: &v.Assignments, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "is_member", Value: &v.IsMember, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "member_version", Value: &v.MemberVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 
@@ -7807,12 +12774,25 @@ func (v *ListPageVersionsResponse) UnmarshalJSON(data []byte) error {
 }
 
 type ListPagesRequest struct {
-	// CategoryId (OPTIONAL) Optional. Restrict results to one direct category.
+	// CategoryId (OPTIONAL) Optional. Restrict results to one direct category. Omitting both this
+	//  field and root_only keeps the legacy "all recent pages" listing and never
+	//  means root-only.
 	CategoryId runtime.Optional[string] `json:"category_id"`
 	// OrderBy (OPTIONAL) Optional. created_at desc (default) or created_at asc.
 	OrderBy runtime.Optional[string] `json:"order_by"`
 	// Pagination (OPTIONAL) Optional. Shared page size and opaque page token; defaults to 20 items.
 	Pagination runtime.Optional[*AppforgesCommonV1PaginationRequest] `json:"pagination"`
+	// RootOnly (OPTIONAL) Optional. Explicitly restrict results to pages placed directly at the
+	//  root, regardless of their classification status. Mutually exclusive with
+	//  category_id; sending both is rejected with PINPAGE_CATEGORY_FILTER_CONFLICT.
+	RootOnly runtime.Optional[bool] `json:"root_only"`
+	// TreeEtag (OPTIONAL) Optional. Tree snapshot validator obtained from a previous ListCategories
+	//  or ListPages response. When present, the listing is served from that
+	//  snapshot; when the snapshot is no longer readable the request fails with
+	//  PINPAGE_TREE_SNAPSHOT_STALE instead of stitching a mixed snapshot. Page
+	//  tokens embed their snapshot and fail with the same error once stale;
+	//  clients must restart from the first page with a fresh snapshot.
+	TreeEtag runtime.Optional[string] `json:"tree_etag"`
 	// UserId Required. Owner path; accepts me or the authenticated user's identifier.
 	UserId string `json:"user_id"`
 }
@@ -7821,6 +12801,8 @@ func (v ListPagesRequest) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "category_id", Value: v.CategoryId, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "order_by", Value: v.OrderBy, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "pagination", Value: v.Pagination, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "root_only", Value: v.RootOnly, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "tree_etag", Value: v.TreeEtag, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "user_id", Value: v.UserId, Required: true, Nullable: false, Enum: []string{}},
 	)
 }
@@ -7828,6 +12810,8 @@ func (v *ListPagesRequest) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "category_id", Value: &v.CategoryId, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "order_by", Value: &v.OrderBy, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "pagination", Value: &v.Pagination, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "root_only", Value: &v.RootOnly, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "tree_etag", Value: &v.TreeEtag, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "user_id", Value: &v.UserId, Required: true, Nullable: false, Enum: []string{}},
 	)
 }
@@ -7837,17 +12821,283 @@ type ListPagesResponse struct {
 	Pages []*PageSummary `json:"pages"`
 	// Pagination Required. Shared pagination result.
 	Pagination *AppforgesCommonV1PaginationResponse `json:"pagination"`
+	// TreeEtag Required. Category-tree snapshot this response and its continuation page
+	//  tokens are bound to; changes on any page move or category node change.
+	TreeEtag string `json:"tree_etag"`
 }
 
 func (v ListPagesResponse) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "pages", Value: v.Pages, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "pagination", Value: v.Pagination, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "tree_etag", Value: v.TreeEtag, Required: true, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *ListPagesResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "pages", Value: &v.Pages, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "pagination", Value: &v.Pagination, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "tree_etag", Value: &v.TreeEtag, Required: true, Nullable: false, Enum: []string{}},
 	)
+}
+
+type ListPermissionAuditsRequest struct {
+	Action runtime.Optional[string] `json:"action"`
+	// From A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	From       runtime.Optional[Timestamp] `json:"from"`
+	OperatorId runtime.Optional[string]    `json:"operator_id"`
+	PageSize   runtime.Optional[int64]     `json:"page_size"`
+	PageToken  runtime.Optional[string]    `json:"page_token"`
+	TargetId   runtime.Optional[string]    `json:"target_id"`
+	TargetType runtime.Optional[string]    `json:"target_type"`
+	// Until A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	Until runtime.Optional[Timestamp] `json:"until"`
+}
+
+func (v ListPermissionAuditsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "action", Value: v.Action, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "from", Value: v.From, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operator_id", Value: v.OperatorId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_id", Value: v.TargetId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_type", Value: v.TargetType, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "until", Value: v.Until, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListPermissionAuditsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "action", Value: &v.Action, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "from", Value: &v.From, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operator_id", Value: &v.OperatorId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_id", Value: &v.TargetId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_type", Value: &v.TargetType, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "until", Value: &v.Until, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListPermissionAuditsResponse struct {
+	Audits        runtime.Optional[[]*SmithyPermissionAudit] `json:"audits"`
+	NextPageToken runtime.Optional[string]                   `json:"next_page_token"`
+}
+
+func (v ListPermissionAuditsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "audits", Value: v.Audits, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListPermissionAuditsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "audits", Value: &v.Audits, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListPermissionsRequest struct {
+	Assignable runtime.Optional[bool]       `json:"assignable"`
+	Module     runtime.Optional[string]     `json:"module"`
+	Query      runtime.Optional[string]     `json:"query"`
+	Risk       runtime.Optional[SmithyRisk] `json:"risk"`
+}
+
+func (v ListPermissionsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "assignable", Value: v.Assignable, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "module", Value: v.Module, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "query", Value: v.Query, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "risk", Value: v.Risk, Required: false, Nullable: false, Enum: []string{"SMITHY_RISK_UNSPECIFIED", "SMITHY_RISK_NORMAL", "SMITHY_RISK_HIGH"}},
+	)
+}
+func (v *ListPermissionsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "assignable", Value: &v.Assignable, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "module", Value: &v.Module, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "query", Value: &v.Query, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "risk", Value: &v.Risk, Required: false, Nullable: false, Enum: []string{"SMITHY_RISK_UNSPECIFIED", "SMITHY_RISK_NORMAL", "SMITHY_RISK_HIGH"}},
+	)
+}
+
+type ListPermissionsResponse struct {
+	Permissions runtime.Optional[[]*SmithyPermission] `json:"permissions"`
+}
+
+func (v ListPermissionsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "permissions", Value: v.Permissions, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *ListPermissionsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "permissions", Value: &v.Permissions, Required: false, Nullable: false, Enum: []string{}})
 }
 
 // ListPlatformAccountsRequest ListPlatformAccountsRequest 查询已绑定的平台账号。
@@ -7977,6 +13227,48 @@ func (v *ListPublishRecordsResponse) UnmarshalJSON(data []byte) error {
 	)
 }
 
+type ListRolesRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	Query     runtime.Optional[string] `json:"query"`
+	// TargetUserId For the authorized picker, return only ID, name and selected.
+	TargetUserId runtime.Optional[string] `json:"target_user_id"`
+}
+
+func (v ListRolesRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "query", Value: v.Query, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_user_id", Value: v.TargetUserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListRolesRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "query", Value: &v.Query, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_user_id", Value: &v.TargetUserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListRolesResponse struct {
+	NextPageToken runtime.Optional[string]        `json:"next_page_token"`
+	Roles         runtime.Optional[[]*SmithyRole] `json:"roles"`
+	TotalSize     runtime.Optional[string]        `json:"total_size"`
+}
+
+func (v ListRolesResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "roles", Value: v.Roles, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "total_size", Value: v.TotalSize, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListRolesResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "roles", Value: &v.Roles, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "total_size", Value: &v.TotalSize, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
 type ListScopesRequest struct {
 	// Category Optional filter by category
 	Category runtime.Optional[string] `json:"category"`
@@ -8010,6 +13302,88 @@ func (v ListSessionsResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *ListSessionsResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "sessions", Value: &v.Sessions, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type ListSmithyMembersRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	Query     runtime.Optional[string] `json:"query"`
+	RoleId    runtime.Optional[string] `json:"role_id"`
+}
+
+func (v ListSmithyMembersRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "query", Value: v.Query, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_id", Value: v.RoleId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListSmithyMembersRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "query", Value: &v.Query, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_id", Value: &v.RoleId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListSmithyMembersResponse struct {
+	Members         runtime.Optional[[]*SmithyMember] `json:"members"`
+	NextPageToken   runtime.Optional[string]          `json:"next_page_token"`
+	SuperAdminCount runtime.Optional[string]          `json:"super_admin_count"`
+	TotalSize       runtime.Optional[string]          `json:"total_size"`
+}
+
+func (v ListSmithyMembersResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "members", Value: v.Members, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "super_admin_count", Value: v.SuperAdminCount, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "total_size", Value: v.TotalSize, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListSmithyMembersResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "members", Value: &v.Members, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "super_admin_count", Value: &v.SuperAdminCount, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "total_size", Value: &v.TotalSize, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListSuperAdminsRequest struct {
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
+	Query     runtime.Optional[string] `json:"query"`
+}
+
+func (v ListSuperAdminsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "query", Value: v.Query, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListSuperAdminsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "query", Value: &v.Query, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ListSuperAdminsResponse struct {
+	Members       runtime.Optional[[]*SmithyMember] `json:"members"`
+	NextPageToken runtime.Optional[string]          `json:"next_page_token"`
+	TotalSize     runtime.Optional[string]          `json:"total_size"`
+}
+
+func (v ListSuperAdminsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "members", Value: v.Members, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "total_size", Value: v.TotalSize, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ListSuperAdminsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "members", Value: &v.Members, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "total_size", Value: &v.TotalSize, Required: false, Nullable: false, Enum: []string{}},
+	)
 }
 
 type ListTemplatesRequest = any
@@ -8265,8 +13639,8 @@ type LoginHistoryEntry struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -8312,6 +13686,9 @@ func (v *LoginHistoryEntry) UnmarshalJSON(data []byte) error {
 }
 
 type LoginRequest struct {
+	// AuthenticationEnvironment Transport observations require trusted server provenance. UA and language
+	//  are client claims. Omit unknown values, especially the source port.
+	AuthenticationEnvironment runtime.Optional[*AuthenticationEnvironment] `json:"authentication_environment"`
 	// DeviceInfo DeviceInfo describes the client device.
 	DeviceInfo   runtime.Optional[*DeviceInfo] `json:"device_info"`
 	Email        runtime.Optional[string]      `json:"email"`
@@ -8320,14 +13697,16 @@ type LoginRequest struct {
 }
 
 func (v LoginRequest) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalModel(runtime.Field{Name: "device_info", Value: v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.MarshalModel(runtime.Field{Name: "authentication_environment", Value: v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_info", Value: v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "email", Value: v.Email, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "password_hash", Value: v.PasswordHash, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone", Value: v.Phone, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *LoginRequest) UnmarshalJSON(data []byte) error {
-	return runtime.UnmarshalModel(data, runtime.Field{Name: "device_info", Value: &v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "authentication_environment", Value: &v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_info", Value: &v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "email", Value: &v.Email, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "password_hash", Value: &v.PasswordHash, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone", Value: &v.Phone, Required: false, Nullable: false, Enum: []string{}},
@@ -8382,29 +13761,40 @@ func (v LoginType) MarshalJSON() ([]byte, error) {
 }
 
 type LoginWithVerificationCodeRequest struct {
-	Code         runtime.Optional[string] `json:"code"`
-	CodeVerifier runtime.Optional[string] `json:"code_verifier"`
+	// AuthenticationEnvironment Transport observations require trusted server provenance. UA and language
+	//  are client claims. Omit unknown values, especially the source port.
+	AuthenticationEnvironment runtime.Optional[*AuthenticationEnvironment] `json:"authentication_environment"`
+	Code                      runtime.Optional[string]                     `json:"code"`
+	CodeVerifier              runtime.Optional[string]                     `json:"code_verifier"`
 	// DeviceInfo DeviceInfo describes the client device.
 	DeviceInfo runtime.Optional[*DeviceInfo] `json:"device_info"`
-	Target     runtime.Optional[string]      `json:"target"`
-	Txid       runtime.Optional[string]      `json:"txid"`
+	// RegistrationContext Optional, untrusted attribution only. Ignore absent, invalid or unsupported
+	//  extensions without changing authentication. Never embed in OAuth state.
+	//  Bind server-side to authorization or verification txid. IDs alone prove nothing.
+	RegistrationContext runtime.Optional[*RegistrationContext] `json:"registration_context"`
+	Target              runtime.Optional[string]               `json:"target"`
+	Txid                runtime.Optional[string]               `json:"txid"`
 	// Type VerificationType indicates the channel for verification code delivery.
 	Type runtime.Optional[VerificationType] `json:"type"`
 }
 
 func (v LoginWithVerificationCodeRequest) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalModel(runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.MarshalModel(runtime.Field{Name: "authentication_environment", Value: v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_verifier", Value: v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "device_info", Value: v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "target", Value: v.Target, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "txid", Value: v.Txid, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "type", Value: v.Type, Required: false, Nullable: false, Enum: []string{"VERIFICATION_TYPE_UNSPECIFIED", "VERIFICATION_TYPE_EMAIL", "VERIFICATION_TYPE_PHONE"}},
 	)
 }
 func (v *LoginWithVerificationCodeRequest) UnmarshalJSON(data []byte) error {
-	return runtime.UnmarshalModel(data, runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "authentication_environment", Value: &v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_verifier", Value: &v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "device_info", Value: &v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: &v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "target", Value: &v.Target, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "txid", Value: &v.Txid, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "type", Value: &v.Type, Required: false, Nullable: false, Enum: []string{"VERIFICATION_TYPE_UNSPECIFIED", "VERIFICATION_TYPE_EMAIL", "VERIFICATION_TYPE_PHONE"}},
@@ -8437,10 +13827,42 @@ func (v *LoginWithVerificationCodeResponse) UnmarshalJSON(data []byte) error {
 
 type LogoutRequest = any
 type LogoutResponse = any
+
+// LookupOAuthClientRequest Internal back-office lookup; no app_id is required. Only allowlisted
+//
+//	administrative services with an authenticated operator may call this RPC.
+type LookupOAuthClientRequest struct {
+	// ClientId Required, opaque and case-sensitive. Do not infer an app_id from this ID.
+	ClientId runtime.Optional[string] `json:"client_id"`
+}
+
+func (v LookupOAuthClientRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "client_id", Value: v.ClientId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *LookupOAuthClientRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "client_id", Value: &v.ClientId, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type LookupOAuthClientResponse struct {
+	// Client Includes app_id and credential configuration, never secret material.
+	//  Disabled clients remain queryable; soft-deleted clients return NOT_FOUND.
+	Client runtime.Optional[*OAuthClient] `json:"client"`
+}
+
+func (v LookupOAuthClientResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "client", Value: v.Client, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *LookupOAuthClientResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "client", Value: &v.Client, Required: false, Nullable: false, Enum: []string{}})
+}
+
 type LookupUserRequest = any
 type LookupUserResponse struct {
 	// EmailMasked Masked contact fields (e.g. "j***@example.com", "138****8000").
 	EmailMasked runtime.Optional[string] `json:"email_masked"`
+	// IsTestUser IAM sets this for list and lookup results when the normalized phone starts
+	//  with +86142. Clients must not infer it from the masked phone number.
+	IsTestUser  runtime.Optional[bool]   `json:"is_test_user"`
 	Name        runtime.Optional[string] `json:"name"`
 	PhoneMasked runtime.Optional[string] `json:"phone_masked"`
 	// Status Account lifecycle status.
@@ -8451,6 +13873,7 @@ type LookupUserResponse struct {
 
 func (v LookupUserResponse) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "email_masked", Value: v.EmailMasked, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "is_test_user", Value: v.IsTestUser, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "name", Value: v.Name, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone_masked", Value: v.PhoneMasked, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "status", Value: v.Status, Required: false, Nullable: false, Enum: []string{"USER_STATUS_UNSPECIFIED", "USER_STATUS_ACTIVE", "USER_STATUS_SUSPENDED", "USER_STATUS_DELETED"}},
@@ -8459,10 +13882,242 @@ func (v LookupUserResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *LookupUserResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "email_masked", Value: &v.EmailMasked, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "is_test_user", Value: &v.IsTestUser, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "name", Value: &v.Name, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone_masked", Value: &v.PhoneMasked, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "status", Value: &v.Status, Required: false, Nullable: false, Enum: []string{"USER_STATUS_UNSPECIFIED", "USER_STATUS_ACTIVE", "USER_STATUS_SUSPENDED", "USER_STATUS_DELETED"}},
 		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type MaskedAuthEnvironment struct {
+	AgentSummary  runtime.Optional[string] `json:"agent_summary"`
+	City          runtime.Optional[string] `json:"city"`
+	Country       runtime.Optional[string] `json:"country"`
+	EventId       runtime.Optional[string] `json:"event_id"`
+	GeoVersion    runtime.Optional[string] `json:"geo_version"`
+	HasSourcePort runtime.Optional[bool]   `json:"has_source_port"`
+	Language      runtime.Optional[string] `json:"language"`
+	MaskedIp      runtime.Optional[string] `json:"masked_ip"`
+	Method        runtime.Optional[string] `json:"method"`
+	// OccurredAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	OccurredAt runtime.Optional[Timestamp] `json:"occurred_at"`
+	Province   runtime.Optional[string]    `json:"province"`
+	// ResolvedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	ResolvedAt runtime.Optional[Timestamp] `json:"resolved_at"`
+	SourceApp  runtime.Optional[string]    `json:"source_app"`
+	// SourcePort Observed client source port. Absent for unknown or untrusted observations.
+	SourcePort runtime.Optional[int64] `json:"source_port"`
+}
+
+func (v MaskedAuthEnvironment) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "agent_summary", Value: v.AgentSummary, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "city", Value: v.City, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "country", Value: v.Country, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event_id", Value: v.EventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "geo_version", Value: v.GeoVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "has_source_port", Value: v.HasSourcePort, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "language", Value: v.Language, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "masked_ip", Value: v.MaskedIp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "method", Value: v.Method, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "occurred_at", Value: v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "province", Value: v.Province, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "resolved_at", Value: v.ResolvedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_app", Value: v.SourceApp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_port", Value: v.SourcePort, Required: false, Nullable: true, Enum: []string{}},
+	)
+}
+func (v *MaskedAuthEnvironment) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "agent_summary", Value: &v.AgentSummary, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "city", Value: &v.City, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "country", Value: &v.Country, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event_id", Value: &v.EventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "geo_version", Value: &v.GeoVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "has_source_port", Value: &v.HasSourcePort, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "language", Value: &v.Language, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "masked_ip", Value: &v.MaskedIp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "method", Value: &v.Method, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "occurred_at", Value: &v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "province", Value: &v.Province, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "resolved_at", Value: &v.ResolvedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_app", Value: &v.SourceApp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_port", Value: &v.SourcePort, Required: false, Nullable: true, Enum: []string{}},
 	)
 }
 
@@ -8666,8 +14321,8 @@ type OAuthApplication struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -8767,8 +14422,8 @@ type OAuthApplication struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -8913,8 +14568,8 @@ type OAuthClient struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -8933,8 +14588,10 @@ type OAuthClient struct {
 	CreatedAt       runtime.Optional[Timestamp] `json:"created_at"`
 	Description     runtime.Optional[string]    `json:"description"`
 	HasClientSecret runtime.Optional[bool]      `json:"has_client_secret"`
-	Name            runtime.Optional[string]    `json:"name"`
-	RedirectUris    runtime.Optional[[]string]  `json:"redirect_uris"`
+	// MappingVersion Opaque revision of the environment-specific client-to-app binding.
+	MappingVersion runtime.Optional[string]   `json:"mapping_version"`
+	Name           runtime.Optional[string]   `json:"name"`
+	RedirectUris   runtime.Optional[[]string] `json:"redirect_uris"`
 	// Status ClientCredentialStatus represents the lifecycle state of one OAuth client.
 	Status runtime.Optional[ClientCredentialStatus] `json:"status"`
 	// UpdatedAt A Timestamp represents a point in time independent of any time zone or local
@@ -9009,8 +14666,8 @@ type OAuthClient struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -9039,6 +14696,7 @@ func (v OAuthClient) MarshalJSON() ([]byte, error) {
 		runtime.Field{Name: "created_at", Value: v.CreatedAt, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "description", Value: v.Description, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "has_client_secret", Value: v.HasClientSecret, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "mapping_version", Value: v.MappingVersion, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "name", Value: v.Name, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "redirect_uris", Value: v.RedirectUris, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "status", Value: v.Status, Required: false, Nullable: false, Enum: []string{"CLIENT_CREDENTIAL_STATUS_UNSPECIFIED", "CLIENT_CREDENTIAL_STATUS_ACTIVE", "CLIENT_CREDENTIAL_STATUS_DISABLED", "CLIENT_CREDENTIAL_STATUS_DELETED"}},
@@ -9055,6 +14713,7 @@ func (v *OAuthClient) UnmarshalJSON(data []byte) error {
 		runtime.Field{Name: "created_at", Value: &v.CreatedAt, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "description", Value: &v.Description, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "has_client_secret", Value: &v.HasClientSecret, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "mapping_version", Value: &v.MappingVersion, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "name", Value: &v.Name, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "redirect_uris", Value: &v.RedirectUris, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "status", Value: &v.Status, Required: false, Nullable: false, Enum: []string{"CLIENT_CREDENTIAL_STATUS_UNSPECIFIED", "CLIENT_CREDENTIAL_STATUS_ACTIVE", "CLIENT_CREDENTIAL_STATUS_DISABLED", "CLIENT_CREDENTIAL_STATUS_DELETED"}},
@@ -9063,6 +14722,9 @@ func (v *OAuthClient) UnmarshalJSON(data []byte) error {
 }
 
 type OpaqueLoginFinalizeRequest struct {
+	// AuthenticationEnvironment Transport observations require trusted server provenance. UA and language
+	//  are client claims. Omit unknown values, especially the source port.
+	AuthenticationEnvironment runtime.Optional[*AuthenticationEnvironment] `json:"authentication_environment"`
 	// DeviceInfo DeviceInfo describes the client device.
 	DeviceInfo runtime.Optional[*DeviceInfo] `json:"device_info"`
 	Ke3        runtime.Optional[string]      `json:"ke3"`
@@ -9070,13 +14732,15 @@ type OpaqueLoginFinalizeRequest struct {
 }
 
 func (v OpaqueLoginFinalizeRequest) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalModel(runtime.Field{Name: "device_info", Value: v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.MarshalModel(runtime.Field{Name: "authentication_environment", Value: v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_info", Value: v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "ke3", Value: v.Ke3, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "session_id", Value: v.SessionId, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *OpaqueLoginFinalizeRequest) UnmarshalJSON(data []byte) error {
-	return runtime.UnmarshalModel(data, runtime.Field{Name: "device_info", Value: &v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "authentication_environment", Value: &v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_info", Value: &v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "ke3", Value: &v.Ke3, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "session_id", Value: &v.SessionId, Required: false, Nullable: false, Enum: []string{}},
 	)
@@ -9139,22 +14803,33 @@ func (v *OpaqueLoginInitResponse) UnmarshalJSON(data []byte) error {
 }
 
 type OpaqueRegisterFinalizeRequest struct {
-	Code               runtime.Optional[string] `json:"code"`
-	CodeVerifier       runtime.Optional[string] `json:"code_verifier"`
-	RegistrationRecord runtime.Optional[string] `json:"registration_record"`
-	Txid               runtime.Optional[string] `json:"txid"`
+	// AuthenticationEnvironment Transport observations require trusted server provenance. UA and language
+	//  are client claims. Omit unknown values, especially the source port.
+	AuthenticationEnvironment runtime.Optional[*AuthenticationEnvironment] `json:"authentication_environment"`
+	Code                      runtime.Optional[string]                     `json:"code"`
+	CodeVerifier              runtime.Optional[string]                     `json:"code_verifier"`
+	// RegistrationContext Optional, untrusted attribution only. Ignore absent, invalid or unsupported
+	//  extensions without changing authentication. Never embed in OAuth state.
+	//  Bind server-side to authorization or verification txid. IDs alone prove nothing.
+	RegistrationContext runtime.Optional[*RegistrationContext] `json:"registration_context"`
+	RegistrationRecord  runtime.Optional[string]               `json:"registration_record"`
+	Txid                runtime.Optional[string]               `json:"txid"`
 }
 
 func (v OpaqueRegisterFinalizeRequest) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalModel(runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.MarshalModel(runtime.Field{Name: "authentication_environment", Value: v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_verifier", Value: v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "registration_record", Value: v.RegistrationRecord, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "txid", Value: v.Txid, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *OpaqueRegisterFinalizeRequest) UnmarshalJSON(data []byte) error {
-	return runtime.UnmarshalModel(data, runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "authentication_environment", Value: &v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_verifier", Value: &v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: &v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "registration_record", Value: &v.RegistrationRecord, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "txid", Value: &v.Txid, Required: false, Nullable: false, Enum: []string{}},
 	)
@@ -9173,16 +14848,21 @@ func (v *OpaqueRegisterFinalizeResponse) UnmarshalJSON(data []byte) error {
 }
 
 type OpaqueRegisterInitRequest struct {
-	CodeChallenge       runtime.Optional[string] `json:"code_challenge"`
-	Email               runtime.Optional[string] `json:"email"`
-	Phone               runtime.Optional[string] `json:"phone"`
-	RegistrationRequest runtime.Optional[string] `json:"registration_request"`
+	CodeChallenge runtime.Optional[string] `json:"code_challenge"`
+	Email         runtime.Optional[string] `json:"email"`
+	Phone         runtime.Optional[string] `json:"phone"`
+	// RegistrationContext Optional, untrusted attribution only. Ignore absent, invalid or unsupported
+	//  extensions without changing authentication. Never embed in OAuth state.
+	//  Bind server-side to authorization or verification txid. IDs alone prove nothing.
+	RegistrationContext runtime.Optional[*RegistrationContext] `json:"registration_context"`
+	RegistrationRequest runtime.Optional[string]               `json:"registration_request"`
 }
 
 func (v OpaqueRegisterInitRequest) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "code_challenge", Value: v.CodeChallenge, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "email", Value: v.Email, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone", Value: v.Phone, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "registration_request", Value: v.RegistrationRequest, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
@@ -9190,6 +14870,7 @@ func (v *OpaqueRegisterInitRequest) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "code_challenge", Value: &v.CodeChallenge, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "email", Value: &v.Email, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone", Value: &v.Phone, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: &v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "registration_request", Value: &v.RegistrationRequest, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
@@ -9397,8 +15078,8 @@ type Organization struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -9507,8 +15188,8 @@ type Organization struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -9629,8 +15310,8 @@ type OrganizationMember struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -9728,8 +15409,8 @@ type OrganizationMember struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -9867,6 +15548,11 @@ type Page struct {
 	ActiveJobId runtime.Optional[string] `json:"active_job_id"`
 	// CategoryId (OPTIONAL) Optional. Direct category identifier; absent when uncategorized.
 	CategoryId runtime.Optional[string] `json:"category_id"`
+	// Classification (OPTIONAL) Conditional. Independent automatic-classification projection; absent only
+	//  when no durable classification record exists (historical pages) and never
+	//  implied as succeeded. Attribution (category_id) and this status stay two
+	//  separate dimensions.
+	Classification runtime.Optional[*PageClassification] `json:"classification"`
 	// ContentRevision Required. Monotonic content baseline revision used for publication CAS.
 	ContentRevision string `json:"content_revision"`
 	// CreatedAt Required. First submission time; regeneration does not change it.
@@ -9890,6 +15576,7 @@ type Page struct {
 func (v Page) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "active_job_id", Value: v.ActiveJobId, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "category_id", Value: v.CategoryId, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "classification", Value: v.Classification, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "content_revision", Value: v.ContentRevision, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "created_at", Value: v.CreatedAt, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "current_version_id", Value: v.CurrentVersionId, Required: false, Nullable: true, Enum: []string{}},
@@ -9904,6 +15591,7 @@ func (v Page) MarshalJSON() ([]byte, error) {
 func (v *Page) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "active_job_id", Value: &v.ActiveJobId, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "category_id", Value: &v.CategoryId, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "classification", Value: &v.Classification, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "content_revision", Value: &v.ContentRevision, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "created_at", Value: &v.CreatedAt, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "current_version_id", Value: &v.CurrentVersionId, Required: false, Nullable: true, Enum: []string{}},
@@ -9914,6 +15602,110 @@ func (v *Page) UnmarshalJSON(data []byte) error {
 		runtime.Field{Name: "title", Value: &v.Title, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "updated_at", Value: &v.UpdatedAt, Required: true, Nullable: false, Enum: []string{}},
 	)
+}
+
+// PageClassification PageClassification is the independent projection of the automatic
+//
+//	classification assessment for the current effective evaluation. It is
+//	deliberately separate from category_id: an empty category_id only reports
+//	root placement, while this projection reports whether placement has been
+//	processed at all. Authoritative full representations must clear a stale
+//	local category whenever category_id is absent here.
+type PageClassification struct {
+	// AssessmentId Required. Opaque identity of the current effective evaluation; binds
+	//  idempotent recovery requests and is replaced by a new accepted generation.
+	AssessmentId string `json:"assessment_id"`
+	// ClassificationRevision Required. Monotonic per-page counter of committed classification facts;
+	//  lets consumers detect classification-only changes across event revisions.
+	ClassificationRevision string `json:"classification_revision"`
+	// CompletedAt (OPTIONAL) Conditional. Present for terminal states (SUCCEEDED, FAILED, CANCELLED,
+	//  SUPERSEDED); absent while pending or running.
+	CompletedAt runtime.Optional[Timestamp] `json:"completed_at"`
+	// FailureReason (OPTIONAL) Conditional. Required when status is FAILED; safe machine-readable reason.
+	FailureReason runtime.Optional[PageClassificationFailureReason] `json:"failure_reason"`
+	// Recoverable (OPTIONAL) Conditional. Required when status is FAILED; true only when the explicit
+	//  recovery entry may accept a bounded new execution round.
+	Recoverable runtime.Optional[bool] `json:"recoverable"`
+	// Status Required. Independent classification lifecycle of that evaluation.
+	Status PageClassificationStatus `json:"status"`
+}
+
+func (v PageClassification) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "assessment_id", Value: v.AssessmentId, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "classification_revision", Value: v.ClassificationRevision, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "completed_at", Value: v.CompletedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "failure_reason", Value: v.FailureReason, Required: false, Nullable: true, Enum: []string{"PAGE_CLASSIFICATION_FAILURE_REASON_UNSPECIFIED", "PAGE_CLASSIFICATION_FAILURE_REASON_INVALID_PLAN", "PAGE_CLASSIFICATION_FAILURE_REASON_STRUCTURE_LIMIT", "PAGE_CLASSIFICATION_FAILURE_REASON_RETRY_EXHAUSTED", "PAGE_CLASSIFICATION_FAILURE_REASON_PLATFORM_UNAVAILABLE", "PAGE_CLASSIFICATION_FAILURE_REASON_INPUT_INVALID"}},
+		runtime.Field{Name: "recoverable", Value: v.Recoverable, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "status", Value: v.Status, Required: true, Nullable: false, Enum: []string{"PAGE_CLASSIFICATION_STATUS_UNSPECIFIED", "PAGE_CLASSIFICATION_STATUS_PENDING", "PAGE_CLASSIFICATION_STATUS_RUNNING", "PAGE_CLASSIFICATION_STATUS_SUCCEEDED", "PAGE_CLASSIFICATION_STATUS_FAILED", "PAGE_CLASSIFICATION_STATUS_CANCELLED", "PAGE_CLASSIFICATION_STATUS_SUPERSEDED"}},
+	)
+}
+func (v *PageClassification) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "assessment_id", Value: &v.AssessmentId, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "classification_revision", Value: &v.ClassificationRevision, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "completed_at", Value: &v.CompletedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "failure_reason", Value: &v.FailureReason, Required: false, Nullable: true, Enum: []string{"PAGE_CLASSIFICATION_FAILURE_REASON_UNSPECIFIED", "PAGE_CLASSIFICATION_FAILURE_REASON_INVALID_PLAN", "PAGE_CLASSIFICATION_FAILURE_REASON_STRUCTURE_LIMIT", "PAGE_CLASSIFICATION_FAILURE_REASON_RETRY_EXHAUSTED", "PAGE_CLASSIFICATION_FAILURE_REASON_PLATFORM_UNAVAILABLE", "PAGE_CLASSIFICATION_FAILURE_REASON_INPUT_INVALID"}},
+		runtime.Field{Name: "recoverable", Value: &v.Recoverable, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "status", Value: &v.Status, Required: true, Nullable: false, Enum: []string{"PAGE_CLASSIFICATION_STATUS_UNSPECIFIED", "PAGE_CLASSIFICATION_STATUS_PENDING", "PAGE_CLASSIFICATION_STATUS_RUNNING", "PAGE_CLASSIFICATION_STATUS_SUCCEEDED", "PAGE_CLASSIFICATION_STATUS_FAILED", "PAGE_CLASSIFICATION_STATUS_CANCELLED", "PAGE_CLASSIFICATION_STATUS_SUPERSEDED"}},
+	)
+}
+
+// PageClassificationFailureReason PageClassificationFailureReason is the closed, safe reason recorded when
+//
+//	PageClassificationStatus is FAILED. UNKNOWN values must be surfaced as a
+//	generic failure with recovery guidance unchanged.
+type PageClassificationFailureReason string
+
+const (
+	PageClassificationFailureReasonPAGECLASSIFICATIONFAILUREREASONUNSPECIFIED         PageClassificationFailureReason = "PAGE_CLASSIFICATION_FAILURE_REASON_UNSPECIFIED"
+	PageClassificationFailureReasonPAGECLASSIFICATIONFAILUREREASONINVALIDPLAN         PageClassificationFailureReason = "PAGE_CLASSIFICATION_FAILURE_REASON_INVALID_PLAN"
+	PageClassificationFailureReasonPAGECLASSIFICATIONFAILUREREASONSTRUCTURELIMIT      PageClassificationFailureReason = "PAGE_CLASSIFICATION_FAILURE_REASON_STRUCTURE_LIMIT"
+	PageClassificationFailureReasonPAGECLASSIFICATIONFAILUREREASONRETRYEXHAUSTED      PageClassificationFailureReason = "PAGE_CLASSIFICATION_FAILURE_REASON_RETRY_EXHAUSTED"
+	PageClassificationFailureReasonPAGECLASSIFICATIONFAILUREREASONPLATFORMUNAVAILABLE PageClassificationFailureReason = "PAGE_CLASSIFICATION_FAILURE_REASON_PLATFORM_UNAVAILABLE"
+	PageClassificationFailureReasonPAGECLASSIFICATIONFAILUREREASONINPUTINVALID        PageClassificationFailureReason = "PAGE_CLASSIFICATION_FAILURE_REASON_INPUT_INVALID"
+)
+
+func (v *PageClassificationFailureReason) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"PAGE_CLASSIFICATION_FAILURE_REASON_UNSPECIFIED", "PAGE_CLASSIFICATION_FAILURE_REASON_INVALID_PLAN", "PAGE_CLASSIFICATION_FAILURE_REASON_STRUCTURE_LIMIT", "PAGE_CLASSIFICATION_FAILURE_REASON_RETRY_EXHAUSTED", "PAGE_CLASSIFICATION_FAILURE_REASON_PLATFORM_UNAVAILABLE", "PAGE_CLASSIFICATION_FAILURE_REASON_INPUT_INVALID"}}); err != nil {
+		return err
+	}
+	*v = PageClassificationFailureReason(value)
+	return nil
+}
+func (v PageClassificationFailureReason) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalEnum(string(v), []string{"PAGE_CLASSIFICATION_FAILURE_REASON_UNSPECIFIED", "PAGE_CLASSIFICATION_FAILURE_REASON_INVALID_PLAN", "PAGE_CLASSIFICATION_FAILURE_REASON_STRUCTURE_LIMIT", "PAGE_CLASSIFICATION_FAILURE_REASON_RETRY_EXHAUSTED", "PAGE_CLASSIFICATION_FAILURE_REASON_PLATFORM_UNAVAILABLE", "PAGE_CLASSIFICATION_FAILURE_REASON_INPUT_INVALID"})
+}
+
+// PageClassificationStatus PageClassificationStatus is the independent lifecycle of the automatic
+//
+//	classification assessment bound to the latest accepted generation.
+//
+//	Absence of the whole classification projection means no durable
+//	classification record exists (historical pages); it must never be
+//	defaulted to SUCCEEDED. An empty category_id expresses only the current
+//	root placement and is independent from this status.
+type PageClassificationStatus string
+
+const (
+	PageClassificationStatusPAGECLASSIFICATIONSTATUSUNSPECIFIED PageClassificationStatus = "PAGE_CLASSIFICATION_STATUS_UNSPECIFIED"
+	PageClassificationStatusPAGECLASSIFICATIONSTATUSPENDING     PageClassificationStatus = "PAGE_CLASSIFICATION_STATUS_PENDING"
+	PageClassificationStatusPAGECLASSIFICATIONSTATUSRUNNING     PageClassificationStatus = "PAGE_CLASSIFICATION_STATUS_RUNNING"
+	PageClassificationStatusPAGECLASSIFICATIONSTATUSSUCCEEDED   PageClassificationStatus = "PAGE_CLASSIFICATION_STATUS_SUCCEEDED"
+	PageClassificationStatusPAGECLASSIFICATIONSTATUSFAILED      PageClassificationStatus = "PAGE_CLASSIFICATION_STATUS_FAILED"
+	PageClassificationStatusPAGECLASSIFICATIONSTATUSCANCELLED   PageClassificationStatus = "PAGE_CLASSIFICATION_STATUS_CANCELLED"
+	PageClassificationStatusPAGECLASSIFICATIONSTATUSSUPERSEDED  PageClassificationStatus = "PAGE_CLASSIFICATION_STATUS_SUPERSEDED"
+)
+
+func (v *PageClassificationStatus) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"PAGE_CLASSIFICATION_STATUS_UNSPECIFIED", "PAGE_CLASSIFICATION_STATUS_PENDING", "PAGE_CLASSIFICATION_STATUS_RUNNING", "PAGE_CLASSIFICATION_STATUS_SUCCEEDED", "PAGE_CLASSIFICATION_STATUS_FAILED", "PAGE_CLASSIFICATION_STATUS_CANCELLED", "PAGE_CLASSIFICATION_STATUS_SUPERSEDED"}}); err != nil {
+		return err
+	}
+	*v = PageClassificationStatus(value)
+	return nil
+}
+func (v PageClassificationStatus) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalEnum(string(v), []string{"PAGE_CLASSIFICATION_STATUS_UNSPECIFIED", "PAGE_CLASSIFICATION_STATUS_PENDING", "PAGE_CLASSIFICATION_STATUS_RUNNING", "PAGE_CLASSIFICATION_STATUS_SUCCEEDED", "PAGE_CLASSIFICATION_STATUS_FAILED", "PAGE_CLASSIFICATION_STATUS_CANCELLED", "PAGE_CLASSIFICATION_STATUS_SUPERSEDED"})
 }
 
 // PageDeletionPreview PageDeletionPreview is a signed, short-lived exact impact snapshot used for
@@ -10149,6 +15941,9 @@ func (v PageStatus) MarshalJSON() ([]byte, error) {
 type PageSummary struct {
 	// CategoryId (OPTIONAL) Optional. Direct category identifier; absent when uncategorized.
 	CategoryId runtime.Optional[string] `json:"category_id"`
+	// Classification (OPTIONAL) Conditional. Same independent classification projection as Page; absent
+	//  only when no durable classification record exists.
+	Classification runtime.Optional[*PageClassification] `json:"classification"`
 	// ContentRevision Required. Current page content revision.
 	ContentRevision string `json:"content_revision"`
 	// CreatedAt Required. Page creation time.
@@ -10169,6 +15964,7 @@ type PageSummary struct {
 
 func (v PageSummary) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "category_id", Value: v.CategoryId, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "classification", Value: v.Classification, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "content_revision", Value: v.ContentRevision, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "created_at", Value: v.CreatedAt, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "current_version_summary", Value: v.CurrentVersionSummary, Required: false, Nullable: false, Enum: []string{}},
@@ -10181,6 +15977,7 @@ func (v PageSummary) MarshalJSON() ([]byte, error) {
 }
 func (v *PageSummary) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "category_id", Value: &v.CategoryId, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "classification", Value: &v.Classification, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "content_revision", Value: &v.ContentRevision, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "created_at", Value: &v.CreatedAt, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "current_version_summary", Value: &v.CurrentVersionSummary, Required: false, Nullable: false, Enum: []string{}},
@@ -10204,7 +16001,8 @@ type PageVersion struct {
 	Html string `json:"html"`
 	// HtmlSha256 Required. SHA-256 of the complete normalized HTML.
 	HtmlSha256 string `json:"html_sha256"`
-	// InformationAsOf (OPTIONAL) Conditional. Future-reserved; present only when external sources are enabled.
+	// InformationAsOf (OPTIONAL) Conditional. Present only after explicit freshness requirements are proven.
+	//  min(evidence freeze instant, freshness end); never a future day-end.
 	InformationAsOf runtime.Optional[Timestamp] `json:"information_as_of"`
 	// Orientation Required. Published A4 page orientation.
 	Orientation Orientation `json:"orientation"`
@@ -10572,6 +16370,36 @@ func (v *PinpageJobsSubmitBody) UnmarshalJSON(data []byte) error {
 	)
 }
 
+type PinpageLibrarySnapshotBody struct {
+	// ByteBudget (OPTIONAL) Optional. Serialized response byte budget; 0 selects the bounded server
+	//  default. A budget too small for the next item must not produce a false end.
+	ByteBudget runtime.Optional[int64] `json:"byteBudget"`
+	// ItemBudget (OPTIONAL) Optional. Combined category/page item budget; 0 selects the bounded
+	//  server default. Values above the server limit are explicitly rejected.
+	ItemBudget runtime.Optional[int64] `json:"itemBudget"`
+	// PageToken (OPTIONAL) Optional. Opaque continuation bound to this frozen snapshot and principal.
+	//  Empty on the first page; no live-list pagination token is accepted.
+	PageToken runtime.Optional[string] `json:"pageToken"`
+	// SnapshotDescriptor Required. Owner, method, resume_token, barrier and principal binding must
+	//  match the Sync-signed descriptor; method is GetLibrarySnapshot.
+	SnapshotDescriptor *AppforgesSyncV1SnapshotDescriptor `json:"snapshotDescriptor"`
+}
+
+func (v PinpageLibrarySnapshotBody) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "byteBudget", Value: v.ByteBudget, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "itemBudget", Value: v.ItemBudget, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "pageToken", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "snapshotDescriptor", Value: v.SnapshotDescriptor, Required: true, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *PinpageLibrarySnapshotBody) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "byteBudget", Value: &v.ByteBudget, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "itemBudget", Value: &v.ItemBudget, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "pageToken", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "snapshotDescriptor", Value: &v.SnapshotDescriptor, Required: true, Nullable: false, Enum: []string{}},
+	)
+}
+
 type PinpagePagesRegeneratePageBody struct {
 	// ConfirmedAuthorizedMaxCredit (OPTIONAL) Deprecated. Legacy user-authorized maximum charge.
 	ConfirmedAuthorizedMaxCredit runtime.Optional[string] `json:"confirmedAuthorizedMaxCredit"`
@@ -10619,6 +16447,21 @@ func (v *PinpagePagesRenamePageBody) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "expectedTitleRevision", Value: &v.ExpectedTitleRevision, Required: true, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "title", Value: &v.Title, Required: true, Nullable: false, Enum: []string{}},
 	)
+}
+
+type PinpagePagesRetryPageClassificationBody struct {
+	// ExpectedAssessmentId Required. Assessment identity previously observed on the page. A mismatch
+	//  against the current effective evaluation is rejected with
+	//  PINPAGE_CLASSIFICATION_ASSESSMENT_STALE and the client must re-query the
+	//  page instead of retrying blindly.
+	ExpectedAssessmentId string `json:"expectedAssessmentId"`
+}
+
+func (v PinpagePagesRetryPageClassificationBody) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "expectedAssessmentId", Value: v.ExpectedAssessmentId, Required: true, Nullable: false, Enum: []string{}})
+}
+func (v *PinpagePagesRetryPageClassificationBody) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "expectedAssessmentId", Value: &v.ExpectedAssessmentId, Required: true, Nullable: false, Enum: []string{}})
 }
 
 type PinpageUploadsCreateUploadBody struct {
@@ -10806,8 +16649,8 @@ type Preset struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -10902,8 +16745,8 @@ type Preset struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -11043,8 +16886,161 @@ func (v *PreviewPageDeletionResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "deletion_preview", Value: &v.DeletionPreview, Required: true, Nullable: false, Enum: []string{}})
 }
 
+// ProfileSummaryLookup A lookup is a display-only reference, never permission to enumerate accounts.
+//
+//	Self and the viewer's active block list need no context. Other users require
+//	a current shared group or a direct conversation, rechecked on every request.
+type ProfileSummaryLookup = any
+
+// ProfileSummaryResult Minimal IAM-owned display data. Never includes phone, email, bio or address.
+//
+//	No profile data is copied into Messaging/Community/Safety storage.
+type ProfileSummaryResult struct {
+	// AvatarExpiresAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	AvatarExpiresAt runtime.Optional[Timestamp] `json:"avatar_expires_at"`
+	AvatarMediaId   runtime.Optional[string]    `json:"avatar_media_id"`
+	// AvatarUrl Short-lived HTTPS rendition capability; not a stable avatar identifier.
+	AvatarUrl   runtime.Optional[string]               `json:"avatar_url"`
+	DisplayName runtime.Optional[string]               `json:"display_name"`
+	Etag        runtime.Optional[string]               `json:"etag"`
+	Status      runtime.Optional[ProfileSummaryStatus] `json:"status"`
+	UserId      runtime.Optional[string]               `json:"user_id"`
+}
+
+func (v ProfileSummaryResult) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "avatar_expires_at", Value: v.AvatarExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "avatar_media_id", Value: v.AvatarMediaId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "avatar_url", Value: v.AvatarUrl, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "display_name", Value: v.DisplayName, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "etag", Value: v.Etag, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "status", Value: v.Status, Required: false, Nullable: false, Enum: []string{"PROFILE_SUMMARY_STATUS_UNSPECIFIED", "PROFILE_SUMMARY_STATUS_FOUND", "PROFILE_SUMMARY_STATUS_NOT_MODIFIED", "PROFILE_SUMMARY_STATUS_REDACTED", "PROFILE_SUMMARY_STATUS_DELETED"}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ProfileSummaryResult) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "avatar_expires_at", Value: &v.AvatarExpiresAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "avatar_media_id", Value: &v.AvatarMediaId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "avatar_url", Value: &v.AvatarUrl, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "display_name", Value: &v.DisplayName, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "etag", Value: &v.Etag, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "status", Value: &v.Status, Required: false, Nullable: false, Enum: []string{"PROFILE_SUMMARY_STATUS_UNSPECIFIED", "PROFILE_SUMMARY_STATUS_FOUND", "PROFILE_SUMMARY_STATUS_NOT_MODIFIED", "PROFILE_SUMMARY_STATUS_REDACTED", "PROFILE_SUMMARY_STATUS_DELETED"}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ProfileSummaryStatus string
+
+const (
+	ProfileSummaryStatusPROFILESUMMARYSTATUSUNSPECIFIED ProfileSummaryStatus = "PROFILE_SUMMARY_STATUS_UNSPECIFIED"
+	ProfileSummaryStatusPROFILESUMMARYSTATUSFOUND       ProfileSummaryStatus = "PROFILE_SUMMARY_STATUS_FOUND"
+	ProfileSummaryStatusPROFILESUMMARYSTATUSNOTMODIFIED ProfileSummaryStatus = "PROFILE_SUMMARY_STATUS_NOT_MODIFIED"
+	ProfileSummaryStatusPROFILESUMMARYSTATUSREDACTED    ProfileSummaryStatus = "PROFILE_SUMMARY_STATUS_REDACTED"
+	ProfileSummaryStatusPROFILESUMMARYSTATUSDELETED     ProfileSummaryStatus = "PROFILE_SUMMARY_STATUS_DELETED"
+)
+
+func (v *ProfileSummaryStatus) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"PROFILE_SUMMARY_STATUS_UNSPECIFIED", "PROFILE_SUMMARY_STATUS_FOUND", "PROFILE_SUMMARY_STATUS_NOT_MODIFIED", "PROFILE_SUMMARY_STATUS_REDACTED", "PROFILE_SUMMARY_STATUS_DELETED"}}); err != nil {
+		return err
+	}
+	*v = ProfileSummaryStatus(value)
+	return nil
+}
+func (v ProfileSummaryStatus) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalEnum(string(v), []string{"PROFILE_SUMMARY_STATUS_UNSPECIFIED", "PROFILE_SUMMARY_STATUS_FOUND", "PROFILE_SUMMARY_STATUS_NOT_MODIFIED", "PROFILE_SUMMARY_STATUS_REDACTED", "PROFILE_SUMMARY_STATUS_DELETED"})
+}
+
 type ProgressMessage struct {
-	// Arguments (OPTIONAL) Optional. arguments.
+	// Arguments (OPTIONAL) Optional. Formatting arguments; research codes allow numeric counts only,
+	//  never queries, source URLs, webpage content or provider errors.
 	Arguments runtime.Optional[map[string]string] `json:"arguments"`
 	// DefaultMessage Required. default message.
 	DefaultMessage string `json:"default_message"`
@@ -11052,7 +17048,9 @@ type ProgressMessage struct {
 	DefaultMessageLocale string `json:"default_message_locale"`
 	// DynamicLocale (OPTIONAL) Optional. dynamic locale.
 	DynamicLocale runtime.Optional[string] `json:"dynamic_locale"`
-	// MessageCode Required. message code.
+	// MessageCode Required. Stable resource code. research.v1 uses research.searching,
+	//  research.fetching, research.ready, research.failed, research.reconciling.
+	//  Unknown codes fall back to the safe default_message below.
 	MessageCode string `json:"message_code"`
 }
 
@@ -11166,8 +17164,8 @@ type Project struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -11268,8 +17266,8 @@ type Project struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -11475,8 +17473,8 @@ type PublishRecord struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -11714,6 +17712,118 @@ func (v *PublishedArticleInfo) UnmarshalJSON(data []byte) error {
 	)
 }
 
+type RecordProductActivityRequest struct {
+	// OccurredAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	OccurredAt runtime.Optional[Timestamp] `json:"occurred_at"`
+	ProductId  runtime.Optional[string]    `json:"product_id"`
+	RequestId  runtime.Optional[string]    `json:"request_id"`
+	UserId     runtime.Optional[string]    `json:"user_id"`
+}
+
+func (v RecordProductActivityRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "occurred_at", Value: v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "product_id", Value: v.ProductId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "request_id", Value: v.RequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RecordProductActivityRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "occurred_at", Value: &v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "product_id", Value: &v.ProductId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "request_id", Value: &v.RequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RecordProductActivityResponse = any
 type RefreshTokenRequest struct {
 	RefreshToken runtime.Optional[string] `json:"refresh_token"`
 }
@@ -11834,6 +17944,9 @@ func (v *RegeneratePageResponse) UnmarshalJSON(data []byte) error {
 }
 
 type RegisterRequest struct {
+	// AuthenticationEnvironment Transport observations require trusted server provenance. UA and language
+	//  are client claims. Omit unknown values, especially the source port.
+	AuthenticationEnvironment runtime.Optional[*AuthenticationEnvironment] `json:"authentication_environment"`
 	// Code verification code
 	Code runtime.Optional[string] `json:"code"`
 	// CodeVerifier PKCE verifier
@@ -11842,24 +17955,32 @@ type RegisterRequest struct {
 	// PasswordHash SHA256 hash from client
 	PasswordHash runtime.Optional[string] `json:"password_hash"`
 	Phone        runtime.Optional[string] `json:"phone"`
-	Txid         runtime.Optional[string] `json:"txid"`
+	// RegistrationContext Optional, untrusted attribution only. Ignore absent, invalid or unsupported
+	//  extensions without changing authentication. Never embed in OAuth state.
+	//  Bind server-side to authorization or verification txid. IDs alone prove nothing.
+	RegistrationContext runtime.Optional[*RegistrationContext] `json:"registration_context"`
+	Txid                runtime.Optional[string]               `json:"txid"`
 }
 
 func (v RegisterRequest) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalModel(runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.MarshalModel(runtime.Field{Name: "authentication_environment", Value: v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_verifier", Value: v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "email", Value: v.Email, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "password_hash", Value: v.PasswordHash, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone", Value: v.Phone, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "txid", Value: v.Txid, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *RegisterRequest) UnmarshalJSON(data []byte) error {
-	return runtime.UnmarshalModel(data, runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "authentication_environment", Value: &v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_verifier", Value: &v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "email", Value: &v.Email, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "password_hash", Value: &v.PasswordHash, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone", Value: &v.Phone, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: &v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "txid", Value: &v.Txid, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
@@ -11893,6 +18014,1132 @@ func (v *RegisterResponse) UnmarshalJSON(data []byte) error {
 	)
 }
 
+type RegistrationAcquisition struct {
+	// AppId External display only
+	AppId runtime.Optional[string] `json:"app_id"`
+	// Domain Allowlisted normalized domain only
+	Domain           runtime.Optional[string]                          `json:"domain"`
+	Evidence         runtime.Optional[map[string]RegistrationEvidence] `json:"evidence"`
+	ExternalSourceId runtime.Optional[string]                          `json:"external_source_id"`
+	MappingVersion   runtime.Optional[string]                          `json:"mapping_version"`
+	// OccurredAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	OccurredAt  runtime.Optional[Timestamp] `json:"occurred_at"`
+	UtmCampaign runtime.Optional[string]    `json:"utm_campaign"`
+	UtmContent  runtime.Optional[string]    `json:"utm_content"`
+	UtmMedium   runtime.Optional[string]    `json:"utm_medium"`
+	UtmSource   runtime.Optional[string]    `json:"utm_source"`
+	UtmTerm     runtime.Optional[string]    `json:"utm_term"`
+}
+
+func (v RegistrationAcquisition) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "domain", Value: v.Domain, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "evidence", Value: v.Evidence, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "external_source_id", Value: v.ExternalSourceId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "mapping_version", Value: v.MappingVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "occurred_at", Value: v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_campaign", Value: v.UtmCampaign, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_content", Value: v.UtmContent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_medium", Value: v.UtmMedium, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_source", Value: v.UtmSource, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_term", Value: v.UtmTerm, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationAcquisition) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "domain", Value: &v.Domain, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "evidence", Value: &v.Evidence, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "external_source_id", Value: &v.ExternalSourceId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "mapping_version", Value: &v.MappingVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "occurred_at", Value: &v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_campaign", Value: &v.UtmCampaign, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_content", Value: &v.UtmContent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_medium", Value: &v.UtmMedium, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_source", Value: &v.UtmSource, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_term", Value: &v.UtmTerm, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RegistrationAcquisitionEvidenceEntry struct {
+	Key   runtime.Optional[string]               `json:"key"`
+	Value runtime.Optional[RegistrationEvidence] `json:"value"`
+}
+
+func (v RegistrationAcquisitionEvidenceEntry) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "key", Value: v.Key, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: v.Value, Required: false, Nullable: false, Enum: []string{"REGISTRATION_EVIDENCE_UNSPECIFIED", "REGISTRATION_EVIDENCE_SERVER", "REGISTRATION_EVIDENCE_OAUTH", "REGISTRATION_EVIDENCE_DECLARED", "REGISTRATION_EVIDENCE_REFERER", "REGISTRATION_EVIDENCE_INFERRED"}},
+	)
+}
+func (v *RegistrationAcquisitionEvidenceEntry) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "key", Value: &v.Key, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: &v.Value, Required: false, Nullable: false, Enum: []string{"REGISTRATION_EVIDENCE_UNSPECIFIED", "REGISTRATION_EVIDENCE_SERVER", "REGISTRATION_EVIDENCE_OAUTH", "REGISTRATION_EVIDENCE_DECLARED", "REGISTRATION_EVIDENCE_REFERER", "REGISTRATION_EVIDENCE_INFERRED"}},
+	)
+}
+
+// RegistrationClaims v1 allowlist only. No credentials, raw URLs, free text, device or user identity.
+//
+//	Preserve opaque ID case. Intent describes an action, never inferred motivation.
+type RegistrationClaims struct {
+	AppId       runtime.Optional[string] `json:"app_id"`
+	Build       runtime.Optional[string] `json:"build"`
+	Channel     runtime.Optional[string] `json:"channel"`
+	ClientId    runtime.Optional[string] `json:"client_id"`
+	EntryPoint  runtime.Optional[string] `json:"entry_point"`
+	Intent      runtime.Optional[string] `json:"intent"`
+	Platform    runtime.Optional[string] `json:"platform"`
+	ScreenName  runtime.Optional[string] `json:"screen_name"`
+	UtmCampaign runtime.Optional[string] `json:"utm_campaign"`
+	UtmContent  runtime.Optional[string] `json:"utm_content"`
+	UtmMedium   runtime.Optional[string] `json:"utm_medium"`
+	UtmSource   runtime.Optional[string] `json:"utm_source"`
+	UtmTerm     runtime.Optional[string] `json:"utm_term"`
+	Version     runtime.Optional[string] `json:"version"`
+}
+
+func (v RegistrationClaims) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "build", Value: v.Build, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "channel", Value: v.Channel, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_id", Value: v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "entry_point", Value: v.EntryPoint, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "intent", Value: v.Intent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "platform", Value: v.Platform, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "screen_name", Value: v.ScreenName, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_campaign", Value: v.UtmCampaign, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_content", Value: v.UtmContent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_medium", Value: v.UtmMedium, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_source", Value: v.UtmSource, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_term", Value: v.UtmTerm, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "version", Value: v.Version, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationClaims) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "build", Value: &v.Build, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "channel", Value: &v.Channel, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_id", Value: &v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "entry_point", Value: &v.EntryPoint, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "intent", Value: &v.Intent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "platform", Value: &v.Platform, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "screen_name", Value: &v.ScreenName, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_campaign", Value: &v.UtmCampaign, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_content", Value: &v.UtmContent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_medium", Value: &v.UtmMedium, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_source", Value: &v.UtmSource, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_term", Value: &v.UtmTerm, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "version", Value: &v.Version, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+// RegistrationContext Optional, untrusted attribution only. Ignore absent, invalid or unsupported
+//
+//	extensions without changing authentication. Never embed in OAuth state.
+//	Bind server-side to authorization or verification txid. IDs alone prove nothing.
+type RegistrationContext struct {
+	AttemptId runtime.Optional[string] `json:"attempt_id"`
+	// Claims v1 allowlist only. No credentials, raw URLs, free text, device or user identity.
+	//  Preserve opaque ID case. Intent describes an action, never inferred motivation.
+	Claims runtime.Optional[*RegistrationClaims] `json:"claims"`
+	// Consent granted, denied, unknown. Verify before collecting.
+	Consent runtime.Optional[string] `json:"consent"`
+	// ContextRef Single-use opaque handle bound to initiator and session, <=10 min and transaction TTL.
+	ContextRef runtime.Optional[string] `json:"context_ref"`
+	JourneyId  runtime.Optional[string] `json:"journey_id"`
+	// SchemaVersion v1
+	SchemaVersion runtime.Optional[int64] `json:"schema_version"`
+}
+
+func (v RegistrationContext) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "attempt_id", Value: v.AttemptId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "claims", Value: v.Claims, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "consent", Value: v.Consent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "context_ref", Value: v.ContextRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "journey_id", Value: v.JourneyId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "schema_version", Value: v.SchemaVersion, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationContext) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "attempt_id", Value: &v.AttemptId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "claims", Value: &v.Claims, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "consent", Value: &v.Consent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "context_ref", Value: &v.ContextRef, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "journey_id", Value: &v.JourneyId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "schema_version", Value: &v.SchemaVersion, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RegistrationEvent struct {
+	// Context Optional, untrusted attribution only. Ignore absent, invalid or unsupported
+	//  extensions without changing authentication. Never embed in OAuth state.
+	//  Bind server-side to authorization or verification txid. IDs alone prove nothing.
+	Context runtime.Optional[*RegistrationContext] `json:"context"`
+	// ErrorCode v1 code only, never exception text
+	ErrorCode runtime.Optional[string] `json:"error_code"`
+	Event     runtime.Optional[string] `json:"event"`
+	// EventId Retry with same ID. Deduplicate by writer + event_id.
+	EventId runtime.Optional[string] `json:"event_id"`
+	// OccurredAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	OccurredAt runtime.Optional[Timestamp] `json:"occurred_at"`
+	// Result success, failed, cancelled, pending, unknown
+	Result runtime.Optional[string] `json:"result"`
+	// TraceId Diagnostic only. Never merge journeys by trace.
+	TraceId runtime.Optional[string] `json:"trace_id"`
+}
+
+func (v RegistrationEvent) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "context", Value: v.Context, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "error_code", Value: v.ErrorCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event", Value: v.Event, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event_id", Value: v.EventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "occurred_at", Value: v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "result", Value: v.Result, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "trace_id", Value: v.TraceId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationEvent) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "context", Value: &v.Context, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "error_code", Value: &v.ErrorCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event", Value: &v.Event, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event_id", Value: &v.EventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "occurred_at", Value: &v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "result", Value: &v.Result, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "trace_id", Value: &v.TraceId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RegistrationEvidence string
+
+const (
+	RegistrationEvidenceREGISTRATIONEVIDENCEUNSPECIFIED RegistrationEvidence = "REGISTRATION_EVIDENCE_UNSPECIFIED"
+	RegistrationEvidenceREGISTRATIONEVIDENCESERVER      RegistrationEvidence = "REGISTRATION_EVIDENCE_SERVER"
+	RegistrationEvidenceREGISTRATIONEVIDENCEOAUTH       RegistrationEvidence = "REGISTRATION_EVIDENCE_OAUTH"
+	RegistrationEvidenceREGISTRATIONEVIDENCEDECLARED    RegistrationEvidence = "REGISTRATION_EVIDENCE_DECLARED"
+	RegistrationEvidenceREGISTRATIONEVIDENCEREFERER     RegistrationEvidence = "REGISTRATION_EVIDENCE_REFERER"
+	RegistrationEvidenceREGISTRATIONEVIDENCEINFERRED    RegistrationEvidence = "REGISTRATION_EVIDENCE_INFERRED"
+)
+
+func (v *RegistrationEvidence) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"REGISTRATION_EVIDENCE_UNSPECIFIED", "REGISTRATION_EVIDENCE_SERVER", "REGISTRATION_EVIDENCE_OAUTH", "REGISTRATION_EVIDENCE_DECLARED", "REGISTRATION_EVIDENCE_REFERER", "REGISTRATION_EVIDENCE_INFERRED"}}); err != nil {
+		return err
+	}
+	*v = RegistrationEvidence(value)
+	return nil
+}
+func (v RegistrationEvidence) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalEnum(string(v), []string{"REGISTRATION_EVIDENCE_UNSPECIFIED", "REGISTRATION_EVIDENCE_SERVER", "REGISTRATION_EVIDENCE_OAUTH", "REGISTRATION_EVIDENCE_DECLARED", "REGISTRATION_EVIDENCE_REFERER", "REGISTRATION_EVIDENCE_INFERRED"})
+}
+
+// RegistrationFilter AND before pagination. UTC [start,end). Default dimensions use conversion.
+//
+//	An unset app_id matches all, explicitly empty matches the unknown bucket.
+type RegistrationFilter struct {
+	AppId               runtime.Optional[string] `json:"app_id"`
+	AssistedAppId       runtime.Optional[string] `json:"assisted_app_id"`
+	AuthorizationResult runtime.Optional[string] `json:"authorization_result"`
+	CallbackResult      runtime.Optional[string] `json:"callback_result"`
+	Channel             runtime.Optional[string] `json:"channel"`
+	ClientId            runtime.Optional[string] `json:"client_id"`
+	// End A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	End              runtime.Optional[Timestamp] `json:"end"`
+	EntryPoint       runtime.Optional[string]    `json:"entry_point"`
+	ExternalSourceId runtime.Optional[string]    `json:"external_source_id"`
+	FirstTouchAppId  runtime.Optional[string]    `json:"first_touch_app_id"`
+	Intent           runtime.Optional[string]    `json:"intent"`
+	Platform         runtime.Optional[string]    `json:"platform"`
+	// Start A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	Start         runtime.Optional[Timestamp] `json:"start"`
+	UnknownReason runtime.Optional[string]    `json:"unknown_reason"`
+	UtmCampaign   runtime.Optional[string]    `json:"utm_campaign"`
+	UtmSource     runtime.Optional[string]    `json:"utm_source"`
+	Version       runtime.Optional[string]    `json:"version"`
+}
+
+func (v RegistrationFilter) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "assisted_app_id", Value: v.AssistedAppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authorization_result", Value: v.AuthorizationResult, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "callback_result", Value: v.CallbackResult, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "channel", Value: v.Channel, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_id", Value: v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "end", Value: v.End, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "entry_point", Value: v.EntryPoint, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "external_source_id", Value: v.ExternalSourceId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "first_touch_app_id", Value: v.FirstTouchAppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "intent", Value: v.Intent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "platform", Value: v.Platform, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "start", Value: v.Start, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "unknown_reason", Value: v.UnknownReason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_campaign", Value: v.UtmCampaign, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_source", Value: v.UtmSource, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "version", Value: v.Version, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationFilter) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "assisted_app_id", Value: &v.AssistedAppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authorization_result", Value: &v.AuthorizationResult, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "callback_result", Value: &v.CallbackResult, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "channel", Value: &v.Channel, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_id", Value: &v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "end", Value: &v.End, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "entry_point", Value: &v.EntryPoint, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "external_source_id", Value: &v.ExternalSourceId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "first_touch_app_id", Value: &v.FirstTouchAppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "intent", Value: &v.Intent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "platform", Value: &v.Platform, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "start", Value: &v.Start, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "unknown_reason", Value: &v.UnknownReason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_campaign", Value: &v.UtmCampaign, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "utm_source", Value: &v.UtmSource, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "version", Value: &v.Version, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RegistrationFunnelGroup struct {
+	// AssistedUsers Deduplicate per user/app, exclude conversion app
+	AssistedUsers   runtime.Optional[string]            `json:"assisted_users"`
+	Dimensions      runtime.Optional[map[string]string] `json:"dimensions"`
+	FirstTouchUsers runtime.Optional[string]            `json:"first_touch_users"`
+	// NewUsers Unique by creation day, even without entry_view
+	NewUsers        runtime.Optional[string]                    `json:"new_users"`
+	PaidUsers7d     runtime.Optional[string]                    `json:"paid_users_7d"`
+	ReturningLogins runtime.Optional[string]                    `json:"returning_logins"`
+	Steps           runtime.Optional[[]*RegistrationFunnelStep] `json:"steps"`
+	UnknownReasons  runtime.Optional[map[string]string]         `json:"unknown_reasons"`
+	UnknownUsers    runtime.Optional[string]                    `json:"unknown_users"`
+}
+
+func (v RegistrationFunnelGroup) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "assisted_users", Value: v.AssistedUsers, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "dimensions", Value: v.Dimensions, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "first_touch_users", Value: v.FirstTouchUsers, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "new_users", Value: v.NewUsers, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "paid_users_7d", Value: v.PaidUsers7d, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "returning_logins", Value: v.ReturningLogins, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "steps", Value: v.Steps, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "unknown_reasons", Value: v.UnknownReasons, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "unknown_users", Value: v.UnknownUsers, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationFunnelGroup) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "assisted_users", Value: &v.AssistedUsers, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "dimensions", Value: &v.Dimensions, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "first_touch_users", Value: &v.FirstTouchUsers, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "new_users", Value: &v.NewUsers, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "paid_users_7d", Value: &v.PaidUsers7d, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "returning_logins", Value: &v.ReturningLogins, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "steps", Value: &v.Steps, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "unknown_reasons", Value: &v.UnknownReasons, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "unknown_users", Value: &v.UnknownUsers, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RegistrationFunnelGroupDimensionsEntry struct {
+	Key   runtime.Optional[string] `json:"key"`
+	Value runtime.Optional[string] `json:"value"`
+}
+
+func (v RegistrationFunnelGroupDimensionsEntry) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "key", Value: v.Key, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: v.Value, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationFunnelGroupDimensionsEntry) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "key", Value: &v.Key, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: &v.Value, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RegistrationFunnelGroupUnknownReasonsEntry struct {
+	Key   runtime.Optional[string] `json:"key"`
+	Value runtime.Optional[string] `json:"value"`
+}
+
+func (v RegistrationFunnelGroupUnknownReasonsEntry) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "key", Value: v.Key, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: v.Value, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationFunnelGroupUnknownReasonsEntry) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "key", Value: &v.Key, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: &v.Value, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RegistrationFunnelStep struct {
+	Cancelled runtime.Optional[string] `json:"cancelled"`
+	// ConversionRate Absent for zero denominator
+	ConversionRate runtime.Optional[float64] `json:"conversion_rate"`
+	// Dropped Closed windows only. Exclude returning logins.
+	Dropped runtime.Optional[string] `json:"dropped"`
+	Event   runtime.Optional[string] `json:"event"`
+	Failed  runtime.Optional[string] `json:"failed"`
+	// Journeys Unique, in order within 24h of first entry_view
+	Journeys runtime.Optional[string] `json:"journeys"`
+}
+
+func (v RegistrationFunnelStep) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "cancelled", Value: v.Cancelled, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "conversion_rate", Value: v.ConversionRate, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "dropped", Value: v.Dropped, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event", Value: v.Event, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "failed", Value: v.Failed, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "journeys", Value: v.Journeys, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationFunnelStep) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "cancelled", Value: &v.Cancelled, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "conversion_rate", Value: &v.ConversionRate, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "dropped", Value: &v.Dropped, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event", Value: &v.Event, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "failed", Value: &v.Failed, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "journeys", Value: &v.Journeys, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RegistrationRevision struct {
+	ActorId          runtime.Optional[string]   `json:"actor_id"`
+	EvidenceEventIds runtime.Optional[[]string] `json:"evidence_event_ids"`
+	ReasonCode       runtime.Optional[string]   `json:"reason_code"`
+	// RecordedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	RecordedAt runtime.Optional[Timestamp] `json:"recorded_at"`
+	// Snapshot One original per created user. Logins never replace it.
+	Snapshot runtime.Optional[*RegistrationSnapshot] `json:"snapshot"`
+}
+
+func (v RegistrationRevision) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "actor_id", Value: v.ActorId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "evidence_event_ids", Value: v.EvidenceEventIds, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason_code", Value: v.ReasonCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "recorded_at", Value: v.RecordedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "snapshot", Value: v.Snapshot, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationRevision) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "actor_id", Value: &v.ActorId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "evidence_event_ids", Value: &v.EvidenceEventIds, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason_code", Value: &v.ReasonCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "recorded_at", Value: &v.RecordedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "snapshot", Value: &v.Snapshot, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+// RegistrationSnapshot One original per created user. Logins never replace it.
+type RegistrationSnapshot struct {
+	Acquisition runtime.Optional[*RegistrationAcquisition] `json:"acquisition"`
+	Candidates  runtime.Optional[[]*RegistrationTouch]     `json:"candidates"`
+	Consent     runtime.Optional[string]                   `json:"consent"`
+	Conversion  runtime.Optional[*RegistrationTouch]       `json:"conversion"`
+	FirstTouch  runtime.Optional[*RegistrationTouch]       `json:"first_touch"`
+	JourneyId   runtime.Optional[string]                   `json:"journey_id"`
+	// RegisteredAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	RegisteredAt        runtime.Optional[Timestamp] `json:"registered_at"`
+	RegistrationEventId runtime.Optional[string]    `json:"registration_event_id"`
+	Revision            runtime.Optional[string]    `json:"revision"`
+	SchemaVersion       runtime.Optional[int64]     `json:"schema_version"`
+	UnknownReason       runtime.Optional[string]    `json:"unknown_reason"`
+	UserId              runtime.Optional[string]    `json:"user_id"`
+}
+
+func (v RegistrationSnapshot) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "acquisition", Value: v.Acquisition, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "candidates", Value: v.Candidates, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "consent", Value: v.Consent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "conversion", Value: v.Conversion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "first_touch", Value: v.FirstTouch, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "journey_id", Value: v.JourneyId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registered_at", Value: v.RegisteredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_event_id", Value: v.RegistrationEventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revision", Value: v.Revision, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "schema_version", Value: v.SchemaVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "unknown_reason", Value: v.UnknownReason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationSnapshot) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "acquisition", Value: &v.Acquisition, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "candidates", Value: &v.Candidates, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "consent", Value: &v.Consent, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "conversion", Value: &v.Conversion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "first_touch", Value: &v.FirstTouch, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "journey_id", Value: &v.JourneyId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registered_at", Value: &v.RegisteredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_event_id", Value: &v.RegistrationEventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revision", Value: &v.Revision, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "schema_version", Value: &v.SchemaVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "unknown_reason", Value: &v.UnknownReason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RegistrationTouch struct {
+	// Claims v1 allowlist only. No credentials, raw URLs, free text, device or user identity.
+	//  Preserve opaque ID case. Intent describes an action, never inferred motivation.
+	Claims  runtime.Optional[*RegistrationClaims] `json:"claims"`
+	EventId runtime.Optional[string]              `json:"event_id"`
+	// Evidence v1 field names. Missing or equal-priority conflicts mean unknown.
+	Evidence runtime.Optional[map[string]RegistrationEvidence] `json:"evidence"`
+	// OccurredAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	OccurredAt runtime.Optional[Timestamp] `json:"occurred_at"`
+	// SourceApp Executing service: account, graph or unknown
+	SourceApp runtime.Optional[string] `json:"source_app"`
+	// Verified Only server facts or validated OAuth mappings establish a conversion.
+	//  Empty IDs mean unknown. Never promote claims or infer identity from IP/UA.
+	Verified runtime.Optional[*VerifiedRegistrationSource] `json:"verified"`
+}
+
+func (v RegistrationTouch) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "claims", Value: v.Claims, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event_id", Value: v.EventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "evidence", Value: v.Evidence, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "occurred_at", Value: v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_app", Value: v.SourceApp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "verified", Value: v.Verified, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RegistrationTouch) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "claims", Value: &v.Claims, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "event_id", Value: &v.EventId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "evidence", Value: &v.Evidence, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "occurred_at", Value: &v.OccurredAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source_app", Value: &v.SourceApp, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "verified", Value: &v.Verified, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RegistrationTouchEvidenceEntry struct {
+	Key   runtime.Optional[string]               `json:"key"`
+	Value runtime.Optional[RegistrationEvidence] `json:"value"`
+}
+
+func (v RegistrationTouchEvidenceEntry) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "key", Value: v.Key, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: v.Value, Required: false, Nullable: false, Enum: []string{"REGISTRATION_EVIDENCE_UNSPECIFIED", "REGISTRATION_EVIDENCE_SERVER", "REGISTRATION_EVIDENCE_OAUTH", "REGISTRATION_EVIDENCE_DECLARED", "REGISTRATION_EVIDENCE_REFERER", "REGISTRATION_EVIDENCE_INFERRED"}},
+	)
+}
+func (v *RegistrationTouchEvidenceEntry) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "key", Value: &v.Key, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "value", Value: &v.Value, Required: false, Nullable: false, Enum: []string{"REGISTRATION_EVIDENCE_UNSPECIFIED", "REGISTRATION_EVIDENCE_SERVER", "REGISTRATION_EVIDENCE_OAUTH", "REGISTRATION_EVIDENCE_DECLARED", "REGISTRATION_EVIDENCE_REFERER", "REGISTRATION_EVIDENCE_INFERRED"}},
+	)
+}
+
 type RemoveMemberRequest struct {
 	OrgId  runtime.Optional[string] `json:"org_id"`
 	UserId runtime.Optional[string] `json:"user_id"`
@@ -11910,6 +19157,52 @@ func (v *RemoveMemberRequest) UnmarshalJSON(data []byte) error {
 }
 
 type RemoveMemberResponse = any
+type RemoveSmithyMemberRequest struct {
+	ClientRequestId runtime.Optional[string] `json:"client_request_id"`
+	// ExpectedVersion Required together for versioned user-detail writes.
+	ExpectedVersion runtime.Optional[string] `json:"expected_version"`
+	Reason          runtime.Optional[string] `json:"reason"`
+	UserId          runtime.Optional[string] `json:"user_id"`
+}
+
+func (v RemoveSmithyMemberRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "client_request_id", Value: v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_version", Value: v.ExpectedVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RemoveSmithyMemberRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "client_request_id", Value: &v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_version", Value: &v.ExpectedVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: &v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RemoveSmithyMemberResponse struct {
+	MemberVersion runtime.Optional[string] `json:"member_version"`
+}
+
+func (v RemoveSmithyMemberResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "member_version", Value: v.MemberVersion, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *RemoveSmithyMemberResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "member_version", Value: &v.MemberVersion, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type RemoveSuperAdminRequest struct {
+	UserId runtime.Optional[string] `json:"user_id"`
+}
+
+func (v RemoveSuperAdminRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *RemoveSuperAdminRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type RemoveSuperAdminResponse = any
 type RenamePageRequest struct {
 	// ExpectedTitleRevision Required. Title revision from GetGenerationProgress; rejects stale edits.
 	ExpectedTitleRevision string `json:"expected_title_revision"`
@@ -11946,6 +19239,83 @@ func (v RenamePageResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *RenamePageResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "page", Value: &v.Page, Required: true, Nullable: false, Enum: []string{}})
+}
+
+type ReportDeviceProfileRequest struct {
+	AppId runtime.Optional[string] `json:"app_id"`
+	// Attributes Display only. Apply TokenRequest validation, never collect private names,
+	//  hardware identifiers or fingerprints. Trusted platform wins over a conflicting
+	//  os_name, discarding the reported model, type and OS version together.
+	Attributes runtime.Optional[*DeviceAttributes] `json:"attributes"`
+	DeviceId   runtime.Optional[string]            `json:"device_id"`
+	// ObservedAt Required server UTC observation time. Atomically ignore older/equal reports.
+	//  Persist changes immediately, unchanged activity at most once per 15 minutes.
+	ObservedAt runtime.Optional[Timestamp] `json:"observed_at"`
+	// Source HTTP or NOVA_HANDSHAKE only. OAuth is IAM-local.
+	Source runtime.Optional[DeviceObservationSource] `json:"source"`
+	// UpdateMask Relative to attributes. Only explicitly listed scalar paths may change.
+	//  Reject unknown paths and wildcards. Missing/empty mask means activity only.
+	//  Absent, empty or invalid values never clear previously recorded fields.
+	UpdateMask runtime.Optional[FieldMask] `json:"update_mask"`
+	// UserId From verified introspection only. Do not accept an unbound client claim.
+	UserId runtime.Optional[string] `json:"user_id"`
+}
+
+func (v ReportDeviceProfileRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "attributes", Value: v.Attributes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_id", Value: v.DeviceId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "observed_at", Value: v.ObservedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source", Value: v.Source, Required: false, Nullable: false, Enum: []string{"DEVICE_OBSERVATION_SOURCE_UNSPECIFIED", "DEVICE_OBSERVATION_SOURCE_AUTHORIZATION_CODE", "DEVICE_OBSERVATION_SOURCE_REFRESH", "DEVICE_OBSERVATION_SOURCE_HTTP", "DEVICE_OBSERVATION_SOURCE_NOVA_HANDSHAKE"}},
+		runtime.Field{Name: "update_mask", Value: v.UpdateMask, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ReportDeviceProfileRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "attributes", Value: &v.Attributes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_id", Value: &v.DeviceId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "observed_at", Value: &v.ObservedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source", Value: &v.Source, Required: false, Nullable: false, Enum: []string{"DEVICE_OBSERVATION_SOURCE_UNSPECIFIED", "DEVICE_OBSERVATION_SOURCE_AUTHORIZATION_CODE", "DEVICE_OBSERVATION_SOURCE_REFRESH", "DEVICE_OBSERVATION_SOURCE_HTTP", "DEVICE_OBSERVATION_SOURCE_NOVA_HANDSHAKE"}},
+		runtime.Field{Name: "update_mask", Value: &v.UpdateMask, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ReportDeviceProfileResponse struct {
+	// Applied False on stale, duplicate or throttled observations.
+	Applied runtime.Optional[bool] `json:"applied"`
+}
+
+func (v ReportDeviceProfileResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "applied", Value: v.Applied, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *ReportDeviceProfileResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "applied", Value: &v.Applied, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type ReportRegistrationEventsRequest struct {
+	// Events <=20 entries, <=4096 bytes each
+	Events runtime.Optional[[]*RegistrationEvent] `json:"events"`
+}
+
+func (v ReportRegistrationEventsRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "events", Value: v.Events, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *ReportRegistrationEventsRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "events", Value: &v.Events, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type ReportRegistrationEventsResponse struct {
+	// ErrorCodes Input order. Empty code for accepted events and idempotent retries.
+	ErrorCodes runtime.Optional[[]string] `json:"error_codes"`
+}
+
+func (v ReportRegistrationEventsResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "error_codes", Value: v.ErrorCodes, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *ReportRegistrationEventsResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "error_codes", Value: &v.ErrorCodes, Required: false, Nullable: false, Enum: []string{}})
 }
 
 type RequestPasswordResetRequest struct {
@@ -12107,6 +19477,46 @@ func (v *RetryJobResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "job", Value: &v.Job, Required: true, Nullable: false, Enum: []string{}})
 }
 
+type RetryPageClassificationRequest struct {
+	// ExpectedAssessmentId Required. Assessment identity previously observed on the page. A mismatch
+	//  against the current effective evaluation is rejected with
+	//  PINPAGE_CLASSIFICATION_ASSESSMENT_STALE and the client must re-query the
+	//  page instead of retrying blindly.
+	ExpectedAssessmentId string `json:"expected_assessment_id"`
+	// PageId Required. Owned page whose current classification evaluation failed.
+	PageId string `json:"page_id"`
+	// UserId Required. Owner path; accepts me or the authenticated user's identifier.
+	UserId string `json:"user_id"`
+}
+
+func (v RetryPageClassificationRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "expected_assessment_id", Value: v.ExpectedAssessmentId, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_id", Value: v.PageId, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: true, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RetryPageClassificationRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "expected_assessment_id", Value: &v.ExpectedAssessmentId, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_id", Value: &v.PageId, Required: true, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: true, Nullable: false, Enum: []string{}},
+	)
+}
+
+type RetryPageClassificationResponse struct {
+	// Page Required. Page after the idempotent acceptance; its classification
+	//  projection reports the recovered evaluation (PENDING or RUNNING) or the
+	//  still-failed fact. In-flight duplicate requests return the same accepted
+	//  evaluation and never create a second one.
+	Page *Page `json:"page"`
+}
+
+func (v RetryPageClassificationResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "page", Value: v.Page, Required: true, Nullable: false, Enum: []string{}})
+}
+func (v *RetryPageClassificationResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "page", Value: &v.Page, Required: true, Nullable: false, Enum: []string{}})
+}
+
 type RetryWebhookDeliveryRequest struct {
 	DeliveryId runtime.Optional[string] `json:"delivery_id"`
 }
@@ -12154,9 +19564,42 @@ func (v *RevokeApplicationAccessRequest) UnmarshalJSON(data []byte) error {
 }
 
 type RevokeApplicationAccessResponse = any
+type RevokeDeviceRequest struct {
+	// Target All three fields required. Reauthorize on each call. device_ref is an
+	//  opaque management handle, never a device ID, token or registration proof.
+	Target runtime.Optional[*DeviceProfileTarget] `json:"target"`
+}
+
+func (v RevokeDeviceRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "target", Value: v.Target, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *RevokeDeviceRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "target", Value: &v.Target, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type RevokeDeviceResponse struct {
+	AuditId runtime.Optional[string] `json:"audit_id"`
+	// RevokedAt Original commit time on repeat success.
+	RevokedAt runtime.Optional[Timestamp] `json:"revoked_at"`
+}
+
+func (v RevokeDeviceResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "audit_id", Value: v.AuditId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revoked_at", Value: v.RevokedAt, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *RevokeDeviceResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "audit_id", Value: &v.AuditId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "revoked_at", Value: &v.RevokedAt, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
 type RevokeTokenRequest struct {
 	ClientId     runtime.Optional[string] `json:"client_id"`
 	ClientSecret runtime.Optional[string] `json:"client_secret"`
+	// ExpectedAppSession Match the authenticated client's token and revoke only that grant family,
+	//  including rotated descendants and targets. Omit for legacy token revocation.
+	ExpectedAppSession runtime.Optional[*AppSessionBinding] `json:"expected_app_session"`
 	// Token The token to revoke (access or refresh)
 	Token runtime.Optional[string] `json:"token"`
 	// TokenTypeHint "access_token" or "refresh_token"
@@ -12166,6 +19609,7 @@ type RevokeTokenRequest struct {
 func (v RevokeTokenRequest) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "client_id", Value: v.ClientId, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "client_secret", Value: v.ClientSecret, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_app_session", Value: v.ExpectedAppSession, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "token", Value: v.Token, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "token_type_hint", Value: v.TokenTypeHint, Required: false, Nullable: false, Enum: []string{}},
 	)
@@ -12173,6 +19617,7 @@ func (v RevokeTokenRequest) MarshalJSON() ([]byte, error) {
 func (v *RevokeTokenRequest) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "client_id", Value: &v.ClientId, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "client_secret", Value: &v.ClientSecret, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_app_session", Value: &v.ExpectedAppSession, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "token", Value: &v.Token, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "token_type_hint", Value: &v.TokenTypeHint, Required: false, Nullable: false, Enum: []string{}},
 	)
@@ -12300,8 +19745,8 @@ type RotateOAuthClientSecretResponse struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -12432,8 +19877,8 @@ type Scope struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -12531,8 +19976,8 @@ type Scope struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -12600,31 +20045,39 @@ func (v *ScopeDetail) UnmarshalJSON(data []byte) error {
 // SearchUsersByPhoneRequest Bounded, masked INTERNAL account search. Digits match anywhere in phone.
 type SearchUsersByPhoneRequest struct {
 	// PageSize 1-10, defaults to 10.
-	PageSize runtime.Optional[int64] `json:"page_size"`
+	PageSize  runtime.Optional[int64]  `json:"page_size"`
+	PageToken runtime.Optional[string] `json:"page_token"`
 	// PhoneQuery 3-15 digits after removing formatting separators; no wildcard syntax.
 	PhoneQuery runtime.Optional[string] `json:"phone_query"`
 }
 
 func (v SearchUsersByPhoneRequest) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "page_size", Value: v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: v.PageToken, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone_query", Value: v.PhoneQuery, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *SearchUsersByPhoneRequest) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "page_size", Value: &v.PageSize, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "page_token", Value: &v.PageToken, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone_query", Value: &v.PhoneQuery, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 
 type SearchUsersByPhoneResponse struct {
-	Users runtime.Optional[[]*LookupUserResponse] `json:"users"`
+	NextPageToken runtime.Optional[string]                `json:"next_page_token"`
+	Users         runtime.Optional[[]*LookupUserResponse] `json:"users"`
 }
 
 func (v SearchUsersByPhoneResponse) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalModel(runtime.Field{Name: "users", Value: v.Users, Required: false, Nullable: false, Enum: []string{}})
+	return runtime.MarshalModel(runtime.Field{Name: "next_page_token", Value: v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "users", Value: v.Users, Required: false, Nullable: false, Enum: []string{}},
+	)
 }
 func (v *SearchUsersByPhoneResponse) UnmarshalJSON(data []byte) error {
-	return runtime.UnmarshalModel(data, runtime.Field{Name: "users", Value: &v.Users, Required: false, Nullable: false, Enum: []string{}})
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "next_page_token", Value: &v.NextPageToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "users", Value: &v.Users, Required: false, Nullable: false, Enum: []string{}},
+	)
 }
 
 type SendVerificationCodeRequest struct {
@@ -12632,6 +20085,10 @@ type SendVerificationCodeRequest struct {
 	CodeChallenge runtime.Optional[string] `json:"code_challenge"`
 	// Purpose VerificationPurpose indicates why the code is being sent.
 	Purpose runtime.Optional[VerificationPurpose] `json:"purpose"`
+	// RegistrationContext Optional, untrusted attribution only. Ignore absent, invalid or unsupported
+	//  extensions without changing authentication. Never embed in OAuth state.
+	//  Bind server-side to authorization or verification txid. IDs alone prove nothing.
+	RegistrationContext runtime.Optional[*RegistrationContext] `json:"registration_context"`
 	// Target email address or phone number
 	Target runtime.Optional[string] `json:"target"`
 	// Type VerificationType indicates the channel for verification code delivery.
@@ -12640,14 +20097,16 @@ type SendVerificationCodeRequest struct {
 
 func (v SendVerificationCodeRequest) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "code_challenge", Value: v.CodeChallenge, Required: false, Nullable: false, Enum: []string{}},
-		runtime.Field{Name: "purpose", Value: v.Purpose, Required: false, Nullable: false, Enum: []string{"VERIFICATION_PURPOSE_UNSPECIFIED", "VERIFICATION_PURPOSE_REGISTER", "VERIFICATION_PURPOSE_LOGIN", "VERIFICATION_PURPOSE_RESET_PASSWORD", "VERIFICATION_PURPOSE_VERIFY_EMAIL", "VERIFICATION_PURPOSE_VERIFY_PHONE"}},
+		runtime.Field{Name: "purpose", Value: v.Purpose, Required: false, Nullable: false, Enum: []string{"VERIFICATION_PURPOSE_UNSPECIFIED", "VERIFICATION_PURPOSE_REGISTER", "VERIFICATION_PURPOSE_LOGIN", "VERIFICATION_PURPOSE_RESET_PASSWORD", "VERIFICATION_PURPOSE_VERIFY_EMAIL", "VERIFICATION_PURPOSE_VERIFY_PHONE", "VERIFICATION_PURPOSE_GRAPH_LOGIN_OR_REGISTER", "VERIFICATION_PURPOSE_GRAPH_SET_PASSWORD", "VERIFICATION_PURPOSE_GRAPH_RESTORE_ACCOUNT"}},
+		runtime.Field{Name: "registration_context", Value: v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "target", Value: v.Target, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "type", Value: v.Type, Required: false, Nullable: false, Enum: []string{"VERIFICATION_TYPE_UNSPECIFIED", "VERIFICATION_TYPE_EMAIL", "VERIFICATION_TYPE_PHONE"}},
 	)
 }
 func (v *SendVerificationCodeRequest) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "code_challenge", Value: &v.CodeChallenge, Required: false, Nullable: false, Enum: []string{}},
-		runtime.Field{Name: "purpose", Value: &v.Purpose, Required: false, Nullable: false, Enum: []string{"VERIFICATION_PURPOSE_UNSPECIFIED", "VERIFICATION_PURPOSE_REGISTER", "VERIFICATION_PURPOSE_LOGIN", "VERIFICATION_PURPOSE_RESET_PASSWORD", "VERIFICATION_PURPOSE_VERIFY_EMAIL", "VERIFICATION_PURPOSE_VERIFY_PHONE"}},
+		runtime.Field{Name: "purpose", Value: &v.Purpose, Required: false, Nullable: false, Enum: []string{"VERIFICATION_PURPOSE_UNSPECIFIED", "VERIFICATION_PURPOSE_REGISTER", "VERIFICATION_PURPOSE_LOGIN", "VERIFICATION_PURPOSE_RESET_PASSWORD", "VERIFICATION_PURPOSE_VERIFY_EMAIL", "VERIFICATION_PURPOSE_VERIFY_PHONE", "VERIFICATION_PURPOSE_GRAPH_LOGIN_OR_REGISTER", "VERIFICATION_PURPOSE_GRAPH_SET_PASSWORD", "VERIFICATION_PURPOSE_GRAPH_RESTORE_ACCOUNT"}},
+		runtime.Field{Name: "registration_context", Value: &v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "target", Value: &v.Target, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "type", Value: &v.Type, Required: false, Nullable: false, Enum: []string{"VERIFICATION_TYPE_UNSPECIFIED", "VERIFICATION_TYPE_EMAIL", "VERIFICATION_TYPE_PHONE"}},
 	)
@@ -12726,8 +20185,8 @@ type SendVerificationCodeResponse struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -12834,8 +20293,8 @@ type SessionInfo struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -12926,8 +20385,8 @@ type SessionInfo struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -13017,8 +20476,8 @@ type SessionInfo struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -13037,6 +20496,8 @@ type SessionInfo struct {
 	LoginTime runtime.Optional[Timestamp] `json:"login_time"`
 	Port      runtime.Optional[int64]     `json:"port"`
 	SessionId runtime.Optional[string]    `json:"session_id"`
+	// SessionVersion Opaque IAM generation. Empty (legacy) cannot prove a current binding.
+	SessionVersion runtime.Optional[string] `json:"session_version"`
 }
 
 func (v SessionInfo) MarshalJSON() ([]byte, error) {
@@ -13049,6 +20510,7 @@ func (v SessionInfo) MarshalJSON() ([]byte, error) {
 		runtime.Field{Name: "login_time", Value: v.LoginTime, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "port", Value: v.Port, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "session_id", Value: v.SessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_version", Value: v.SessionVersion, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *SessionInfo) UnmarshalJSON(data []byte) error {
@@ -13061,7 +20523,55 @@ func (v *SessionInfo) UnmarshalJSON(data []byte) error {
 		runtime.Field{Name: "login_time", Value: &v.LoginTime, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "port", Value: &v.Port, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "session_id", Value: &v.SessionId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "session_version", Value: &v.SessionVersion, Required: false, Nullable: false, Enum: []string{}},
 	)
+}
+
+type SetDeviceDisplayNameRequest struct {
+	// DisplayName Required presence. Empty clears, else 1..64 Unicode characters without controls.
+	DisplayName runtime.Optional[string] `json:"display_name"`
+	// Target All three fields required. Reauthorize on each call. device_ref is an
+	//  opaque management handle, never a device ID, token or registration proof.
+	Target runtime.Optional[*DeviceProfileTarget] `json:"target"`
+}
+
+func (v SetDeviceDisplayNameRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "display_name", Value: v.DisplayName, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "target", Value: v.Target, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *SetDeviceDisplayNameRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "display_name", Value: &v.DisplayName, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "target", Value: &v.Target, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type SetDeviceDisplayNameResponse = any
+type SetMemberRolesRequest struct {
+	RoleIds runtime.Optional[[]string] `json:"role_ids"`
+	UserId  runtime.Optional[string]   `json:"user_id"`
+}
+
+func (v SetMemberRolesRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "role_ids", Value: v.RoleIds, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *SetMemberRolesRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "role_ids", Value: &v.RoleIds, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type SetMemberRolesResponse struct {
+	Member runtime.Optional[*SmithyMember] `json:"member"`
+}
+
+func (v SetMemberRolesResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "member", Value: v.Member, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *SetMemberRolesResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "member", Value: &v.Member, Required: false, Nullable: false, Enum: []string{}})
 }
 
 type SetPasswordRequest struct {
@@ -13207,9 +20717,406 @@ func (v *SignedUploadPartRequiredHeadersEntry) UnmarshalJSON(data []byte) error 
 	)
 }
 
+// SmithyAssignment A user can have multiple ordinary assignments and both administrator sources.
+//
+//	Source is display metadata, never a substitute for an operation check.
+type SmithyAssignment struct {
+	// GrantedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	GrantedAt runtime.Optional[Timestamp]         `json:"granted_at"`
+	GrantedBy runtime.Optional[string]            `json:"granted_by"`
+	Locked    runtime.Optional[bool]              `json:"locked"`
+	RoleId    runtime.Optional[string]            `json:"role_id"`
+	RoleName  runtime.Optional[string]            `json:"role_name"`
+	Source    runtime.Optional[SmithyGrantSource] `json:"source"`
+}
+
+func (v SmithyAssignment) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "granted_at", Value: v.GrantedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "granted_by", Value: v.GrantedBy, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "locked", Value: v.Locked, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_id", Value: v.RoleId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_name", Value: v.RoleName, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source", Value: v.Source, Required: false, Nullable: false, Enum: []string{"SMITHY_GRANT_SOURCE_UNSPECIFIED", "SMITHY_GRANT_SOURCE_ROLE", "SMITHY_GRANT_SOURCE_ENV", "SMITHY_GRANT_SOURCE_ONLINE"}},
+	)
+}
+func (v *SmithyAssignment) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "granted_at", Value: &v.GrantedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "granted_by", Value: &v.GrantedBy, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "locked", Value: &v.Locked, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_id", Value: &v.RoleId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_name", Value: &v.RoleName, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "source", Value: &v.Source, Required: false, Nullable: false, Enum: []string{"SMITHY_GRANT_SOURCE_UNSPECIFIED", "SMITHY_GRANT_SOURCE_ROLE", "SMITHY_GRANT_SOURCE_ENV", "SMITHY_GRANT_SOURCE_ONLINE"}},
+	)
+}
+
+type SmithyGrant struct {
+	PermissionCode runtime.Optional[string]              `json:"permission_code"`
+	Sources        runtime.Optional[[]*SmithyAssignment] `json:"sources"`
+}
+
+func (v SmithyGrant) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "permission_code", Value: v.PermissionCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "sources", Value: v.Sources, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *SmithyGrant) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "permission_code", Value: &v.PermissionCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "sources", Value: &v.Sources, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type SmithyGrantSource string
+
+const (
+	SmithyGrantSourceSMITHYGRANTSOURCEUNSPECIFIED SmithyGrantSource = "SMITHY_GRANT_SOURCE_UNSPECIFIED"
+	SmithyGrantSourceSMITHYGRANTSOURCEROLE        SmithyGrantSource = "SMITHY_GRANT_SOURCE_ROLE"
+	SmithyGrantSourceSMITHYGRANTSOURCEENV         SmithyGrantSource = "SMITHY_GRANT_SOURCE_ENV"
+	SmithyGrantSourceSMITHYGRANTSOURCEONLINE      SmithyGrantSource = "SMITHY_GRANT_SOURCE_ONLINE"
+)
+
+func (v *SmithyGrantSource) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"SMITHY_GRANT_SOURCE_UNSPECIFIED", "SMITHY_GRANT_SOURCE_ROLE", "SMITHY_GRANT_SOURCE_ENV", "SMITHY_GRANT_SOURCE_ONLINE"}}); err != nil {
+		return err
+	}
+	*v = SmithyGrantSource(value)
+	return nil
+}
+func (v SmithyGrantSource) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalEnum(string(v), []string{"SMITHY_GRANT_SOURCE_UNSPECIFIED", "SMITHY_GRANT_SOURCE_ROLE", "SMITHY_GRANT_SOURCE_ENV", "SMITHY_GRANT_SOURCE_ONLINE"})
+}
+
+type SmithyMember struct {
+	Assignments runtime.Optional[[]*SmithyAssignment] `json:"assignments"`
+	Email       runtime.Optional[string]              `json:"email"`
+	Name        runtime.Optional[string]              `json:"name"`
+	UserId      runtime.Optional[string]              `json:"user_id"`
+}
+
+func (v SmithyMember) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "assignments", Value: v.Assignments, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "email", Value: v.Email, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "name", Value: v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *SmithyMember) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "assignments", Value: &v.Assignments, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "email", Value: &v.Email, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "name", Value: &v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type SmithyPermission struct {
+	Assignable    runtime.Optional[bool]       `json:"assignable"`
+	Code          runtime.Optional[string]     `json:"code"`
+	Description   runtime.Optional[string]     `json:"description"`
+	Module        runtime.Optional[string]     `json:"module"`
+	Name          runtime.Optional[string]     `json:"name"`
+	RequiredCodes runtime.Optional[[]string]   `json:"required_codes"`
+	Risk          runtime.Optional[SmithyRisk] `json:"risk"`
+}
+
+func (v SmithyPermission) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "assignable", Value: v.Assignable, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "description", Value: v.Description, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "module", Value: v.Module, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "name", Value: v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "required_codes", Value: v.RequiredCodes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "risk", Value: v.Risk, Required: false, Nullable: false, Enum: []string{"SMITHY_RISK_UNSPECIFIED", "SMITHY_RISK_NORMAL", "SMITHY_RISK_HIGH"}},
+	)
+}
+func (v *SmithyPermission) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "assignable", Value: &v.Assignable, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "description", Value: &v.Description, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "module", Value: &v.Module, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "name", Value: &v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "required_codes", Value: &v.RequiredCodes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "risk", Value: &v.Risk, Required: false, Nullable: false, Enum: []string{"SMITHY_RISK_UNSPECIFIED", "SMITHY_RISK_NORMAL", "SMITHY_RISK_HIGH"}},
+	)
+}
+
+type SmithyPermissionAudit struct {
+	Action    runtime.Optional[string] `json:"action"`
+	AfterJson runtime.Optional[string] `json:"after_json"`
+	AuditId   runtime.Optional[string] `json:"audit_id"`
+	// BeforeJson Sanitized snapshots, never credentials.
+	BeforeJson runtime.Optional[string] `json:"before_json"`
+	// CreatedAt A Timestamp represents a point in time independent of any time zone or local
+	//  calendar, encoded as a count of seconds and fractions of seconds at
+	//  nanosecond resolution. The count is relative to an epoch at UTC midnight on
+	//  January 1, 1970, in the proleptic Gregorian calendar which extends the
+	//  Gregorian calendar backwards to year one.
+	//
+	//  All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap
+	//  second table is needed for interpretation, using a [24-hour linear
+	//  smear](https://developers.google.com/time/smear).
+	//
+	//  The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+	//  restricting to that range, we ensure that we can convert to and from [RFC
+	//  3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
+	//
+	//  # Examples
+	//
+	//  Example 1: Compute Timestamp from POSIX `time()`.
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(time(NULL));
+	//      timestamp.set_nanos(0);
+	//
+	//  Example 2: Compute Timestamp from POSIX `gettimeofday()`.
+	//
+	//      struct timeval tv;
+	//      gettimeofday(&tv, NULL);
+	//
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds(tv.tv_sec);
+	//      timestamp.set_nanos(tv.tv_usec * 1000);
+	//
+	//  Example 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.
+	//
+	//      FILETIME ft;
+	//      GetSystemTimeAsFileTime(&ft);
+	//      UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+	//
+	//      // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
+	//      // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+	//      Timestamp timestamp;
+	//      timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
+	//      timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
+	//
+	//  Example 4: Compute Timestamp from Java `System.currentTimeMillis()`.
+	//
+	//      long millis = System.currentTimeMillis();
+	//
+	//      Timestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)
+	//          .setNanos((int) ((millis % 1000) * 1000000)).build();
+	//
+	//  Example 5: Compute Timestamp from Java `Instant.now()`.
+	//
+	//      Instant now = Instant.now();
+	//
+	//      Timestamp timestamp =
+	//          Timestamp.newBuilder().setSeconds(now.getEpochSecond())
+	//              .setNanos(now.getNano()).build();
+	//
+	//  Example 6: Compute Timestamp from current time in Python.
+	//
+	//      timestamp = Timestamp()
+	//      timestamp.GetCurrentTime()
+	//
+	//  # JSON Mapping
+	//
+	//  In JSON format, the Timestamp type is encoded as a string in the
+	//  [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the
+	//  format is "{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z"
+	//  where {year} is always expressed using four digits while {month}, {day},
+	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
+	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
+	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
+	//  able to accept both UTC and other timezones (as indicated by an offset).
+	//
+	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
+	//  01:30 UTC on January 15, 2017.
+	//
+	//  In JavaScript, one can convert a Date object to this format using the
+	//  standard
+	//  [toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)
+	//  method. In Python, a standard `datetime.datetime` object can be converted
+	//  to this format using
+	//  [`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with
+	//  the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
+	//  the Joda Time's [`ISODateTimeFormat.dateTime()`](
+	//  http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()
+	//  ) to obtain a formatter capable of generating timestamps in this format.
+	CreatedAt   runtime.Optional[Timestamp] `json:"created_at"`
+	Environment runtime.Optional[string]    `json:"environment"`
+	OperatorId  runtime.Optional[string]    `json:"operator_id"`
+	Outcome     runtime.Optional[string]    `json:"outcome"`
+	TargetId    runtime.Optional[string]    `json:"target_id"`
+	TargetType  runtime.Optional[string]    `json:"target_type"`
+	TraceId     runtime.Optional[string]    `json:"trace_id"`
+}
+
+func (v SmithyPermissionAudit) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "action", Value: v.Action, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "after_json", Value: v.AfterJson, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "audit_id", Value: v.AuditId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "before_json", Value: v.BeforeJson, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "created_at", Value: v.CreatedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "environment", Value: v.Environment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operator_id", Value: v.OperatorId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "outcome", Value: v.Outcome, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_id", Value: v.TargetId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_type", Value: v.TargetType, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "trace_id", Value: v.TraceId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *SmithyPermissionAudit) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "action", Value: &v.Action, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "after_json", Value: &v.AfterJson, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "audit_id", Value: &v.AuditId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "before_json", Value: &v.BeforeJson, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "created_at", Value: &v.CreatedAt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "environment", Value: &v.Environment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "operator_id", Value: &v.OperatorId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "outcome", Value: &v.Outcome, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_id", Value: &v.TargetId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "target_type", Value: &v.TargetType, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "trace_id", Value: &v.TraceId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type SmithyRisk string
+
+const (
+	SmithyRiskSMITHYRISKUNSPECIFIED SmithyRisk = "SMITHY_RISK_UNSPECIFIED"
+	SmithyRiskSMITHYRISKNORMAL      SmithyRisk = "SMITHY_RISK_NORMAL"
+	SmithyRiskSMITHYRISKHIGH        SmithyRisk = "SMITHY_RISK_HIGH"
+)
+
+func (v *SmithyRisk) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"SMITHY_RISK_UNSPECIFIED", "SMITHY_RISK_NORMAL", "SMITHY_RISK_HIGH"}}); err != nil {
+		return err
+	}
+	*v = SmithyRisk(value)
+	return nil
+}
+func (v SmithyRisk) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalEnum(string(v), []string{"SMITHY_RISK_UNSPECIFIED", "SMITHY_RISK_NORMAL", "SMITHY_RISK_HIGH"})
+}
+
+type SmithyRole struct {
+	Code            runtime.Optional[string]   `json:"code"`
+	Description     runtime.Optional[string]   `json:"description"`
+	MemberCount     runtime.Optional[string]   `json:"member_count"`
+	Name            runtime.Optional[string]   `json:"name"`
+	PermissionCodes runtime.Optional[[]string] `json:"permission_codes"`
+	RoleId          runtime.Optional[string]   `json:"role_id"`
+	Selected        runtime.Optional[bool]     `json:"selected"`
+}
+
+func (v SmithyRole) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "description", Value: v.Description, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "member_count", Value: v.MemberCount, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "name", Value: v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "permission_codes", Value: v.PermissionCodes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_id", Value: v.RoleId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "selected", Value: v.Selected, Required: false, Nullable: true, Enum: []string{}},
+	)
+}
+func (v *SmithyRole) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "description", Value: &v.Description, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "member_count", Value: &v.MemberCount, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "name", Value: &v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "permission_codes", Value: &v.PermissionCodes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_id", Value: &v.RoleId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "selected", Value: &v.Selected, Required: false, Nullable: true, Enum: []string{}},
+	)
+}
+
 type SocialLoginRequest struct {
 	// AuthCode Authorization code from the social provider
 	AuthCode runtime.Optional[string] `json:"auth_code"`
+	// AuthenticationEnvironment Transport observations require trusted server provenance. UA and language
+	//  are client claims. Omit unknown values, especially the source port.
+	AuthenticationEnvironment runtime.Optional[*AuthenticationEnvironment] `json:"authentication_environment"`
 	// CodeVerifier PKCE verifier (optional, depends on provider)
 	CodeVerifier runtime.Optional[string] `json:"code_verifier"`
 	// DeviceInfo DeviceInfo describes the client device.
@@ -13218,22 +21125,30 @@ type SocialLoginRequest struct {
 	Provider runtime.Optional[SocialProvider] `json:"provider"`
 	// RedirectUri Must match the redirect_uri used in the initial request
 	RedirectUri runtime.Optional[string] `json:"redirect_uri"`
+	// RegistrationContext Optional, untrusted attribution only. Ignore absent, invalid or unsupported
+	//  extensions without changing authentication. Never embed in OAuth state.
+	//  Bind server-side to authorization or verification txid. IDs alone prove nothing.
+	RegistrationContext runtime.Optional[*RegistrationContext] `json:"registration_context"`
 }
 
 func (v SocialLoginRequest) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "auth_code", Value: v.AuthCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authentication_environment", Value: v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_verifier", Value: v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "device_info", Value: v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "provider", Value: v.Provider, Required: false, Nullable: false, Enum: []string{"SOCIAL_PROVIDER_UNSPECIFIED", "SOCIAL_PROVIDER_GITHUB", "SOCIAL_PROVIDER_GOOGLE", "SOCIAL_PROVIDER_WECHAT", "SOCIAL_PROVIDER_APPLE"}},
 		runtime.Field{Name: "redirect_uri", Value: v.RedirectUri, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *SocialLoginRequest) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "auth_code", Value: &v.AuthCode, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "authentication_environment", Value: &v.AuthenticationEnvironment, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_verifier", Value: &v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "device_info", Value: &v.DeviceInfo, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "provider", Value: &v.Provider, Required: false, Nullable: false, Enum: []string{"SOCIAL_PROVIDER_UNSPECIFIED", "SOCIAL_PROVIDER_GITHUB", "SOCIAL_PROVIDER_GOOGLE", "SOCIAL_PROVIDER_WECHAT", "SOCIAL_PROVIDER_APPLE"}},
 		runtime.Field{Name: "redirect_uri", Value: &v.RedirectUri, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: &v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 
@@ -13287,30 +21202,33 @@ func (v SocialProvider) MarshalJSON() ([]byte, error) {
 
 // SourceNote SourceNote is a short, safe explanation of used, omitted, or uncertain
 //
-//	source material. External-source fields are future-reserved and absent in
-//	the current release.
+//	source material. research.v1 projects adopted external evidence here;
+//	historical versions may omit all external fields. No new client RPC needed.
 type SourceNote struct {
-	// CanonicalUrl (OPTIONAL) Conditional. Future-reserved canonical HTTPS URL; currently absent.
+	// CanonicalUrl (OPTIONAL) Conditional. Required validated public HTTPS URL for EXTERNAL_SOURCE.
+	//  User-initiated navigation only; never automatically load external resources.
 	CanonicalUrl runtime.Optional[string] `json:"canonical_url"`
-	// ContentSha256 (OPTIONAL) Conditional. Future-reserved retrieved-content SHA-256; currently absent.
+	// ContentSha256 (OPTIONAL) Conditional. Required SHA-256 of retained evidence bytes for EXTERNAL_SOURCE.
 	ContentSha256 runtime.Optional[string] `json:"content_sha256"`
-	// ExternalSourceId (OPTIONAL) Conditional. Future-reserved external source identifier; currently absent.
+	// ExternalSourceId (OPTIONAL) Conditional. Required stable source ID for EXTERNAL_SOURCE.
 	ExternalSourceId runtime.Optional[string] `json:"external_source_id"`
-	// Kind Required. Safe note kind; EXTERNAL_SOURCE is future-reserved.
+	// Kind Required. Safe note kind; EXTERNAL_SOURCE denotes adopted web evidence.
 	Kind SourceNoteKind `json:"kind"`
 	// MaterialId (OPTIONAL) Optional. Opaque source material identifier when attributable.
 	MaterialId runtime.Optional[string] `json:"material_id"`
-	// PublishedAt (OPTIONAL) Optional. Future-reserved source publication time; currently absent.
+	// PublishedAt (OPTIONAL) Optional. Proven exact publication instant; absent for unknown/date-only data.
 	PublishedAt runtime.Optional[Timestamp] `json:"published_at"`
-	// Publisher (OPTIONAL) Conditional. Future-reserved publisher; currently absent.
+	// Publisher (OPTIONAL) Optional. Publisher only when known; never invented.
 	Publisher runtime.Optional[string] `json:"publisher"`
-	// RetrievedAt (OPTIONAL) Conditional. Future-reserved retrieval time; currently absent.
+	// RetrievedAt (OPTIONAL) Conditional. Required actual retrieval instant for EXTERNAL_SOURCE;
+	//  not a publication timestamp or proof of freshness.
 	RetrievedAt runtime.Optional[Timestamp] `json:"retrieved_at"`
 	// SourceLocation (OPTIONAL) Optional. Safe page, slide, sheet, cell, or image-region description.
 	SourceLocation runtime.Optional[string] `json:"source_location"`
-	// Summary Required. User-understandable short explanation.
+	// Summary Required. User-understandable short explanation, including extraction limits.
+	//  Date-only publication is displayed as YYYY-MM-DD here, never as a fake instant.
 	Summary string `json:"summary"`
-	// Title (OPTIONAL) Conditional. Future-reserved external source title; currently absent.
+	// Title (OPTIONAL) Conditional. Required safe source title for EXTERNAL_SOURCE.
 	Title runtime.Optional[string] `json:"title"`
 }
 
@@ -13345,7 +21263,7 @@ func (v *SourceNote) UnmarshalJSON(data []byte) error {
 
 // SourceNoteKind SourceNoteKind identifies a safe, user-facing source note.
 //
-//	EXTERNAL_SOURCE is future-reserved and never returned in the current release.
+//	EXTERNAL_SOURCE projects adopted research.v1 evidence; legacy versions may omit it.
 type SourceNoteKind string
 
 const (
@@ -13513,7 +21431,13 @@ type SubmitConsentRequest struct {
 	ClientId            runtime.Optional[string] `json:"client_id"`
 	CodeChallenge       runtime.Optional[string] `json:"code_challenge"`
 	CodeChallengeMethod runtime.Optional[string] `json:"code_challenge_method"`
-	RedirectUri         runtime.Optional[string] `json:"redirect_uri"`
+	// Nonce OIDC nonce from the authorize session; persisted with the approved code.
+	Nonce       runtime.Optional[string] `json:"nonce"`
+	RedirectUri runtime.Optional[string] `json:"redirect_uri"`
+	// RegistrationContext Optional, untrusted attribution only. Ignore absent, invalid or unsupported
+	//  extensions without changing authentication. Never embed in OAuth state.
+	//  Bind server-side to authorization or verification txid. IDs alone prove nothing.
+	RegistrationContext runtime.Optional[*RegistrationContext] `json:"registration_context"`
 	// Scope Space-delimited scopes the user approved
 	Scope runtime.Optional[string] `json:"scope"`
 	// State CSRF state from the authorize request
@@ -13525,7 +21449,9 @@ func (v SubmitConsentRequest) MarshalJSON() ([]byte, error) {
 		runtime.Field{Name: "client_id", Value: v.ClientId, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_challenge", Value: v.CodeChallenge, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_challenge_method", Value: v.CodeChallengeMethod, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "nonce", Value: v.Nonce, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "redirect_uri", Value: v.RedirectUri, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "scope", Value: v.Scope, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "state", Value: v.State, Required: false, Nullable: false, Enum: []string{}},
 	)
@@ -13535,7 +21461,9 @@ func (v *SubmitConsentRequest) UnmarshalJSON(data []byte) error {
 		runtime.Field{Name: "client_id", Value: &v.ClientId, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_challenge", Value: &v.CodeChallenge, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_challenge_method", Value: &v.CodeChallengeMethod, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "nonce", Value: &v.Nonce, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "redirect_uri", Value: &v.RedirectUri, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registration_context", Value: &v.RegistrationContext, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "scope", Value: &v.Scope, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "state", Value: &v.State, Required: false, Nullable: false, Enum: []string{}},
 	)
@@ -13721,8 +21649,8 @@ type Template struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -13783,14 +21711,19 @@ func (v *TerminateAllOtherSessionsResponse) UnmarshalJSON(data []byte) error {
 }
 
 type TerminateSessionRequest struct {
-	SessionId runtime.Optional[string] `json:"session_id"`
+	ExpectedVersion runtime.Optional[string] `json:"expected_version"`
+	SessionId       runtime.Optional[string] `json:"session_id"`
 }
 
 func (v TerminateSessionRequest) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalModel(runtime.Field{Name: "session_id", Value: v.SessionId, Required: false, Nullable: false, Enum: []string{}})
+	return runtime.MarshalModel(runtime.Field{Name: "expected_version", Value: v.ExpectedVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "session_id", Value: v.SessionId, Required: false, Nullable: false, Enum: []string{}},
+	)
 }
 func (v *TerminateSessionRequest) UnmarshalJSON(data []byte) error {
-	return runtime.UnmarshalModel(data, runtime.Field{Name: "session_id", Value: &v.SessionId, Required: false, Nullable: false, Enum: []string{}})
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "expected_version", Value: &v.ExpectedVersion, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "session_id", Value: &v.SessionId, Required: false, Nullable: false, Enum: []string{}},
+	)
 }
 
 type TerminateSessionResponse = any
@@ -13868,8 +21801,8 @@ type TerminateSessionResponse = any
 //	{hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 //	seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 //	are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-//	is required. A ProtoJSON serializer should always use UTC (as indicated by
-//	"Z") when printing the Timestamp type and a ProtoJSON parser should be
+//	is required. A proto3 JSON serializer should always use UTC (as indicated by
+//	"Z") when printing the Timestamp type and a proto3 JSON parser should be
 //	able to accept both UTC and other timezones (as indicated by an offset).
 //
 //	For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -13912,21 +21845,44 @@ func (v *TokenPair) UnmarshalJSON(data []byte) error {
 }
 
 type TokenRequest struct {
+	// AppSession Confidential client code exchange only. Bind to the verified code source.
+	//  Refresh inherits both bindings and rejects any attempted replacement.
+	AppSession runtime.Optional[*AppSessionBinding] `json:"app_session"`
+	// ClientBuild Preserve leading zeros.
+	ClientBuild runtime.Optional[string] `json:"client_build"`
 	// ClientId Client authentication (all grant types)
-	ClientId     runtime.Optional[string] `json:"client_id"`
-	ClientSecret runtime.Optional[string] `json:"client_secret"`
+	ClientId      runtime.Optional[string] `json:"client_id"`
+	ClientSecret  runtime.Optional[string] `json:"client_secret"`
+	ClientVersion runtime.Optional[string] `json:"client_version"`
 	// Code For authorization_code grant
 	Code runtime.Optional[string] `json:"code"`
 	// CodeVerifier PKCE verifier
 	CodeVerifier runtime.Optional[string] `json:"code_verifier"`
+	// DeviceRegistrationKey Optional installation registration proof, not a caller-selected device ID.
+	//  Exactly 32 random bytes encoded as canonical unpadded base64url (43 chars).
+	//  Authorization-code exchange registers an IAM-issued device under the
+	//  authenticated user and the client's authoritative application. Refresh
+	//  preserves that binding and requires the same proof once bound; legacy
+	//  unbound refresh can opt in. Missing/wrong proof on a bound refresh rejects
+	//  before rotation. Not supported for client_credentials. Never log this key.
+	DeviceRegistrationKey runtime.Optional[string] `json:"device_registration_key"`
+	// DeviceType phone, tablet, desktop, laptop, web
+	DeviceType runtime.Optional[string] `json:"device_type"`
 	// GrantType GrantType enumerates supported OAuth 2.0 grant types.
 	GrantType runtime.Optional[GrantType] `json:"grant_type"`
+	// ModelIdentifier IAM-DEVICE-PROFILE-r1: optional display hints on code exchange and
+	//  refresh only. Ignore invalid/empty fields independently. Never log,
+	//  authenticate or register from these values. Only update a verified binding. Product code only, never a host name or serial.
+	ModelIdentifier runtime.Optional[string] `json:"model_identifier"`
 	// Nonce OIDC nonce (Core 1.0 §3.1.2.1). Optional. **旧客户端兼容兜底**：
 	//  标准路径是 AuthorizeRequest.nonce（authorize 阶段持久化，交换时自动
 	//  回灌 id_token）。仅当授权码上没有存储 nonce 时（旧链路 / 过渡期），
 	//  IAM 才使用本字段的值。BFF 转发时 verbatim 透传，不解析、不生成。
 	//  仅当 grant_type=authorization_code 且 scope 包含 "openid" 时有意义。
-	Nonce       runtime.Optional[string] `json:"nonce"`
+	Nonce runtime.Optional[string] `json:"nonce"`
+	// OsName ios, macos, android, harmonyos, windows, linux, web
+	OsName      runtime.Optional[string] `json:"os_name"`
+	OsVersion   runtime.Optional[string] `json:"os_version"`
 	RedirectUri runtime.Optional[string] `json:"redirect_uri"`
 	// RefreshToken For refresh_token grant
 	RefreshToken runtime.Optional[string] `json:"refresh_token"`
@@ -13935,24 +21891,40 @@ type TokenRequest struct {
 }
 
 func (v TokenRequest) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalModel(runtime.Field{Name: "client_id", Value: v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.MarshalModel(runtime.Field{Name: "app_session", Value: v.AppSession, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_build", Value: v.ClientBuild, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "client_id", Value: v.ClientId, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "client_secret", Value: v.ClientSecret, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_version", Value: v.ClientVersion, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "code", Value: v.Code, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_verifier", Value: v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_registration_key", Value: v.DeviceRegistrationKey, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_type", Value: v.DeviceType, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "grant_type", Value: v.GrantType, Required: false, Nullable: false, Enum: []string{"GRANT_TYPE_UNSPECIFIED", "GRANT_TYPE_AUTHORIZATION_CODE", "GRANT_TYPE_REFRESH_TOKEN", "GRANT_TYPE_CLIENT_CREDENTIALS"}},
+		runtime.Field{Name: "model_identifier", Value: v.ModelIdentifier, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "nonce", Value: v.Nonce, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "os_name", Value: v.OsName, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "os_version", Value: v.OsVersion, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "redirect_uri", Value: v.RedirectUri, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "refresh_token", Value: v.RefreshToken, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "scope", Value: v.Scope, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *TokenRequest) UnmarshalJSON(data []byte) error {
-	return runtime.UnmarshalModel(data, runtime.Field{Name: "client_id", Value: &v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_session", Value: &v.AppSession, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_build", Value: &v.ClientBuild, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "client_id", Value: &v.ClientId, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "client_secret", Value: &v.ClientSecret, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_version", Value: &v.ClientVersion, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "code", Value: &v.Code, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "code_verifier", Value: &v.CodeVerifier, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_registration_key", Value: &v.DeviceRegistrationKey, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_type", Value: &v.DeviceType, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "grant_type", Value: &v.GrantType, Required: false, Nullable: false, Enum: []string{"GRANT_TYPE_UNSPECIFIED", "GRANT_TYPE_AUTHORIZATION_CODE", "GRANT_TYPE_REFRESH_TOKEN", "GRANT_TYPE_CLIENT_CREDENTIALS"}},
+		runtime.Field{Name: "model_identifier", Value: &v.ModelIdentifier, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "nonce", Value: &v.Nonce, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "os_name", Value: &v.OsName, Required: false, Nullable: true, Enum: []string{}},
+		runtime.Field{Name: "os_version", Value: &v.OsVersion, Required: false, Nullable: true, Enum: []string{}},
 		runtime.Field{Name: "redirect_uri", Value: &v.RedirectUri, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "refresh_token", Value: &v.RefreshToken, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "scope", Value: &v.Scope, Required: false, Nullable: false, Enum: []string{}},
@@ -13961,7 +21933,11 @@ func (v *TokenRequest) UnmarshalJSON(data []byte) error {
 
 type TokenResponse struct {
 	AccessToken runtime.Optional[string] `json:"access_token"`
-	ExpiresIn   runtime.Optional[int64]  `json:"expires_in"`
+	// DeviceId Optional IAM-issued opaque device identity bound to this access/refresh
+	//  token pair. Empty for legacy unbound tokens and client_credentials. This
+	//  is an output, never a replacement for authenticating the opaque token.
+	DeviceId  runtime.Optional[string] `json:"device_id"`
+	ExpiresIn runtime.Optional[int64]  `json:"expires_in"`
 	// IdToken OIDC ID Token (JWT, RS256). 仅当原始 /token 请求 scope 含 "openid"
 	//  时返回；否则为空串。
 	//
@@ -13989,6 +21965,7 @@ type TokenResponse struct {
 
 func (v TokenResponse) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalModel(runtime.Field{Name: "access_token", Value: v.AccessToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_id", Value: v.DeviceId, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "expires_in", Value: v.ExpiresIn, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "id_token", Value: v.IdToken, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "refresh_token", Value: v.RefreshToken, Required: false, Nullable: false, Enum: []string{}},
@@ -13998,6 +21975,7 @@ func (v TokenResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *TokenResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "access_token", Value: &v.AccessToken, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "device_id", Value: &v.DeviceId, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "expires_in", Value: &v.ExpiresIn, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "id_token", Value: &v.IdToken, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "refresh_token", Value: &v.RefreshToken, Required: false, Nullable: false, Enum: []string{}},
@@ -14163,6 +22141,18 @@ func (v *UnbindPlatformAccountRequest) UnmarshalJSON(data []byte) error {
 }
 
 type UnbindPlatformAccountResponse = any
+type UnfollowUserRequest struct {
+	UserId runtime.Optional[string] `json:"user_id"`
+}
+
+func (v UnfollowUserRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *UnfollowUserRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type UnfollowUserResponse = any
 type UpdateApplicationRequest struct {
 	AllowedScopes runtime.Optional[[]string] `json:"allowed_scopes"`
 	AppId         runtime.Optional[string]   `json:"app_id"`
@@ -14353,6 +22343,45 @@ func (v *UpdateMemberRoleResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "member", Value: &v.Member, Required: false, Nullable: false, Enum: []string{}})
 }
 
+type UpdateMemberRolesRequest struct {
+	AddRoleIds      runtime.Optional[[]string] `json:"add_role_ids"`
+	ClientRequestId runtime.Optional[string]   `json:"client_request_id"`
+	ExpectedVersion runtime.Optional[string]   `json:"expected_version"`
+	Reason          runtime.Optional[string]   `json:"reason"`
+	RemoveRoleIds   runtime.Optional[[]string] `json:"remove_role_ids"`
+	UserId          runtime.Optional[string]   `json:"user_id"`
+}
+
+func (v UpdateMemberRolesRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "add_role_ids", Value: v.AddRoleIds, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_request_id", Value: v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_version", Value: v.ExpectedVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "remove_role_ids", Value: v.RemoveRoleIds, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *UpdateMemberRolesRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "add_role_ids", Value: &v.AddRoleIds, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_request_id", Value: &v.ClientRequestId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "expected_version", Value: &v.ExpectedVersion, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "reason", Value: &v.Reason, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "remove_role_ids", Value: &v.RemoveRoleIds, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type UpdateMemberRolesResponse struct {
+	MemberVersion runtime.Optional[string] `json:"member_version"`
+}
+
+func (v UpdateMemberRolesResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "member_version", Value: v.MemberVersion, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *UpdateMemberRolesResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "member_version", Value: &v.MemberVersion, Required: false, Nullable: false, Enum: []string{}})
+}
+
 type UpdateOAuthClientRequest struct {
 	AllowedGrantTypes runtime.Optional[[]GrantType]    `json:"allowed_grant_types"`
 	AllowedIdentities runtime.Optional[[]IdentityType] `json:"allowed_identities"`
@@ -14478,22 +22507,24 @@ type UpdateOAuthClientRequest struct {
 	//  An implementation may provide options to override this default behavior for
 	//  repeated and message fields.
 	//
-	//  Note that libraries which implement FieldMask resolution have various
-	//  different behaviors in the face of empty masks or the special "*" mask.
-	//  When implementing a service you should confirm these cases have the
-	//  appropriate behavior in the underlying FieldMask library that you desire,
-	//  and you may need to special case those cases in your application code if
-	//  the underlying field mask library behavior differs from your intended
-	//  service semantics.
+	//  In order to reset a field's value to the default, the field must
+	//  be in the mask and set to the default value in the provided resource.
+	//  Hence, in order to reset all fields of a resource, provide a default
+	//  instance of the resource and set all fields in the mask, or do
+	//  not provide a mask as described below.
 	//
-	//  Update methods implementing https://google.aip.dev/134
-	//  - MUST support the special value * meaning "full replace"
-	//  - MUST treat an omitted field mask as "replace fields which are present".
+	//  If a field mask is not present on update, the operation applies to
+	//  all fields (as if a field mask of all fields has been specified).
+	//  Note that in the presence of schema evolution, this may mean that
+	//  fields the client does not know and has therefore not filled into
+	//  the request will be reset to their default. If this is unwanted
+	//  behavior, a specific service may require a client to always specify
+	//  a field mask, producing an error if not.
 	//
-	//  Other methods implementing https://google.aip.dev/157
-	//  - SHOULD support the special value "*" to mean "get all".
-	//  - MUST treat an omitted field mask to mean "get all", unless otherwise
-	//  documented.
+	//  As with get operations, the location of the resource which
+	//  describes the updated values in the request message depends on the
+	//  operation kind. In any case, the effect of the field mask is
+	//  required to be honored by the API.
 	//
 	//  ## Considerations for HTTP REST
 	//
@@ -14782,8 +22813,8 @@ type UpdateProfileResponse struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -14870,6 +22901,39 @@ func (v UpdateProjectResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *UpdateProjectResponse) UnmarshalJSON(data []byte) error {
 	return runtime.UnmarshalModel(data, runtime.Field{Name: "project", Value: &v.Project, Required: false, Nullable: false, Enum: []string{}})
+}
+
+type UpdateRoleRequest struct {
+	Description     runtime.Optional[string]   `json:"description"`
+	Name            runtime.Optional[string]   `json:"name"`
+	PermissionCodes runtime.Optional[[]string] `json:"permission_codes"`
+	RoleId          runtime.Optional[string]   `json:"role_id"`
+}
+
+func (v UpdateRoleRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "description", Value: v.Description, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "name", Value: v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "permission_codes", Value: v.PermissionCodes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_id", Value: v.RoleId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *UpdateRoleRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "description", Value: &v.Description, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "name", Value: &v.Name, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "permission_codes", Value: &v.PermissionCodes, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "role_id", Value: &v.RoleId, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type UpdateRoleResponse struct {
+	Role runtime.Optional[*SmithyRole] `json:"role"`
+}
+
+func (v UpdateRoleResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "role", Value: v.Role, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *UpdateRoleResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "role", Value: &v.Role, Required: false, Nullable: false, Enum: []string{}})
 }
 
 type UpdateScopeRequest struct {
@@ -14986,8 +23050,8 @@ type UpdateVertexAPIKeyRequest struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -15532,6 +23596,28 @@ func (v *UserBrief) UnmarshalJSON(data []byte) error {
 	)
 }
 
+// UserCategory Directory classification only. Does not imply identity verification or grant access.
+type UserCategory string
+
+const (
+	UserCategoryUSERCATEGORYUNSPECIFIED UserCategory = "USER_CATEGORY_UNSPECIFIED"
+	UserCategoryUSERCATEGORYREAL        UserCategory = "USER_CATEGORY_REAL"
+	UserCategoryUSERCATEGORYTEST        UserCategory = "USER_CATEGORY_TEST"
+	UserCategoryUSERCATEGORYALL         UserCategory = "USER_CATEGORY_ALL"
+)
+
+func (v *UserCategory) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"USER_CATEGORY_UNSPECIFIED", "USER_CATEGORY_REAL", "USER_CATEGORY_TEST", "USER_CATEGORY_ALL"}}); err != nil {
+		return err
+	}
+	*v = UserCategory(value)
+	return nil
+}
+func (v UserCategory) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalEnum(string(v), []string{"USER_CATEGORY_UNSPECIFIED", "USER_CATEGORY_REAL", "USER_CATEGORY_TEST", "USER_CATEGORY_ALL"})
+}
+
 // UserProfile UserProfile 是 OIDC userinfo 标准 claims 的 IAM 视图。字段对齐
 //
 //	OpenID Connect Core 1.0 §5.4 Standard Claims。空 / 未知字段一律省略
@@ -15614,28 +23700,67 @@ func (v UserStatus) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalEnum(string(v), []string{"USER_STATUS_UNSPECIFIED", "USER_STATUS_ACTIVE", "USER_STATUS_SUSPENDED", "USER_STATUS_DELETED"})
 }
 
+// ValidateAuthorizationRequest Pushed requests additionally require client authentication for confidential clients.
+type ValidateAuthorizationRequest struct {
+	// Authorization Authorize and SubmitConsent bind the authenticated session and its IAM
+	//  generation to the code. Never accept a caller-selected source or subject.
+	Authorization runtime.Optional[*AuthorizeRequest] `json:"authorization"`
+	ClientSecret  runtime.Optional[string]            `json:"client_secret"`
+	Prompt        runtime.Optional[string]            `json:"prompt"`
+	Pushed        runtime.Optional[bool]              `json:"pushed"`
+}
+
+func (v ValidateAuthorizationRequest) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "authorization", Value: v.Authorization, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_secret", Value: v.ClientSecret, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "prompt", Value: v.Prompt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "pushed", Value: v.Pushed, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *ValidateAuthorizationRequest) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "authorization", Value: &v.Authorization, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_secret", Value: &v.ClientSecret, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "prompt", Value: &v.Prompt, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "pushed", Value: &v.Pushed, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+
+type ValidateAuthorizationResponse struct {
+	AppId runtime.Optional[string] `json:"app_id"`
+}
+
+func (v ValidateAuthorizationResponse) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: false, Enum: []string{}})
+}
+func (v *ValidateAuthorizationResponse) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: false, Enum: []string{}})
+}
+
 // VerificationPurpose VerificationPurpose indicates why the code is being sent.
 type VerificationPurpose string
 
 const (
-	VerificationPurposeVERIFICATIONPURPOSEUNSPECIFIED   VerificationPurpose = "VERIFICATION_PURPOSE_UNSPECIFIED"
-	VerificationPurposeVERIFICATIONPURPOSEREGISTER      VerificationPurpose = "VERIFICATION_PURPOSE_REGISTER"
-	VerificationPurposeVERIFICATIONPURPOSELOGIN         VerificationPurpose = "VERIFICATION_PURPOSE_LOGIN"
-	VerificationPurposeVERIFICATIONPURPOSERESETPASSWORD VerificationPurpose = "VERIFICATION_PURPOSE_RESET_PASSWORD"
-	VerificationPurposeVERIFICATIONPURPOSEVERIFYEMAIL   VerificationPurpose = "VERIFICATION_PURPOSE_VERIFY_EMAIL"
-	VerificationPurposeVERIFICATIONPURPOSEVERIFYPHONE   VerificationPurpose = "VERIFICATION_PURPOSE_VERIFY_PHONE"
+	VerificationPurposeVERIFICATIONPURPOSEUNSPECIFIED          VerificationPurpose = "VERIFICATION_PURPOSE_UNSPECIFIED"
+	VerificationPurposeVERIFICATIONPURPOSEREGISTER             VerificationPurpose = "VERIFICATION_PURPOSE_REGISTER"
+	VerificationPurposeVERIFICATIONPURPOSELOGIN                VerificationPurpose = "VERIFICATION_PURPOSE_LOGIN"
+	VerificationPurposeVERIFICATIONPURPOSERESETPASSWORD        VerificationPurpose = "VERIFICATION_PURPOSE_RESET_PASSWORD"
+	VerificationPurposeVERIFICATIONPURPOSEVERIFYEMAIL          VerificationPurpose = "VERIFICATION_PURPOSE_VERIFY_EMAIL"
+	VerificationPurposeVERIFICATIONPURPOSEVERIFYPHONE          VerificationPurpose = "VERIFICATION_PURPOSE_VERIFY_PHONE"
+	VerificationPurposeVERIFICATIONPURPOSEGRAPHLOGINORREGISTER VerificationPurpose = "VERIFICATION_PURPOSE_GRAPH_LOGIN_OR_REGISTER"
+	VerificationPurposeVERIFICATIONPURPOSEGRAPHSETPASSWORD     VerificationPurpose = "VERIFICATION_PURPOSE_GRAPH_SET_PASSWORD"
+	VerificationPurposeVERIFICATIONPURPOSEGRAPHRESTOREACCOUNT  VerificationPurpose = "VERIFICATION_PURPOSE_GRAPH_RESTORE_ACCOUNT"
 )
 
 func (v *VerificationPurpose) UnmarshalJSON(data []byte) error {
 	var value string
-	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"VERIFICATION_PURPOSE_UNSPECIFIED", "VERIFICATION_PURPOSE_REGISTER", "VERIFICATION_PURPOSE_LOGIN", "VERIFICATION_PURPOSE_RESET_PASSWORD", "VERIFICATION_PURPOSE_VERIFY_EMAIL", "VERIFICATION_PURPOSE_VERIFY_PHONE"}}); err != nil {
+	if err := runtime.UnmarshalModel(append(append([]byte(`{"value":`), data...), '}'), runtime.Field{Name: "value", Value: &value, Required: true, Enum: []string{"VERIFICATION_PURPOSE_UNSPECIFIED", "VERIFICATION_PURPOSE_REGISTER", "VERIFICATION_PURPOSE_LOGIN", "VERIFICATION_PURPOSE_RESET_PASSWORD", "VERIFICATION_PURPOSE_VERIFY_EMAIL", "VERIFICATION_PURPOSE_VERIFY_PHONE", "VERIFICATION_PURPOSE_GRAPH_LOGIN_OR_REGISTER", "VERIFICATION_PURPOSE_GRAPH_SET_PASSWORD", "VERIFICATION_PURPOSE_GRAPH_RESTORE_ACCOUNT"}}); err != nil {
 		return err
 	}
 	*v = VerificationPurpose(value)
 	return nil
 }
 func (v VerificationPurpose) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalEnum(string(v), []string{"VERIFICATION_PURPOSE_UNSPECIFIED", "VERIFICATION_PURPOSE_REGISTER", "VERIFICATION_PURPOSE_LOGIN", "VERIFICATION_PURPOSE_RESET_PASSWORD", "VERIFICATION_PURPOSE_VERIFY_EMAIL", "VERIFICATION_PURPOSE_VERIFY_PHONE"})
+	return runtime.MarshalEnum(string(v), []string{"VERIFICATION_PURPOSE_UNSPECIFIED", "VERIFICATION_PURPOSE_REGISTER", "VERIFICATION_PURPOSE_LOGIN", "VERIFICATION_PURPOSE_RESET_PASSWORD", "VERIFICATION_PURPOSE_VERIFY_EMAIL", "VERIFICATION_PURPOSE_VERIFY_PHONE", "VERIFICATION_PURPOSE_GRAPH_LOGIN_OR_REGISTER", "VERIFICATION_PURPOSE_GRAPH_SET_PASSWORD", "VERIFICATION_PURPOSE_GRAPH_RESTORE_ACCOUNT"})
 }
 
 // VerificationType VerificationType indicates the channel for verification code delivery.
@@ -15657,6 +23782,31 @@ func (v *VerificationType) UnmarshalJSON(data []byte) error {
 }
 func (v VerificationType) MarshalJSON() ([]byte, error) {
 	return runtime.MarshalEnum(string(v), []string{"VERIFICATION_TYPE_UNSPECIFIED", "VERIFICATION_TYPE_EMAIL", "VERIFICATION_TYPE_PHONE"})
+}
+
+// VerifiedRegistrationSource Only server facts or validated OAuth mappings establish a conversion.
+//
+//	Empty IDs mean unknown. Never promote claims or infer identity from IP/UA.
+type VerifiedRegistrationSource struct {
+	AppId          runtime.Optional[string] `json:"app_id"`
+	ClientId       runtime.Optional[string] `json:"client_id"`
+	Environment    runtime.Optional[string] `json:"environment"`
+	MappingVersion runtime.Optional[string] `json:"mapping_version"`
+}
+
+func (v VerifiedRegistrationSource) MarshalJSON() ([]byte, error) {
+	return runtime.MarshalModel(runtime.Field{Name: "app_id", Value: v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_id", Value: v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "environment", Value: v.Environment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "mapping_version", Value: v.MappingVersion, Required: false, Nullable: false, Enum: []string{}},
+	)
+}
+func (v *VerifiedRegistrationSource) UnmarshalJSON(data []byte) error {
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "app_id", Value: &v.AppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "client_id", Value: &v.ClientId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "environment", Value: &v.Environment, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "mapping_version", Value: &v.MappingVersion, Required: false, Nullable: false, Enum: []string{}},
+	)
 }
 
 type VerifyEmailRequest struct {
@@ -15931,8 +24081,8 @@ type VertexAPIKey struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -16022,8 +24172,8 @@ type VertexAPIKey struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -16117,8 +24267,8 @@ type VertexAPIKey struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -16354,8 +24504,8 @@ type VideoTask struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -16464,8 +24614,8 @@ type VideoTask struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -16594,8 +24744,8 @@ type Webhook struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -16690,8 +24840,8 @@ type Webhook struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
@@ -16809,8 +24959,8 @@ type WebhookDelivery struct {
 	//  {hour}, {min}, and {sec} are zero-padded to two digits each. The fractional
 	//  seconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),
 	//  are optional. The "Z" suffix indicates the timezone ("UTC"); the timezone
-	//  is required. A ProtoJSON serializer should always use UTC (as indicated by
-	//  "Z") when printing the Timestamp type and a ProtoJSON parser should be
+	//  is required. A proto3 JSON serializer should always use UTC (as indicated by
+	//  "Z") when printing the Timestamp type and a proto3 JSON parser should be
 	//  able to accept both UTC and other timezones (as indicated by an offset).
 	//
 	//  For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
