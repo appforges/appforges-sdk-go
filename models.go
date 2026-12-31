@@ -13858,6 +13858,9 @@ func (v *LookupOAuthClientResponse) UnmarshalJSON(data []byte) error {
 
 type LookupUserRequest = any
 type LookupUserResponse struct {
+	// ConversionAppId Verified conversion app for directory users with registration read access.
+	//  Omitted for other callers and when attribution is unknown.
+	ConversionAppId runtime.Optional[string] `json:"conversion_app_id"`
 	// EmailMasked Masked contact fields (e.g. "j***@example.com", "138****8000").
 	EmailMasked runtime.Optional[string] `json:"email_masked"`
 	// IsTestUser IAM sets this for list and lookup results when the normalized phone starts
@@ -13865,6 +13868,9 @@ type LookupUserResponse struct {
 	IsTestUser  runtime.Optional[bool]   `json:"is_test_user"`
 	Name        runtime.Optional[string] `json:"name"`
 	PhoneMasked runtime.Optional[string] `json:"phone_masked"`
+	// RegisteredAt Smithy user directory only. Account creation time, falling back to the
+	//  recorded registration event. Absent when neither timestamp is known.
+	RegisteredAt runtime.Optional[Timestamp] `json:"registered_at"`
 	// Status Account lifecycle status.
 	Status runtime.Optional[UserStatus] `json:"status"`
 	// UserId Opaque entity-id (`usr` prefix).
@@ -13872,19 +13878,23 @@ type LookupUserResponse struct {
 }
 
 func (v LookupUserResponse) MarshalJSON() ([]byte, error) {
-	return runtime.MarshalModel(runtime.Field{Name: "email_masked", Value: v.EmailMasked, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.MarshalModel(runtime.Field{Name: "conversion_app_id", Value: v.ConversionAppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "email_masked", Value: v.EmailMasked, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "is_test_user", Value: v.IsTestUser, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "name", Value: v.Name, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone_masked", Value: v.PhoneMasked, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registered_at", Value: v.RegisteredAt, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "status", Value: v.Status, Required: false, Nullable: false, Enum: []string{"USER_STATUS_UNSPECIFIED", "USER_STATUS_ACTIVE", "USER_STATUS_SUSPENDED", "USER_STATUS_DELETED"}},
 		runtime.Field{Name: "user_id", Value: v.UserId, Required: false, Nullable: false, Enum: []string{}},
 	)
 }
 func (v *LookupUserResponse) UnmarshalJSON(data []byte) error {
-	return runtime.UnmarshalModel(data, runtime.Field{Name: "email_masked", Value: &v.EmailMasked, Required: false, Nullable: false, Enum: []string{}},
+	return runtime.UnmarshalModel(data, runtime.Field{Name: "conversion_app_id", Value: &v.ConversionAppId, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "email_masked", Value: &v.EmailMasked, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "is_test_user", Value: &v.IsTestUser, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "name", Value: &v.Name, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "phone_masked", Value: &v.PhoneMasked, Required: false, Nullable: false, Enum: []string{}},
+		runtime.Field{Name: "registered_at", Value: &v.RegisteredAt, Required: false, Nullable: false, Enum: []string{}},
 		runtime.Field{Name: "status", Value: &v.Status, Required: false, Nullable: false, Enum: []string{"USER_STATUS_UNSPECIFIED", "USER_STATUS_ACTIVE", "USER_STATUS_SUSPENDED", "USER_STATUS_DELETED"}},
 		runtime.Field{Name: "user_id", Value: &v.UserId, Required: false, Nullable: false, Enum: []string{}},
 	)
